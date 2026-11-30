@@ -3,11 +3,13 @@ import YouTubeChannelPlayer from "@/components/YouTubeChannelPlayer";
 import { getYouTubeVideos } from "@/lib/youtube-feed";
 import SocialIcon from "@/components/SocialIcon";
 import type { YouTubeVideo } from "@/lib/youtube-feed";
+import { mergedMusicVideos } from "@/data/music-youtube";
 
 export default async function YouTubeFeed({ channelId, fallbackChannelIds = [], featuredVideos = [], name }: { channelId?: string; fallbackChannelIds?: string[]; featuredVideos?: YouTubeVideo[]; name: string }) {
   let videos = channelId ? await getYouTubeVideos(channelId) : [];
+  if (channelId) videos = mergedMusicVideos(channelId, videos);
   if (!videos.length && fallbackChannelIds.length) {
-    const related = (await Promise.all(fallbackChannelIds.map(getYouTubeVideos))).flat();
+    const related = (await Promise.all(fallbackChannelIds.map(async (id) => { const live = await getYouTubeVideos(id); return mergedMusicVideos(id, live); }))).flat();
     const artistName = name.toLowerCase();
     videos = related.filter((video, index, all) => video.title.toLowerCase().includes(artistName) && all.findIndex((candidate) => candidate.id === video.id) === index).slice(0, 6);
   }
