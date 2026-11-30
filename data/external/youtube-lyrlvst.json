@@ -3,5 +3,42 @@
   "handle": "@lyrlvst",
   "url": "https://www.youtube.com/@lyrlvst",
   "channelId": "UC7xSxOfYmUlZ8jIp_567M6w",
-  "videos": []
+  "videos": [
+    {
+      "id": "H2zEZ1Pa6Wc",
+      "title": "Lyrlvst - Bandcamp VIP Subscription Preview | Mini Music Video",
+      "published": "2026-11-29T00:06:56+00:00",
+      "thumbnail": "https://i1.ytimg.com/vi/H2zEZ1Pa6Wc/hqdefault.jpg"
+    },
+    {
+      "id": "SvCEqRxV8OY",
+      "title": "iridescentlove (ft. 0KAMI, luvnozomi)",
+      "published": "2026-11-28T11:27:15+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/SvCEqRxV8OY/hqdefault.jpg"
+    },
+    {
+      "id": "KqYyWGht0gY",
+      "title": "Dysto - Lucid (ft. Lyrlvst)",
+      "published": "2026-11-26T09:41:08+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/KqYyWGht0gY/hqdefault.jpg"
+    },
+    {
+      "id": "F5MCiXxK89M",
+      "title": "Oblivion | A Collaboration with iyune",
+      "published": "2026-11-17T00:24:13+00:00",
+      "thumbnail": "https://i3.ytimg.com/vi/F5MCiXxK89M/hqdefault.jpg"
+    },
+    {
+      "id": "F-E7HdtBnNY",
+      "title": "iyune, Lyrlvst - Sanctus Exesus",
+      "published": "2026-11-09T20:36:23+00:00",
+      "thumbnail": "https://i3.ytimg.com/vi/F-E7HdtBnNY/hqdefault.jpg"
+    },
+    {
+      "id": "dyvLQy9k0AQ",
+      "title": "Lyrlvst, 0KAMI - 妄想:REBOOT",
+      "published": "2026-10-23T06:06:46+00:00",
+      "thumbnail": "https://i1.ytimg.com/vi/dyvLQy9k0AQ/hqdefault.jpg"
+    }
+  ]
 }
