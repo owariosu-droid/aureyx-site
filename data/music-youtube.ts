@@ -7,3 +7,8 @@ import type { YouTubeVideo } from "@/lib/youtube-feed";
 export function savedMusicVideos(channelId: string): YouTubeVideo[] {
   return [aureyx, lyrlvst, iyune, dysto, yoru].find(channel => channel.channelId === channelId)?.videos || [];
 }
+export function mergedMusicVideos(channelId: string, live: YouTubeVideo[]): YouTubeVideo[] {
+  const combined = [...live, ...savedMusicVideos(channelId)];
+  return combined.filter((video, index) => combined.findIndex(item => item.id === video.id) === index)
+    .sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).slice(0, 6);
+}

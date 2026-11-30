@@ -1,6 +1,6 @@
 import { getYouTubeVideos } from "@/lib/youtube-feed";
 import VideoChannels from "@/components/VideoChannels";
-import { savedMusicVideos } from "@/data/music-youtube";
+import { mergedMusicVideos } from "@/data/music-youtube";
 
 const channels = [
   { name: "Aureyx", handle: "@Aureyx-u6c", id: "UC2qP_-I9kcrSazQNUWNd6ag", avatar: "/members/youtube-aureyx.jpg" },
@@ -12,10 +12,10 @@ const channels = [
 
 export default async function HomeVideoFeeds({ compact = false }: { compact?: boolean }) {
   const feeds = await Promise.all(
-    channels.map(async (channel) => ({
-      ...channel,
-      videos: await (async () => { const live = await getYouTubeVideos(channel.id); return (live.length ? live : savedMusicVideos(channel.id)).slice(0, compact ? 1 : 6); })(),
-    })),
+    channels.map(async (channel) => {
+      const live = await getYouTubeVideos(channel.id);
+      return { ...channel, videos: mergedMusicVideos(channel.id, live).slice(0, compact ? 1 : 6) };
+    }),
   );
 
   return <VideoChannels feeds={feeds} compact={compact} />;
