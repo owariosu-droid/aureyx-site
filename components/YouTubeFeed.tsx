@@ -3,9 +3,11 @@ import YouTubeChannelPlayer from "@/components/YouTubeChannelPlayer";
 import { getYouTubeVideos } from "@/lib/youtube-feed";
 import SocialIcon from "@/components/SocialIcon";
 import type { YouTubeVideo } from "@/lib/youtube-feed";
+import { savedMusicVideos } from "@/data/music-youtube";
 
 export default async function YouTubeFeed({ channelId, fallbackChannelIds = [], featuredVideos = [], name }: { channelId?: string; fallbackChannelIds?: string[]; featuredVideos?: YouTubeVideo[]; name: string }) {
   let videos = channelId ? await getYouTubeVideos(channelId) : [];
+  if (!videos.length && channelId) videos = savedMusicVideos(channelId);
   if (!videos.length && fallbackChannelIds.length) {
     const related = (await Promise.all(fallbackChannelIds.map(getYouTubeVideos))).flat();
     const artistName = name.toLowerCase();

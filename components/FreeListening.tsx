@@ -7,6 +7,7 @@ import SocialIcon from "@/components/SocialIcon";
 import { getYouTubeVideos } from "@/lib/youtube-feed";
 import { getSoundCloudTracks, soundCloudEmbedUrl, soundCloudSources } from "@/lib/soundcloud";
 import { artists } from "@/data/artists";
+import { savedMusicVideos } from "@/data/music-youtube";
 import "./free-listening.css";
 
 const channels = [
@@ -22,7 +23,8 @@ export default async function FreeListening({ artistName }: { artistName?: strin
   const [feeds, tracks] = await Promise.all([
     Promise.all(channels.filter((channel) => !artistName || channel.name === artistName).map(async (channel) => {
       const live = await getYouTubeVideos(channel.id);
-      const saved = artists.find((artist) => artist.name === channel.name)?.featuredVideos || [];
+      const cached = savedMusicVideos(channel.id);
+      const saved = cached.length ? cached : artists.find((artist) => artist.name === channel.name)?.featuredVideos || [];
       return { ...channel, videos: (live.length ? live : saved).slice(0, 2) };
     })),
     getSoundCloudTracks(artistName),

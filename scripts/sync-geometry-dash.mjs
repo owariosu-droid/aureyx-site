@@ -1,6 +1,12 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { parseYouTubeFeed } from "../lib/youtube-feed.ts";
 const channels = [
+  {"file": "youtube-aureyx", "handle": "@Aureyx-u6c", "name": "Aureyx"},
+  {"file": "youtube-lyrlvst", "handle": "@lyrlvst", "name": "Lyrlvst"},
+  {"file": "youtube-iyune", "handle": "@iyuneofficial", "name": "iyune"},
+  {"file": "youtube-dysto", "handle": "@dystoftmusic23", "name": "Dysto"},
+  {"file": "youtube-yoru", "handle": "@Yoru_zenaku", "name": "Yoru Zenaku"},
+
   { file: "geometry-dash", handle: "@naga-gd", name: "naga" },
   { file: "osu-side-channel", handle: "@ryvengacha2", name: "ryvengacha2" },
   { file: "iyune-channel", handle: "@iyune2", name: "iyune" },

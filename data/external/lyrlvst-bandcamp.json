@@ -1,11 +1,24 @@
 [
   {
+    "title": "iridescentlove (ft. 0KAMI, luvnozomi))",
+    "link": "https://lyrlvst.bandcamp.com/track/iridescentlove-ft-0kami-luvnozomi",
+    "image": "/external/bandcamp-3570967985.jpg",
+    "price": "$0.50",
+    "id": 1029521961,
+    "type": "track",
+    "access": "paid",
+    "released": "28 Nov 2026 00:00:00 GMT",
+    "preview": null,
+    "artist": "Lyrlvst"
+  },
+  {
     "title": "Resurfacing Pain | A Collaboration with iyune and Dysto",
     "link": "https://lyrlvst.bandcamp.com/album/resurfacing-pain-a-collaboration-with-iyune-and-dysto",
     "image": "/external/bandcamp-1904586942.jpg",
     "price": "$5.99",
     "id": 174741812,
     "type": "album",
+    "access": "paid",
     "released": "24 Oct 2026 03:50:39 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -17,6 +30,7 @@
     "price": "$1.50",
     "id": 2439521191,
     "type": "track",
+    "access": "paid",
     "released": "23 Oct 2026 06:01:59 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -28,6 +42,7 @@
     "price": "$5.00",
     "id": 3526233995,
     "type": "album",
+    "access": "paid",
     "released": "07 Oct 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -39,6 +54,7 @@
     "price": "$0.99",
     "id": 2391447513,
     "type": "track",
+    "access": "paid",
     "released": "04 Oct 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -50,6 +66,7 @@
     "price": "$0.99",
     "id": 2464586991,
     "type": "track",
+    "access": "paid",
     "released": "27 Sep 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -61,6 +78,7 @@
     "price": "$4.99",
     "id": 2040387408,
     "type": "track",
+    "access": "paid",
     "released": "20 Sep 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -72,6 +90,7 @@
     "price": "$0.50",
     "id": 1494124313,
     "type": "track",
+    "access": "paid",
     "released": "14 Sep 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -83,6 +102,7 @@
     "price": "$0.50",
     "id": 3047906007,
     "type": "track",
+    "access": "paid",
     "released": "08 Sep 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -94,6 +114,7 @@
     "price": "$0.50",
     "id": 1713807144,
     "type": "track",
+    "access": "paid",
     "released": "03 Sep 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -105,6 +126,7 @@
     "price": "$5.00",
     "id": 3327959883,
     "type": "album",
+    "access": "paid",
     "released": "12 Aug 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -116,6 +138,7 @@
     "price": "$0.50",
     "id": 1351838312,
     "type": "track",
+    "access": "paid",
     "released": "04 Aug 2026 06:33:44 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -127,6 +150,7 @@
     "price": "$0.50",
     "id": 2052946777,
     "type": "track",
+    "access": "paid",
     "released": "29 Jun 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
@@ -138,6 +162,7 @@
     "price": "$0.50",
     "id": 396811894,
     "type": "track",
+    "access": "paid",
     "released": "28 Jun 2026 00:00:00 GMT",
     "preview": null,
     "artist": "Lyrlvst"
