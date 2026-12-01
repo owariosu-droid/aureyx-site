@@ -4,6 +4,17 @@ import { getYouTubeVideos, parseYouTubeFeed } from "../lib/youtube-feed.ts";
 
 const entry = (id, title, published = "2026-10-19T12:00:00Z", thumbnail = "https://i.ytimg.com/vi/test/hqdefault.jpg") => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${published}</published><media:thumbnail url="${thumbnail}" /></entry>`;
 
+test("oversized feeds are cancelled and redirects cannot change the source", async (t) => {
+  let cancelled = 0;
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response(new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(1024 * 1024 + 1)); },
+    cancel() { cancelled++; },
+  })));
+  assert.deepEqual(await getYouTubeVideos("UC7xSxOfYmUlZ8jIp_567M6w"), []);
+  assert.equal(cancelled, 1);
+  assert.equal(fetch.mock.calls[0].arguments[1].redirect, "error");
+});
+
 test("parses titles, validates IDs and dates, deduplicates and orders latest uploads first", () => {
   const xml = entry("EN6TLOaZOMo", "Older &amp; title", "2026-09-01T00:00:00Z")
     + entry("I_-ZQ3-H8LU", "<![CDATA[Latest upload]]>")

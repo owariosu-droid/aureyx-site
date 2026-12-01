@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -10,7 +10,7 @@ import YouTubeChannelPlayer from "@/components/YouTubeChannelPlayer";
 import "@/app/home.css";
 import "./geometry.css";
 
-export const metadata: Metadata = { title: "Geometry Dash | Aureyx", description: "A personal Geometry Dash showcase for progress and videos." };
+export const metadata = pageMetadata("Geometry Dash videos | Aureyx", "Watch Geometry Dash runs and progress videos from naga.", "/gaming/geometry-dash");
 export const revalidate = 86400;
 export default async function GeometryDashPage() {
   const channelId = saved.channelId as string | null;

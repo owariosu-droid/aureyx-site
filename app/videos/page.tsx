@@ -1,8 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HomeVideoFeeds from "@/components/HomeVideoFeeds";
 import SocialIcon from "@/components/SocialIcon";
 import "@/app/home.css";
+
+export const metadata = pageMetadata("Music videos | Aureyx", "Watch uploads from Aureyx, Lyrlvst, iyune, Dysto and Yoru Zenaku.", "/videos");
 
 export default function VideosPage() {
   return (

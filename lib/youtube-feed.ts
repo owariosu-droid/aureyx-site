@@ -30,8 +30,24 @@ export async function getYouTubeVideos(channelId: string) {
   try {
     const response = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
       next: { revalidate: 1800 }, signal: AbortSignal.timeout(8000),
+      redirect: "error",
     });
-    if (!response.ok) return [];
-    return parseYouTubeFeed(await response.text());
+    if (!response.ok || !response.body || Number(response.headers.get("content-length")) > 1024 * 1024) { await response.body?.cancel(); return []; }
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 1024 * 1024) { await reader.cancel(); return []; }
+        chunks.push(value);
+      }
+    } finally { reader.releaseLock(); }
+    const data = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { data.set(chunk, offset); offset += chunk.length; }
+    return parseYouTubeFeed(new TextDecoder().decode(data));
   } catch { return []; }
 }

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Orbitron, Pirata_One, UnifrakturCook, Cormorant_Gara
 import "./globals.css";
 import "./gothic.css";
 import "./visitor-themes.css";
+import { SITE_URL, SITE_DESCRIPTION, serializeJsonLd } from "@/lib/seo";
 import { themeBootstrap } from "@/lib/visitor-theme";
 import ImageProtection from "@/components/ImageProtection";
 import InteractionSounds from "@/components/InteractionSounds";
@@ -37,10 +38,10 @@ const blackletter = UnifrakturCook({ subsets: ["latin"], weight: "700", variable
 const editorial = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-editorial", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.aureyx.xyz"),
-  title: "AUREYX",
-  description: "Music label that features a bunch of small aspiring artists and producers",
-  openGraph: { title:"AUREYX", description:"Independent electronic music and artist projects.", images:["/aureyx-youtube-banner.jpg"], type:"website" },
+  metadataBase: new URL(SITE_URL),
+  title: "Aureyx | Independent electronic music",
+  description: SITE_DESCRIPTION,
+  openGraph: { url:SITE_URL, title:"Aureyx", description:"Independent electronic music and artist projects.", images:["/aureyx-youtube-banner.jpg"], type:"website" },
   twitter: { card:"summary_large_image", title:"AUREYX", description:"Independent electronic music and artist projects.", images:["/aureyx-youtube-banner.jpg"] },
 };
 
@@ -63,7 +64,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${pirataOne.variable} ${blackletter.variable} ${editorial.variable} h-full antialiased`}
     >
-      <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", "@type": "Organization", name: "Aureyx", url: SITE_URL, description: SITE_DESCRIPTION }) }} /></head>
       <body className="aureyx-gothic-theme min-h-full flex flex-col"><AudioPlayerProvider><a className="skip-link" href="#main-content">Skip to content</a><ImageProtection /><InteractionSounds /><SiteAtmosphere /><SiteCompanions /><div id="main-content">{children}</div></AudioPlayerProvider><Analytics /></body>
     </html>
   );

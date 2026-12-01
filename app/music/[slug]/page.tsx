@@ -13,7 +13,7 @@ import "@/app/home.css";
 export function generateStaticParams() { return releases.map(({ slug }) => ({ slug })); }
 export async function generateMetadata({ params }: { params:Promise<{slug:string}> }):Promise<Metadata> {
   const release = getRelease((await params).slug); if (!release) return { title:"Release not found | Aureyx" };
-  return { title:`${release.title} | Aureyx`, description:`${release.format} by ${release.artist}. Preview and release links.`, openGraph:{ title:release.title,description:`${release.format} by ${release.artist}.`,images:[release.image],type:"music.album" } };
+  return { title:`${release.title} | Aureyx`, description:`${release.format} by ${release.artist}. Listen to a preview and find the full release.`, alternates:{canonical:`/music/${release.slug}`}, twitter:{card:"summary_large_image",title:release.title,description:`${release.format} by ${release.artist}.`,images:[release.image]}, openGraph:{ url:`/music/${release.slug}`, title:release.title,description:`${release.format} by ${release.artist}.`,images:[release.image],type:release.format === "Album" ? "music.album" : "music.song" } };
 }
 export default async function ReleasePage({ params }: { params:Promise<{slug:string}> }) {
   const release = getRelease((await params).slug); if (!release) notFound();
