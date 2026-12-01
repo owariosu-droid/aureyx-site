@@ -24,6 +24,20 @@ export default function Navbar() {
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
   useEffect(() => {
+    if (!searching) return;
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const panel = document.querySelector(".site-search-panel");
+      const controls = Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled)') || []);
+      const first = controls[0], last = controls.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { document.removeEventListener("keydown", trap); document.querySelector<HTMLElement>(".nav-search")?.focus(); };
+  }, [searching]);
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setSearching(true); }
       if (event.key === "Escape") { setSearching(false); setOpen(false); }
@@ -66,7 +80,7 @@ export default function Navbar() {
       </div>
     </nav>
     {searching && <div className="site-search-backdrop" role="dialog" aria-modal="true" aria-label="Search Aureyx" onMouseDown={(event) => { if (event.target === event.currentTarget) setSearching(false); }}>
-      <div className="site-search-panel"><div><Search /><input autoFocus type="search" placeholder="Search Aureyx" value={query} onChange={(event) => setQuery(event.target.value)} /><button type="button" onClick={() => setSearching(false)} aria-label="Close search"><X /></button></div>
+      <div className="site-search-panel"><div><Search /><input autoFocus type="search" aria-label="Search Aureyx" placeholder="Search Aureyx" value={query} onChange={(event) => setQuery(event.target.value)} /><button type="button" onClick={() => setSearching(false)} aria-label="Close search"><X /></button></div>
       <ul>{query && !results.length ? <li className="site-search-empty">No matches</li> : results.map((result) => <li key={result.href}>{(result.href.startsWith("https://") || result.href === "/for-fun/pitch-detector" || result.href === "/for-fun/bpm-finder") ? <a href={result.href} target={result.href.startsWith("https://") ? "_blank" : undefined} rel={result.href.startsWith("https://") ? "noopener noreferrer" : undefined} onClick={() => { setSearching(false); setQuery(""); }}><span>{result.label} ↗</span><small>{result.type}</small></a> : <Link href={result.href} onClick={() => { setSearching(false); setQuery(""); }}><span>{result.label}</span><small>{result.type}</small></Link>}</li>)}</ul><p>Press Esc to close <span aria-hidden="true">· </span><button type="button" role="switch" aria-label="Button sounds" aria-checked={buttonSounds} data-no-click-sound onClick={() => setButtonSounds(!buttonSounds)} style={{ display: "inline", color: "#c9c2d2", textDecoration: "underline", textUnderlineOffset: "3px" }}>Button sounds: {buttonSounds ? "On" : "Off"}</button></p></div>
     </div>}
   </>;

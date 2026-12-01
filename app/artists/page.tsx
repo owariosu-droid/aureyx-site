@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -6,6 +7,8 @@ import Footer from "@/components/Footer";
 import "@/app/home.css";
 import "@/app/artists/artists.css";
 import { artists } from "@/data/artists";
+
+export const metadata = pageMetadata("Artists | Aureyx", "Meet Lyrlvst, iyune, Dysto, Yoru Zenaku, GRiMVEX and prod. Jxzz. Find their music, videos and profiles.", "/artists");
 
 export default function ArtistsPage() {
   return (

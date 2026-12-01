@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -10,6 +11,8 @@ import "@/app/home.css";
 import "@/app/music/music.css";
 
 export const revalidate = 1800;
+
+export const metadata = pageMetadata("Music and releases | Aureyx", "Browse Aureyx releases, hear short Bandcamp previews, and watch free YouTube and SoundCloud uploads.", "/music");
 
 export default function MusicPage() {
   return (

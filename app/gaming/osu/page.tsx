@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -17,6 +18,8 @@ const projectStatuses: Record<string, string> = {
   "Death of the Endless": "Started",
   "Dork After Dark": "Started",
 };
+
+export const metadata = pageMetadata("osu! scores and mapping | Aureyx", "Browse favorite osu! plays, top and pinned scores, and mapping projects.", "/gaming/osu");
 
 export default function OsuPage() {
   const stats = profile.statistics;

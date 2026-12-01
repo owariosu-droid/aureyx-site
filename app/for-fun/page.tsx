@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Gamepad2 } from "lucide-react";
@@ -12,6 +13,8 @@ const apps = [
   { name: "BPM Finder", description: "Find the tempo of an audio file", href: "/for-fun/bpm-finder", image: "/tools/icons/bpm.svg" },
   { name: "Nox", description: "Listen to music in Nox", href: "https://aureyxneuralnetwork.vercel.app", image: "/tools/icons/nox.svg" },
 ];
+export const metadata = pageMetadata("Music tools and games | Aureyx", "Find a note with the voice pitch detector, estimate song tempo, or browse personal gaming projects.", "/for-fun");
+
 export default function ForFunPage() {
   return <div className="fun-portal fun-page"><Navbar /><main><header className="fun-heading"><p className="transmission-eyebrow">Outside the label</p><h1>For Fun</h1><p>Music tools, personal projects, and games.</p></header>
     <section className="fun-apps-section" aria-labelledby="music-tools"><div className="fun-apps-heading"><h2 id="music-tools">Music apps</h2><p>Choose a tool to get started.</p></div><div className="fun-app-grid">{apps.map(app => {

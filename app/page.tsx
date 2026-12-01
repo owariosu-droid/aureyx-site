@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -16,6 +17,8 @@ import { albums } from "@/data/albums";
 import "./home.css";
 import "./home-editorial.css";
 
+
+export const metadata = pageMetadata("Aureyx | Independent electronic music", "Music and releases from Aureyx artists, plus free pitch and BPM tools.", "/");
 
 export default function Home() {
   return (
@@ -74,7 +77,7 @@ export default function Home() {
           <HomeLinks />
         </section>
 
-        <section className="transmission-section transmission-explore" aria-label="More from Aureyx"><a className="transmission-explore-card nocturna-card" href="https://nocturnakits.gumroad.com/l/oeveok" target="_blank" rel="noopener noreferrer"><Image src="/nocturna-cover.png" alt="" fill sizes="(max-width: 700px) 92vw, 45vw" className="nocturna-card-art" /><span className="nocturna-card-shade" /><div><p className="transmission-eyebrow">07 / Sound kits</p><ArrowUpRight className="transmission-explore-arrow" /><span className="nocturna-moon" role="img" aria-label="Nocturna crescent moon logo from the cover" /><h2>Nocturna</h2><p>Sounds by iyune, used in music across Aureyx.</p><strong>$2</strong><span>Browse sound kits ↗</span></div></a><Link className="transmission-explore-card" href="/artists"><p className="transmission-eyebrow">08 / The collective</p><ArrowUpRight className="transmission-explore-arrow" /><h2>Meet the<br /><em>artists.</em></h2><p>Get to know the artists and hear their music.</p><span>View artist profiles ↗</span></Link></section>
+        <section className="transmission-section transmission-explore" aria-label="More from Aureyx"><a id="nocturna" className="transmission-explore-card nocturna-card" href="https://nocturnakits.gumroad.com/l/oeveok" target="_blank" rel="noopener noreferrer"><Image src="/nocturna-cover.png" alt="" fill sizes="(max-width: 700px) 92vw, 45vw" className="nocturna-card-art" /><span className="nocturna-card-shade" /><div><p className="transmission-eyebrow">07 / Sound kits</p><ArrowUpRight className="transmission-explore-arrow" /><span className="nocturna-moon" role="img" aria-label="Nocturna crescent moon logo from the cover" /><h2>Nocturna</h2><p>Sounds by iyune, used in music across Aureyx.</p><strong>$2</strong><span>Browse sound kits ↗</span></div></a><Link className="transmission-explore-card" href="/artists"><p className="transmission-eyebrow">08 / The collective</p><ArrowUpRight className="transmission-explore-arrow" /><h2>Meet the<br /><em>artists.</em></h2><p>Get to know the artists and hear their music.</p><span>View artist profiles ↗</span></Link></section>
         <div className="transmission-signoff"><Image src="/aureyx-space-background.jpg" alt="" fill sizes="(max-width: 1200px) 100vw, 1200px" className="transmission-signoff-art" /><h2 className="transmission-endmark gothic-wordmark gothic-wordmark--footer"><a href="https://linktr.ee/dystofuturemusic23" target="_blank" rel="noopener noreferrer" aria-label="Open the Aureyx Linktree"><span>Aureyx</span></a></h2><p>Independent electronic music.</p><div><a className="social-icon-link" href="https://open.spotify.com/artist/1IwiBlGpQaMr8dV7u5LtjI" target="_blank" rel="noopener noreferrer"><SocialIcon platform="Spotify" />Spotify</a><a className="social-icon-link" href="https://dystofuturemusic.bandcamp.com/" target="_blank" rel="noopener noreferrer"><SocialIcon platform="Bandcamp" />Bandcamp</a><a className="social-icon-link" href="https://linktr.ee/dystofuturemusic23" target="_blank" rel="noopener noreferrer"><SocialIcon platform="Linktree" />Connect</a></div></div>
         </div>
       </main>

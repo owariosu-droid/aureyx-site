@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const artist = artists.find((item) => item.slug === slug);
-  return artist ? { title:`${artist.name} | Aureyx`, description:artist.bio, openGraph:{ title:`${artist.name} | Aureyx`,description:artist.bio,images:[artist.cover || artist.image || "/aureyx-youtube-banner.jpg"] } } : { title:"Artist not found | Aureyx" };
+  return artist ? { title:`${artist.name} | Aureyx`, description:artist.bio, alternates:{canonical:`/artists/${artist.slug}`}, twitter:{card:"summary_large_image",title:`${artist.name} | Aureyx`,description:artist.bio,images:[artist.cover || artist.image || "/aureyx-youtube-banner.jpg"]}, openGraph:{ url:`/artists/${artist.slug}`, title:`${artist.name} | Aureyx`,description:artist.bio,images:[artist.cover || artist.image || "/aureyx-youtube-banner.jpg"] } } : { title:"Artist not found | Aureyx" };
 }
 
 export default async function ArtistProfilePage({ params }: { params: Promise<{ slug: string }> }) {
