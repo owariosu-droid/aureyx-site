@@ -40,6 +40,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/previews/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nosnippet" }],
+      },
+      {
+        source: "/hanatekk-previews/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nosnippet" }],
+      },
+      {
         source: "/api/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },

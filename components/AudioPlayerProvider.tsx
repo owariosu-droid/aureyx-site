@@ -50,7 +50,7 @@ export default function AudioPlayerProvider({ children }: { children: React.Reac
       <a className="player-external" href={current.link} target="_blank" rel="noopener noreferrer" aria-label="Open full release"><ExternalLink /></a>
       <button className="player-minimize" type="button" onClick={() => setMinimized(!minimized)} aria-label={minimized ? "Expand player" : "Minimize player"}>{minimized ? <ChevronUp/> : <ChevronDown/>}</button>
       <button className="player-close" type="button" onClick={() => { audio.current?.pause(); setCurrent(null); setPlaying(false); }} aria-label="Close player"><X /></button>
-      <audio ref={audio} src={current.src} preload="metadata" onLoadedMetadata={(event) => { setDuration(event.currentTarget.duration); event.currentTarget.volume=volume; }} onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => skip(1)} />
+      <audio ref={audio} src={current.src} controlsList="nodownload noplaybackrate" preload="metadata" onLoadedMetadata={(event) => { setDuration(event.currentTarget.duration); event.currentTarget.volume=volume; }} onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => skip(1)} />
     </aside>}
   </PlayerContext.Provider>;
 }

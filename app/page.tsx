@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { SITE_TITLE, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -18,7 +18,7 @@ import "./home.css";
 import "./home-editorial.css";
 
 
-export const metadata = pageMetadata("Aureyx | Independent electronic music", "Music and releases from Aureyx artists, plus free pitch and BPM tools.", "/");
+export const metadata = pageMetadata(SITE_TITLE, "Music and releases from Aureyx artists, plus free pitch and BPM tools.", "/");
 
 export default function Home() {
   return (
