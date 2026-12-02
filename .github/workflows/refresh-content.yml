@@ -101,6 +101,7 @@ jobs:
             exit 1
           fi
       - run: node --test scripts/*.test.mjs
+      - run: python scripts/check-public-audio.py
       - run: npm run check
       - name: Commit refreshed snapshots and artwork
         if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
