@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import LinkedYouTubeChannel from "@/components/LinkedYouTubeChannel";
 import iyuneChannel from "@/data/external/iyune-channel.json";
 import HeroWordmark from "@/components/HeroWordmark";
+import HomeLightEffects from "@/components/HomeLightEffects";
 import Footer from "@/components/Footer";
 import HomeVideoFeeds from "@/components/HomeVideoFeeds";
 import HomeLinks from "@/components/HomeLinks";
@@ -16,6 +17,7 @@ import { artists } from "@/data/artists";
 import { albums } from "@/data/albums";
 import "./home.css";
 import "./home-editorial.css";
+import "./home-light-effects.css";
 
 
 export const metadata = pageMetadata(SITE_TITLE, "Music and releases from Aureyx artists, plus free pitch and BPM tools.", "/");
@@ -23,6 +25,7 @@ export const metadata = pageMetadata(SITE_TITLE, "Music and releases from Aureyx
 export default function Home() {
   return (
     <div className="transmission-home home-editorial">
+      <HomeLightEffects />
       <Navbar />
       <main>
         <section className="transmission-hero" aria-labelledby="home-title">

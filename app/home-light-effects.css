@@ -1,0 +1,17 @@
+/* Light homepage only. All decoration stays behind content and ignores input. */
+html[data-theme=light] #main-content .home-editorial .home-paper{background:radial-gradient(ellipse at 0 15%,#dce9f333,transparent 45%),radial-gradient(ellipse at 100% 65%,#e2d9f033,transparent 45%),#fff}
+html[data-theme=light] #main-content .home-editorial .home-paper .transmission-ticker{background:linear-gradient(110deg,#f3f5f7,#faf8f1 45%,#f1edf7 80%,#f3f5f7);background-size:200% 100%;animation:paper-spectrum 22s ease-in-out infinite alternate}
+html[data-theme=light] #main-content .home-editorial .home-paper .transmission-ticker b{color:#796b87;text-shadow:0 0 15px #b5a3cf66}
+html[data-theme=light] #main-content .home-editorial .home-paper .transmission-section::after{background:linear-gradient(90deg,#dcdcdf,#bfc8d9 35%,#c8b9d4 65%,#dcdcdf)}
+html[data-theme=light] #main-content .home-editorial .home-paper :is(.transmission-founder-copy,.home-video-channel,.home-linktree-card,.transmission-explore-card){background-image:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,0%),#dcd3ef26,transparent 65%);transition:box-shadow .4s,border-color .4s,translate .4s,background-color .4s}
+html[data-theme=light] #main-content .home-editorial .home-paper [data-light-hover=true]{background-image:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#cdddf355,transparent 65%);border-color:#a89bb7;box-shadow:0 18px 45px #42355512,inset 0 1px #fff}
+html[data-theme=light] #main-content .home-editorial .home-paper .transmission-intro-copy{border-image:linear-gradient(#8e789e,#a8b7c9,#dacbb0) 1}
+html[data-theme=light] #main-content .home-editorial .home-paper .transmission-section h2{ text-shadow:0 3px 0 #36334006 }
+html[data-theme=light] #main-content .home-editorial .home-paper .home-music-covers{transition:translate .55s,filter .55s}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-theme=light] #main-content .home-editorial .home-paper :is(.home-linktree-card,.home-video-channel,.transmission-explore-card):hover{translate:0 -5px}
+ html[data-theme=light] #main-content .home-editorial .home-paper .home-music-covers:hover{translate:0 -8px;filter:drop-shadow(0 16px 18px #50406422)}
+ html[data-theme=light] #main-content .home-editorial .home-paper .transmission-button:hover{box-shadow:0 7px 18px #57456418}
+}
+@keyframes paper-spectrum{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){html[data-theme=light] #main-content .home-editorial .home-paper .transmission-ticker{animation:none}html[data-theme=light] #main-content .home-editorial .home-paper :is(.home-music-covers,.home-video-channel,.home-linktree-card,.transmission-explore-card,.transmission-founder-copy){transition:none;translate:none}}
