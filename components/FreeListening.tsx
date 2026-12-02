@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import SoundCloudPlayer from "@/components/SoundCloudPlayer";
 import YouTubePlayer from "@/components/YouTubePlayer";
 import YouTubeChannelPlayer from "@/components/YouTubeChannelPlayer";
 import SocialIcon from "@/components/SocialIcon";
@@ -60,7 +61,7 @@ export default async function FreeListening({ artistName }: { artistName?: strin
         return <article className="free-media-card free-soundcloud-card" key={track.id}>
           <div className="free-soundcloud-art"><Image src={track.image} alt={`${track.title} cover`} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 28vw" /></div>
           <div className="free-card-copy"><p className="free-card-artist">{track.artist}</p><h4><a href={track.link} target="_blank" rel="noopener noreferrer">{track.title}</a></h4><time dateTime={track.published}>{date(track.published)}</time></div>
-          {embed && <details className="free-soundcloud-player"><summary><Play size={14} aria-hidden="true" />Open player</summary><iframe src={embed} title={`${track.title} on SoundCloud`} loading="lazy" height="166" allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" /></details>}
+          {embed && <SoundCloudPlayer src={embed} title={track.title} />}
         </article>;
       })}</div> : <p className="free-listening-note">The tracks couldn’t be loaded right now. You can still listen on the artists’ SoundCloud pages.</p>}
       <div className="free-soundcloud-links">{sources.map((source) => <a key={source.slug} href={`https://soundcloud.com/${source.slug}`} target="_blank" rel="noopener noreferrer"><SocialIcon platform="SoundCloud" />{source.name} on SoundCloud <ArrowUpRight size={14} /></a>)}</div>

@@ -32,6 +32,8 @@ export default function AudioPlayerProvider({ children }: { children: React.Reac
     setCurrent(track); setElapsed(0); setPlaying(true); setMinimized(false);
   }, [current]);
   const toggle = useCallback(() => { if (!audio.current) return; if (audio.current.paused) void audio.current.play(); else audio.current.pause(); }, []);
+  // Time/volume updates belong to the player UI, not every catalog subscriber.
+  const contextValue = useMemo(() => ({ current, playing, play, toggle }), [current, playing, play, toggle]);
   const skip = useCallback((step: number) => {
     if (!current || !playlist.length) return;
     const index = playlist.findIndex((track) => track.src === current.src);
@@ -39,7 +41,7 @@ export default function AudioPlayerProvider({ children }: { children: React.Reac
   }, [current, playlist]);
   useEffect(() => { if (current && playing) void audio.current?.play().catch(() => setPlaying(false)); }, [current, playing]);
 
-  return <PlayerContext.Provider value={{ current, playing, play, toggle }}>
+  return <PlayerContext.Provider value={contextValue}>
     {children}
     {current && <aside className={`persistent-player${minimized ? " is-minimized" : ""}`} aria-label="Audio preview player">
       <Image src={current.image} alt="" width={64} height={64} />

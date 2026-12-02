@@ -6,19 +6,27 @@ export default function HeroWordmark() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let visible = true;
     const paint = () => {
       frame = 0;
       const amount = motion.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / 440));
       mark.current?.style.setProperty("--echo-offset", amount * 16 + "px");
       mark.current?.style.setProperty("--echo-strength", String(amount));
     };
-    const update = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const update = () => { if (visible && !document.hidden && !frame) frame = requestAnimationFrame(paint); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) update();
+      else { cancelAnimationFrame(frame); frame = 0; }
+    });
+    if (mark.current) observer.observe(mark.current);
     paint();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     motion.addEventListener("change", update);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       motion.removeEventListener("change", update);
