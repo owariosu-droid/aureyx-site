@@ -26,8 +26,9 @@ export default function SiteCompanions() {
     let pollTimer: ReturnType<typeof setTimeout> | undefined;
     let layoutTimer: ReturnType<typeof setTimeout> | undefined;
     let request: AbortController | null = null;
-    let controls = Array.from(document.querySelectorAll<HTMLElement>(controlsQuery));
-    let controlsChanged = false;
+    let controls: HTMLElement[] = [];
+    let controlsChanged = true;
+    let watching = false;
 
     const eligibility = () => ({ visible: document.visibilityState === "visible", online: navigator.onLine, desktop: desktop.matches && !touch.matches });
 
@@ -55,6 +56,7 @@ export default function SiteCompanions() {
 
     function scheduleLayout() {
       if (!layer.current || disposed) return;
+      if (!eligibility().desktop || !eligibility().visible) return;
       layer.current.dataset.settling = "true";
       clearTimeout(layoutTimer);
       layoutTimer = setTimeout(checkCorners, 200);
@@ -91,6 +93,21 @@ export default function SiteCompanions() {
       if (layer.current) layer.current.dataset.paused = current.visible ? "false" : "true";
       if (!current.online) setHealth("offline");
       if (!current.visible || !current.online || !current.desktop) request?.abort();
+      const shouldWatch = current.desktop && current.visible;
+      if (shouldWatch !== watching) {
+        watching = shouldWatch;
+        if (watching) {
+          controlsChanged = true;
+          observer.observe(document.body, { subtree: true, childList: true });
+          window.addEventListener("scroll", scheduleLayout, { passive: true });
+        } else {
+          observer.disconnect();
+          window.removeEventListener("scroll", scheduleLayout);
+          clearTimeout(layoutTimer);
+          controls = [];
+          if (layer.current) { layer.current.dataset.left = "hidden"; layer.current.dataset.right = "hidden"; }
+        }
+      }
       schedulePoll();
       scheduleLayout();
     }
@@ -101,11 +118,9 @@ export default function SiteCompanions() {
       const changed = records.some((record) => [...record.addedNodes, ...record.removedNodes].some((node) => node instanceof Element && (node.matches(controlsQuery) || node.querySelector(controlsQuery))));
       if (changed) { controlsChanged = true; scheduleLayout(); }
     });
-    observer.observe(document.body, { subtree: true, childList: true });
     document.addEventListener("visibilitychange", environmentChanged);
     window.addEventListener("online", environmentChanged);
     window.addEventListener("offline", environmentChanged);
-    window.addEventListener("scroll", scheduleLayout, { passive: true });
     window.addEventListener("resize", scheduleLayout, { passive: true });
     desktop.addEventListener("change", environmentChanged);
     touch.addEventListener("change", environmentChanged);

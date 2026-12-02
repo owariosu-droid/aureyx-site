@@ -1,0 +1,35 @@
+/* Paused decoration retains its current appearance without consuming frames. */
+html[data-animation-paused] *,
+html[data-animation-paused] *::before,
+html[data-animation-paused] *::after,
+[data-animation-paused],
+[data-animation-paused] *,
+[data-animation-paused]::before,
+[data-animation-paused]::after,
+[data-animation-paused] *::before,
+[data-animation-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+/* This tiny mask is the exact displayed crop of the original cover. */
+html .nocturna-moon {
+  -webkit-mask-image: url('/nocturna-moon-mask.png');
+  mask-image: url('/nocturna-moon-mask.png');
+  -webkit-mask-size: 76px 76px;
+  mask-size: 76px 76px;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Touch devices keep the artwork and lighting without full-screen animation
+   layers or continuously repainted gradients. Hover responses stay on desktop. */
+@media (hover: none), (pointer: coarse) {
+  body.aureyx-gothic-theme::before,
+  body.aureyx-gothic-theme::after,
+  html[data-theme=light] #main-content .home-editorial .home-paper .transmission-ticker,
+  .transmission-texture::before,
+  .transmission-texture::after,
+  .hanatekk-section::before {
+    animation: none !important;
+  }
+}

@@ -17,17 +17,39 @@ export default function SiteAtmosphere() {
       return;
     }
     let frame = 0;
+    let available = 0;
     const updateProgress = () => {
-      cancelAnimationFrame(frame);
+      if (frame || document.hidden) return;
       frame = requestAnimationFrame(() => {
-        const available = document.documentElement.scrollHeight - window.innerHeight;
+        frame = 0;
         const value = available > 0 ? Math.min(1, window.scrollY / available) : 0;
         progress.current?.style.setProperty("--scroll-progress", String(value));
       });
     };
-    updateProgress();
+    const measure = () => {
+      available = document.documentElement.scrollHeight - window.innerHeight;
+      updateProgress();
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(document.body);
+    measure();
     window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
+    // Keep decoration, but only animate it while its section can be seen.
+    const animatedRegions = document.querySelectorAll<HTMLElement>(".transmission-hero,.transmission-section,.transmission-ticker,.iyune-dream-section");
+    const animationObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-animation-paused", !entry.isIntersecting);
+      }
+    });
+    animatedRegions.forEach((target) => animationObserver.observe(target));
+    const visibilityChanged = () => {
+      document.documentElement.toggleAttribute("data-animation-paused", document.hidden);
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+      else measure();
+    };
+    document.addEventListener("visibilitychange", visibilityChanged);
+    visibilityChanged();
     const targets = document.querySelectorAll<HTMLElement>("main > header, main > section, .artist-directory-card, .artist-profile-card, .osu-panel, .home-video-channel, .transmission-release, .home-linktree-card, .fun-card");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const observer = new IntersectionObserver((entries) => {
@@ -47,7 +69,12 @@ export default function SiteAtmosphere() {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("resize", measure);
+      document.removeEventListener("visibilitychange", visibilityChanged);
+      document.documentElement.removeAttribute("data-animation-paused");
+      animatedRegions.forEach((target) => target.removeAttribute("data-animation-paused"));
+      animationObserver.disconnect();
+      resize.disconnect();
       observer.disconnect();
     };
   }, [pathname]);

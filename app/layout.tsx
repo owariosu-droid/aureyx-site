@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Orbitron, Pirata_One, UnifrakturCook, Cormorant_Gara
 import "./globals.css";
 import "./gothic.css";
 import "./visitor-themes.css";
+import "./performance.css";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, serializeJsonLd } from "@/lib/seo";
 import { themeBootstrap } from "@/lib/visitor-theme";
 import ImageProtection from "@/components/ImageProtection";
@@ -18,24 +19,27 @@ const geistSans = Geist({
 });
 
 const geistMono = Geist_Mono({
+  preload: false,
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
 const orbitron = Orbitron({
+  preload: false,
   variable: "--font-orbitron",
   subsets: ["latin"],
   weight: "variable",
 });
 
 const pirataOne = Pirata_One({
+  preload: false,
   variable: "--font-pirata-one",
   subsets: ["latin"],
   weight: "400",
 });
 
 const blackletter = UnifrakturCook({ subsets: ["latin"], weight: "700", variable: "--font-blackletter", display: "swap" });
-const editorial = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-editorial", display: "swap" });
+const editorial = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-editorial", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
