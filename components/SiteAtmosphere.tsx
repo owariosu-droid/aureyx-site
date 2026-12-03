@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export default function SiteAtmosphere() {
   const progress = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const allowsMicrophone = (path: string) => path === "/for-fun/pitch-detector" || path === "/for-fun/bpm-finder";
+  const allowsMicrophone = (path: string) => path === "/studio" || path === "/for-fun/pitch-detector" || path === "/for-fun/bpm-finder";
   const documentMicrophonePolicy = useRef(allowsMicrophone(pathname));
 
   useEffect(() => {
