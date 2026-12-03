@@ -65,6 +65,8 @@ export default function Home() {
 
         <HanatekkFeature />
 
+        <section className="transmission-section nox-feature" aria-labelledby="studio-heading"><div><p className="transmission-eyebrow">The app / Free creative tools</p><h2 id="studio-heading">Aureyx Studio</h2><p>Crop a cover, export an MP3, find a note, or check a track’s tempo. One place for the small jobs between making music.</p><Link className="transmission-button" href="/studio">Open Studio <ArrowUpRight size={17} /></Link></div><div className="nox-feature-sigil" aria-hidden="true"><span>A / S</span></div></section>
+
         <section className="transmission-section nox-feature" aria-labelledby="nox-heading">
           <div><p className="transmission-eyebrow">Connected project / Nox</p><h2 id="nox-heading">Listen with Nox.</h2><p>A music player with audio-reactive visuals and a private library for your music.</p><a className="transmission-button" href="https://aureyxneuralnetwork.vercel.app" target="_blank" rel="noopener noreferrer">Open Nox <ArrowUpRight size={17} /></a></div>
           <div className="nox-feature-sigil" aria-hidden="true"><span>nox</span></div>

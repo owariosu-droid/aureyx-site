@@ -13,7 +13,7 @@ import { buttonSoundsSnapshot, setButtonSounds, subscribeButtonSounds } from "@/
 const links = [
   { name: "Home", href: "/" }, { name: "Artists", href: "/artists" },
   { name: "Music", href: "/music" }, { name: "Videos", href: "/videos", icon: "YouTube" },
-  { name: "For Fun", href: "/for-fun" },
+  { name: "Studio", href: "/studio" }, { name: "For Fun", href: "/for-fun" },
   { name: "Nocturna", href: "https://nocturnakits.gumroad.com/l/oeveok", external: true },
 ];
 
@@ -52,6 +52,7 @@ export default function Navbar() {
   const results = useMemo(() => {
     const value = query.trim().toLowerCase(); if (!value) return [];
     const destinations = [
+      { label:"Aureyx Studio", type:"App", href:"/studio", terms:"crop image artwork mp3 download youtube convert pitch bpm tools" },
       { label:"Geometry Dash", type:"Personal showcase", href:"/gaming/geometry-dash", terms:"geometry dash game progress videos" },
       { label:"Audio BPM Finder", type:"Music tool", href:"/for-fun/bpm-finder", terms:"tempo beat bpm audio song loop detector" },
       { label:"Nox — music player", type:"Connected project", href:"https://aureyxneuralnetwork.vercel.app", terms:"nox vault audio visualizer private music" },
