@@ -10,7 +10,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-SLOTS = threading.BoundedSemaphore(2)
+SLOTS = threading.BoundedSemaphore(1)
 LOCK = threading.Lock()
 ATTEMPTS = []
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")

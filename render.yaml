@@ -1,0 +1,15 @@
+# Optional YouTube converter only; the website stays on Vercel.
+# Free services sleep after 15 minutes idle. Test extraction before upgrading.
+services:
+  - type: web
+    name: aureyx-youtube-converter
+    runtime: docker
+    plan: free
+    rootDir: services/youtube-mp3
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MEDIA_SERVICE_TOKEN
+        generateValue: true
+      - key: HOURLY_LIMIT
+        value: "20"
