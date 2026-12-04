@@ -9,7 +9,7 @@ const profiles = [
     image: "/aureyx-space-background.jpg",
     links: [
       ["Instagram", "https://instagram.com/aureyx_music"],
-      ["TikTok", "https://tiktok.com/@aureyxmusic"],
+      ["TikTok", "https://www.tiktok.com/@aureyxcollective"],
       ["YouTube", "https://www.youtube.com/@Aureyx-u6c"],
       ["SoundCloud", "https://soundcloud.com/dysto-music-318311836"],
       ["Spotify", "https://open.spotify.com/artist/1IwiBlGpQaMr8dV7u5LtjI"],
