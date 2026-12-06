@@ -5,7 +5,7 @@ import SoundCloudPlayer from "@/components/SoundCloudPlayer";
 import YouTubePlayer from "@/components/YouTubePlayer";
 import YouTubeChannelPlayer from "@/components/YouTubeChannelPlayer";
 import SocialIcon from "@/components/SocialIcon";
-import { getYouTubeVideos } from "@/lib/youtube-feed";
+import { getYouTubeVideos, type YouTubeVideo } from "@/lib/youtube-feed";
 import { getSoundCloudTracks, soundCloudEmbedUrl, soundCloudSources } from "@/lib/soundcloud";
 import { artists } from "@/data/artists";
 import { mergedMusicVideos } from "@/data/music-youtube";
@@ -25,7 +25,7 @@ export default async function FreeListening({ artistName }: { artistName?: strin
     Promise.all(channels.filter((channel) => !artistName || channel.name === artistName).map(async (channel) => {
       const live = await getYouTubeVideos(channel.id);
       const cached = mergedMusicVideos(channel.id, live);
-      const saved = cached.length ? cached : artists.find((artist) => artist.name === channel.name)?.featuredVideos || [];
+      const saved: YouTubeVideo[] = cached.length ? cached : artists.find((artist) => artist.name === channel.name)?.featuredVideos || [];
       return { ...channel, videos: saved.slice(0, 2) };
     })),
     getSoundCloudTracks(artistName),
@@ -44,7 +44,7 @@ export default async function FreeListening({ artistName }: { artistName?: strin
             return true;
           });
           return videos.length ? videos.map((video) => <article className="free-media-card" key={video.id}>
-            <YouTubePlayer id={video.id} title={`${channel.name}: ${video.title}`} />
+            <YouTubePlayer id={video.id} views={video.views} title={`${channel.name}: ${video.title}`} />
             <div className="free-card-copy"><p className="free-card-artist">{channel.name}</p><h4><a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">{video.title}</a></h4><time dateTime={video.published}>{date(video.published)}</time></div>
           </article>) : channel.videos.length ? [] : [<article className="free-media-card free-channel-card" key={channel.id}>
             <div className="free-card-copy"><p className="free-card-artist">{channel.name}</p><h4>Latest uploads</h4></div>

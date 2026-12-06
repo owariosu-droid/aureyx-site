@@ -47,3 +47,10 @@ test("requests public feeds with periodic revalidation and handles outages", asy
   fetch.mock.mockImplementation(async () => new Response("Unavailable", { status: 503 }));
   assert.deepEqual(await getYouTubeVideos("UC7xSxOfYmUlZ8jIp_567M6w"), []);
 });
+
+test("platform view counts include zero and exclude malformed or oversized values", () => {
+  const withViews = value => entry("EN6TLOaZOMo", "Upload").replace("</entry>", `<media:community><media:statistics views="${value}"/></media:community></entry>`);
+  assert.equal(parseYouTubeFeed(withViews("0"))[0].views, 0);
+  assert.equal(parseYouTubeFeed(withViews("12345"))[0].views, 12345);
+  for (const value of ["-1", "1.5", "NaN", "Infinity", "9007199254740992", "hidden"]) assert.equal(parseYouTubeFeed(withViews(value))[0].views, undefined);
+});

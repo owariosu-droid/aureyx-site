@@ -39,7 +39,7 @@ async function syncChannel(config) {
   if (!channelId || !/^UC[\w-]{22}$/.test(channelId)) channelId = channelIdFromPage(await fetchText(url, 10 * 1024 * 1024));
   if (!channelId) throw new Error("Could not resolve " + config.handle + "; keeping the saved snapshot");
   const xml = await fetchText("https://www.youtube.com/feeds/videos.xml?channel_id=" + channelId, 1024 * 1024);
-  const videos = parseYouTubeFeed(xml);
+  const videos = parseYouTubeFeed(xml).map(video => ({ ...video, ...(video.views === undefined && saved.videos.find(previous => previous.id === video.id)?.views !== undefined ? { views: saved.videos.find(previous => previous.id === video.id).views } : {}) }));
   if (!videos.length && (saved.videos.length || !xml.includes("yt:channel:" + channelId))) throw new Error("No verified video entries returned; keeping the saved snapshot");
   const snapshot = { name: config.name, handle: config.handle, url, channelId, videos };
   const output = JSON.stringify(snapshot, null, 2) + "\n";

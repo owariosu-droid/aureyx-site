@@ -44,7 +44,7 @@ export function setButtonSounds(enabled: boolean) {
 
 export function clickSoundTarget(event: Pick<MouseEvent, "target" | "button" | "isTrusted">) {
   if (!event.isTrusted || event.button !== 0 || !(event.target instanceof Element)) return null;
-  const button = event.target.closest<HTMLElement>('button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"],summary,a.transmission-button,a.release-preview-button');
+  const button = event.target.closest<HTMLElement>('button,a[href],input:not([type="hidden"]),select,textarea,[role="button"],[role="tab"],[role="switch"],summary,audio[controls],video[controls]');
   if (!button || button.matches(":disabled") || button.closest('[inert],[aria-disabled="true"],[data-no-click-sound]')) return null;
   return button;
 }

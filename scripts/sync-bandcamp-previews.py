@@ -179,7 +179,7 @@ def generate_clip(release, existing, refresh=False):
             except (ValueError, OSError, subprocess.SubprocessError):
                 pass
         if legacy:
-            source, seconds = legacy, MAX_SECONDS
+            source, seconds = legacy, min(MAX_SECONDS - .1, probe(legacy) / 2)
         else:
             stream, seconds = source_track(release)
             source = temporary / "source.mp3"

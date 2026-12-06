@@ -8,6 +8,7 @@ import LinkedYouTubeChannel from "@/components/LinkedYouTubeChannel";
 import iyuneChannel from "@/data/external/iyune-channel.json";
 import HeroWordmark from "@/components/HeroWordmark";
 import HomeLightEffects from "@/components/HomeLightEffects";
+import HomeHelix from "@/components/HomeHelix";
 import Footer from "@/components/Footer";
 import HomeVideoFeeds from "@/components/HomeVideoFeeds";
 import HomeLinks from "@/components/HomeLinks";
@@ -43,6 +44,7 @@ export default function Home() {
         </section>
 
         <div className="home-paper">
+        <HomeHelix />
         <div className="transmission-ticker" aria-hidden="true"><span>INDEPENDENT ARTISTS</span><b>✦</b><span>ELECTRONIC MUSIC</span><b>✦</b><span>AUREYX COLLECTIVE</span><b>✦</b><span>MUSIC &amp; ART</span></div>
 
         <section id="collective" className="transmission-section transmission-intro">

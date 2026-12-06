@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Pause, Play, Shuffle } from "lucide-react";
+import { stopAtPreviewEnd } from "@/lib/preview";
 
 const previews = [
   { title: "MOUSOU REBOOT", src: "/hanatekk-previews/mousoureboot.wav" },
@@ -62,7 +63,7 @@ export default function HanatekkFeature() {
           <span className="hanatekk-play-state" aria-hidden="true">{playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}</span>
         </button>
         <div className="hanatekk-preview-status"><Shuffle size={15} aria-hidden="true" /><span>Previewing</span><strong>{previews[current].title}</strong></div>
-        <audio ref={audio} src={previews[current].src} controls controlsList="nodownload noplaybackrate" preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} aria-label={`${previews[current].title} excerpt`} />
+        <audio ref={audio} src={previews[current].src} controls controlsList="nodownload noplaybackrate" preload="none" onTimeUpdate={event => stopAtPreviewEnd(event.currentTarget)} onSeeked={event => stopAtPreviewEnd(event.currentTarget)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} aria-label={`${previews[current].title} excerpt`} />
         <p>Hover the logo to shuffle. Tap it on mobile.</p>
       </div>
       <div className="hanatekk-copy">
