@@ -26,7 +26,7 @@ export const artists: Artist[] = [
     accent: "#f05cae",
     bio: "Lyrlvst is a producer who makes breakcore and neo trance/house music.",
     image: artistArtwork.lyrlvst.src,
-    cover: artistArtwork.lyrlvst.src,
+    cover: "/members/lyrlvst-iliveinagony-optimized.jpg",
     youtubeChannelId: "UC7xSxOfYmUlZ8jIp_567M6w",
     blog: true,
     albums: [{ title: "iliveinagony", image: "/members/lyrlvst-profile-optimized.jpg", href: "https://www.youtube.com/watch?v=EN6TLOaZOMo" }],
