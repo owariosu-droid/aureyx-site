@@ -9,6 +9,7 @@ export default function SiteOpening() {
   const skip = useRef<HTMLButtonElement>(null);
   const dismiss = useRef<() => void>(() => {});
   useEffect(() => {
+    if (!visible) return;
     const main = document.getElementById("main-content");
     const previous = document.activeElement;
     const originalInert = main?.inert ?? false;
@@ -60,7 +61,7 @@ export default function SiteOpening() {
       document.removeEventListener("visibilitychange", hidden);
       restore();
     };
-  }, []);
+  }, [visible]);
   if (!visible) return null;
   return <div ref={layer} className="site-opening" role="dialog" aria-modal="true" aria-label="Opening Aureyx">
     <div className="opening-grain" aria-hidden="true" />

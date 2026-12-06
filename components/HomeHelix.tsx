@@ -35,7 +35,7 @@ export default function HomeHelix() {
     const draw = (timestamp: number) => {
       frame = 0;
       if (disposed || document.hidden || !onScreen || Math.min(height, paperBottom - scroll) - Math.max(0, paperTop - scroll) <= 1) return;
-      const constrained = mobile.matches || device.connection?.saveData || (device.deviceMemory !== undefined && device.deviceMemory <= 4);
+      const constrained = mobile.matches || device.connection?.saveData || navigator.hardwareConcurrency <= 4 || (device.deviceMemory !== undefined && device.deviceMemory <= 4);
       const interval = constrained ? 1000 / 24 : 1000 / 30;
       if (!motion.matches && timestamp - last < interval) { frame = requestAnimationFrame(draw); return; }
       const delta = last ? Math.min(80, timestamp - last) : 0;
@@ -64,15 +64,23 @@ export default function HomeHelix() {
           context.strokeStyle = `rgba(${colors[2]},${light ? .12 : .16})`; context.lineWidth = .6; context.stroke();
         }
       }
-      // Back-to-front particles create depth without WebGL or per-dot blur filters.
+      for (let strand = 0; strand < 2; strand++) {
+        context.beginPath();
+        for (let index = strand; index < points.length; index += 2) {
+          const point = points[index];
+          if (index === strand) context.moveTo(point.x, point.y);
+          else context.lineTo(point.x, point.y);
+        }
+        context.strokeStyle = `rgba(${colors[strand]},${light ? .14 : .2})`;
+        context.lineWidth = .7; context.stroke();
+      }
+      // Back-to-front glow sprites create depth without WebGL or per-dot filters.
       points.sort((a, b) => a.depth - b.depth);
       for (const point of points) {
         const edge = Math.max(0, Math.min(1, point.y / (height * .2), (height - point.y) / (height * .18)));
         context.globalAlpha = (.24 + point.depth * .7) * edge;
         const size = point.size * (constrained ? 2.4 : 2.8);
         context.drawImage(sprites[point.strand], point.x - size / 2, point.y - size / 2, size, size);
-        context.beginPath(); context.arc(point.x, point.y, .7 + point.depth * .8, 0, Math.PI * 2);
-        context.fillStyle = `rgb(${colors[point.strand]})`; context.fill();
       }
       context.globalAlpha = 1;
       // A sparse outer dust field follows the same scroll phase.
@@ -80,7 +88,8 @@ export default function HomeHelix() {
         const x = ((index * 179.17 + Math.sin(turn * .4 + index) * 30) % width + width) % width;
         const y = ((index * 97.13 - smoothScroll * .065 + phase * 14) % height + height) % height;
         context.fillStyle = `rgba(${colors[index % 3]},${light ? .22 : .32})`;
-        context.beginPath(); context.arc(x, y, index % 3 === 0 ? 1.2 : .7, 0, Math.PI * 2); context.fill();
+        const size = index % 3 === 0 ? 1.5 : 1;
+        context.fillRect(x, y, size, size);
       }
       if (!motion.matches) frame = requestAnimationFrame(draw);
     };
