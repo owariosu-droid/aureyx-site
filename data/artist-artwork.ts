@@ -1,7 +1,7 @@
 /** Shared identity artwork; release covers remain part of the music catalog. */
 export const artistArtwork = {
   iyune: { src: "/members/iyune-pink-profile.webp", position: "50% 38%", coverPosition: "50% 38%" },
-  lyrlvst: { src: "/members/lyrlvst-face-profile.webp", position: "50% 50%", coverPosition: "50% 74%" },
+  lyrlvst: { src: "/members/lyrlvst-face-profile.webp", position: "50% 50%", coverPosition: "50% 50%" },
 };
 
 export function artistImageStyle(slug: string) {
