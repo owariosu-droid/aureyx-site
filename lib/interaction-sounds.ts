@@ -5,6 +5,12 @@ export const TAP_VOLUME = 0.14;
 export const HOVER_SECONDS = 0.17;
 export const HOVER_VOLUME = 0.075;
 export const HOVER_COOLDOWN_MS = 120;
+const HOVER_VOICES = [
+  { start: 280, end: 920, harmonic: .18, glass: 0, pulse: 0 },
+  { start: 440, end: 1320, harmonic: .08, glass: .17, pulse: 0 },
+  { start: 190, end: 690, harmonic: .26, glass: 0, pulse: .24 },
+] as const;
+export const HOVER_SOUND_COUNT = HOVER_VOICES.length;
 export const CARD_HOVER_SELECTOR = '.artist-directory-card,.artist-profile-card,.transmission-artist,.transmission-founder-image,.transmission-founder-copy,.transmission-release,.home-video-channel,.home-video-card,.artist-video-card,.linked-channel,.linked-channel-videos>article,.geometry-video-grid>article,.free-media-card,.home-linktree-card,.transmission-explore-card,.nox-feature,.fun-card,.fun-app,.osu-project-card,.osu-live-score,.osu-score-recording,.gallery-open,.home-music-covers,.studio-dock button,[data-hover-sound]';
 
 export function buttonSoundsPreference(value: unknown) {
@@ -61,18 +67,21 @@ export function hoverSoundTarget(event: Pick<PointerEvent, "target" | "relatedTa
   return event.relatedTarget instanceof Element && card.contains(event.relatedTarget) ? null : card;
 }
 
-/** A short harmonic pitch sweep. No noise generator or downloaded sound file. */
-export function makeHoverWave(sampleRate: number) {
+/** Three short tonal risers: a sweep, a glassy chime, and a low pulse. */
+export function makeHoverWave(sampleRate: number, variant = 0) {
   if (!Number.isFinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) throw new RangeError("Unsupported sample rate");
+  if (!Number.isInteger(variant) || variant < 0 || variant >= HOVER_SOUND_COUNT) throw new RangeError("Unsupported hover sound");
+  const voice = HOVER_VOICES[variant];
   const samples = new Float32Array(Math.ceil(sampleRate * HOVER_SECONDS));
-  const sweepRate = Math.log(920 / 280) / HOVER_SECONDS;
+  const sweepRate = Math.log(voice.end / voice.start) / HOVER_SECONDS;
   for (let index = 0; index < samples.length; index++) {
     const seconds = index / sampleRate;
-    const phase = 2 * Math.PI * 280 * Math.expm1(sweepRate * seconds) / sweepRate;
+    const phase = 2 * Math.PI * voice.start * Math.expm1(sweepRate * seconds) / sweepRate;
     const attack = Math.min(1, seconds / .008);
     const release = Math.min(1, (samples.length - 1 - index) / (sampleRate * .045));
     const rise = .45 + .55 * index / samples.length;
-    samples[index] = (.7 * Math.sin(phase) + .18 * Math.sin(phase * 2) + .06 * Math.sin(phase * 3)) * attack * release * rise * .7;
+    const pulse = 1 - voice.pulse * (.5 - .5 * Math.cos(2 * Math.PI * 24 * seconds));
+    samples[index] = (.7 * Math.sin(phase) + voice.harmonic * Math.sin(phase * 2) + .06 * Math.sin(phase * 3) + voice.glass * Math.sin(phase * 1.5)) * pulse * attack * release * rise * .7;
   }
   return samples;
 }
