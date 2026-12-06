@@ -9,6 +9,8 @@ export default function InteractionSounds() {
     let context: AudioContext | null = null;
     let buffer: AudioBuffer | null = null;
     const sources = new Set<AudioBufferSourceNode>();
+    let suspendTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastTap = -Infinity;
 
     function stopTaps() {
       for (const source of sources) {
@@ -39,10 +41,16 @@ export default function InteractionSounds() {
       sources.add(source);
       source.onended = () => { source.disconnect(); gain.disconnect(); sources.delete(source); };
       source.start();
+      clearTimeout(suspendTimer);
+      suspendTimer = setTimeout(() => { if (audio.state === "running") void audio.suspend().catch(() => {}); }, 4000);
     }
 
     function playTap(typing = false) {
       if (!enabled) return;
+      const now = performance.now();
+      // Native labels and select controls can produce a click and a change.
+      if (now - lastTap < 35) return;
+      lastTap = now;
       try {
         if (!context || context.state === "closed") {
           const Audio = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -57,6 +65,15 @@ export default function InteractionSounds() {
       } catch { /* Browsers can decline audio without interrupting the button action. */ }
     }
     function click(event: MouseEvent) { if (clickSoundTarget(event)) playTap(); }
+    function change(event: Event) {
+      if (!event.isTrusted || !(event.target instanceof Element) || !event.target.matches('select,input[type="range"],input[type="checkbox"],input[type="radio"],input[type="file"]') || event.target.closest('[inert],[aria-disabled="true"],[data-no-click-sound]')) return;
+      playTap();
+    }
+    function visibility() {
+      if (!document.hidden) return;
+      stopTaps(); clearTimeout(suspendTimer);
+      if (context?.state === "running") void context.suspend().catch(() => {});
+    }
     let lastKey = 0;
     function typing(event: KeyboardEvent) {
       if (!event.isTrusted || event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || !(event.target instanceof HTMLInputElement)
@@ -70,9 +87,14 @@ export default function InteractionSounds() {
     // Click also covers keyboard activation, with no second pointer/key listener.
     document.addEventListener("click", click, true);
     document.addEventListener("keydown", typing, true);
+    document.addEventListener("change", change, true);
+    document.addEventListener("visibilitychange", visibility);
     return () => {
       document.removeEventListener("click", click, true);
       document.removeEventListener("keydown", typing, true);
+      document.removeEventListener("change", change, true);
+      document.removeEventListener("visibilitychange", visibility);
+      clearTimeout(suspendTimer);
       unsubscribe();
       stopTaps();
       if (context && context.state !== "closed") void context.close().catch(() => {});

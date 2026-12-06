@@ -1,4 +1,4 @@
-export type YouTubeVideo = { id: string; title: string; published: string; thumbnail?: string };
+export type YouTubeVideo = { id: string; title: string; published: string; thumbnail?: string; views?: number };
 
 function decodeXml(value: string) {
   const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -16,8 +16,10 @@ export function parseYouTubeFeed(xml: string): YouTubeVideo[] {
     const rawThumbnail = entry.match(/<media:thumbnail[^>]*url="([^"]+)"/)?.[1];
     const thumbnail = rawThumbnail && /^https:\/\/[a-z0-9.-]+\.ytimg\.com\//i.test(rawThumbnail) ? decodeXml(rawThumbnail) : undefined;
     const published = entry.match(/<published>([^<]+)<\/published>/)?.[1];
+    const rawViews = entry.match(/<media:statistics\b[^>]*\bviews=["'](\d+)["']/)?.[1];
+    const views = rawViews !== undefined && Number.isSafeInteger(Number(rawViews)) ? Number(rawViews) : undefined;
     return id && /^[\w-]{11}$/.test(id) && title && published && !Number.isNaN(Date.parse(published))
-      ? [{ id, title: decodeXml(title.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")), published, thumbnail }] : [];
+      ? [{ id, title: decodeXml(title.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")), published, thumbnail, ...(views !== undefined ? { views } : {}) }] : [];
   });
   return videos
     .filter((video, index, all) => all.findIndex((candidate) => candidate.id === video.id) === index)
