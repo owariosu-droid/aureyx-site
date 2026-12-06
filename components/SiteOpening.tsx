@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import "./site-opening.css";
 
-const OPENING_SESSION_KEY = "aureyx-opening-seen-v2";
+const OPENING_SESSION_KEY = "aureyx-opening-seen-v3";
+const tones = [5, 10, 17, 24, 13, 20, 28, 16, 23, 12, 19, 9, 5];
+const sparks = [[12, 25], [24, 72], [33, 14], [68, 19], [86, 32], [77, 76], [54, 84], [16, 54], [89, 61], [42, 79], [61, 11], [72, 46]];
 
 export default function SiteOpening() {
   const [visible, setVisible] = useState(true);
@@ -69,8 +71,18 @@ export default function SiteOpening() {
   if (!visible) return null;
   return <div ref={layer} className="site-opening" role="dialog" aria-modal="true" aria-label="Opening Aureyx">
     <div className="opening-grain" aria-hidden="true" />
-    <div className="opening-orbit" aria-hidden="true" />
-    <div className="opening-center"><p className="opening-kicker">INDEPENDENT MUSIC &amp; ART</p><div className="opening-wordmark" aria-hidden="true"><span>Aureyx</span><span>Aureyx</span></div><div className="opening-signal" aria-hidden="true"><i /></div><p className="opening-status" role="status">Opening Aureyx</p></div>
+    <div className="opening-frame" aria-hidden="true"><span /><span /><span /><span /></div>
+    <div className="opening-eclipse" aria-hidden="true" />
+    <svg className="opening-astrolabe" viewBox="0 0 700 700" fill="none" stroke="url(#opening-silver)" strokeWidth="1" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="opening-silver" x1="100" y1="80" x2="580" y2="620" gradientUnits="userSpaceOnUse"><stop stopColor="#ebe1cf" stopOpacity=".7" /><stop offset=".45" stopColor="#b6a5d2" stopOpacity=".06" /><stop offset="1" stopColor="#b9cde4" stopOpacity=".5" /></linearGradient></defs>
+      <g className="opening-arches"><path d="M150 555V350Q150 220 350 102Q550 220 550 350V555M190 580V365Q190 270 350 170Q510 270 510 365V580" /><path d="M80 350h65m410 0h65M350 55v65m0 460v65" /><path d="m350 30 7 17-7 17-7-17Zm0 606 7 17-7 17-7-17ZM30 350l17-7 17 7-17 7Zm606 0 17-7 17 7-17 7Z" /></g>
+      <g className="opening-dial-outer"><circle cx="350" cy="350" r="294" strokeDasharray="1 12" /><circle cx="350" cy="350" r="309" strokeDasharray="120 365" /><circle cx="350" cy="56" r="3" className="opening-orbit-light" /></g>
+      <g className="opening-dial-inner"><circle cx="350" cy="350" r="269" /><path d="M81 350a269 269 0 0 1 269-269m0 538a269 269 0 0 0 269-269" strokeWidth="2" /><circle cx="81" cy="350" r="2" className="opening-orbit-light" /></g>
+      <circle cx="350" cy="350" r="236" className="opening-inner-ring" />
+    </svg>
+    <div className="opening-constellation" aria-hidden="true">{sparks.map(([x, y], index) => <i key={index} style={{ "--spark-x": `${x}%`, "--spark-y": `${y}%`, "--spark-delay": `${index * -.19}s` } as CSSProperties} />)}</div>
+    <div className="opening-center"><p className="opening-kicker"><span aria-hidden="true">✦</span> INDEPENDENT MUSIC &amp; ART <span aria-hidden="true">✦</span></p><div className="opening-wordmark" aria-hidden="true"><span>Aureyx</span><span>Aureyx</span></div><div className="opening-signal" aria-hidden="true">{tones.map((height, index) => <i key={index} style={{ height, "--tone": index } as CSSProperties} />)}</div><p className="opening-status" role="status">Opening Aureyx</p></div>
+    <p className="opening-caption" aria-hidden="true">SOUND <span>✧</span> IMAGE</p>
     <button ref={skip} className="opening-skip" type="button" onClick={() => dismiss.current()}>Skip intro <span aria-hidden="true">↗</span></button>
   </div>;
 }
