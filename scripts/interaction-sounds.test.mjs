@@ -21,8 +21,9 @@ function harness({ stored = null, blocked = false } = {}) {
     setItem(key, value) { if (blocked) throw new Error("Storage unavailable"); saved.set(key, value); },
   };
   class Element {
-    constructor({ control = null, disabled = false, blocked = false } = {}) { this.control = control; this.disabled = disabled; this.blocked = blocked; }
-    closest(selector) { return selector.startsWith("button,") ? this.control : this.blocked ? this : null; }
+    constructor({ control = null, card = null, parent = null, disabled = false, blocked = false } = {}) { this.control = control; this.card = card; this.parent = parent; this.disabled = disabled; this.blocked = blocked; }
+    closest(selector) { if (selector === exports.CARD_HOVER_SELECTOR) return this.card; return selector.startsWith("button,") ? this.control : this.blocked ? this : null; }
+    contains(other) { for (let node = other; node; node = node.parent) if (node === this) return true; return false; }
     matches() { return this.disabled; }
   }
   const exports = {};
@@ -102,4 +103,38 @@ test("tap audio stays short, quiet, and fades cleanly at common device sample ra
     assert.ok(endEnergy < startEnergy / 100);
   }
   for (const rate of [NaN, Infinity, 0, -1, 7999, 192001]) assert.throws(() => sounds.makeTapWave(rate), /Unsupported sample rate/);
+});
+
+test("hover risers play only on genuine mouse entry into an enabled card", () => {
+  const { sounds, Element } = harness();
+  const card = new Element(); card.card = card;
+  const child = new Element({ card, parent: card });
+  const event = { target: child, relatedTarget: null, isTrusted: true, pointerType: 'mouse' };
+  assert.equal(sounds.hoverSoundTarget(event), card);
+  assert.equal(sounds.hoverSoundTarget({ ...event, relatedTarget: card }), null);
+  assert.equal(sounds.hoverSoundTarget({ ...event, relatedTarget: child }), null);
+  for (const pointerType of ['touch', 'pen', '']) assert.equal(sounds.hoverSoundTarget({ ...event, pointerType }), null);
+  assert.equal(sounds.hoverSoundTarget({ ...event, isTrusted: false }), null);
+  card.disabled = true; assert.equal(sounds.hoverSoundTarget(event), null);
+  card.disabled = false; card.blocked = true; assert.equal(sounds.hoverSoundTarget(event), null);
+});
+
+test("hover synthesis rises in pitch, stays quiet, and has smooth deterministic endpoints", () => {
+  const { sounds } = harness();
+  for (const rate of [8000, 44100, 48000, 96000, 192000]) {
+    const wave = sounds.makeHoverWave(rate);
+    assert.ok(wave.length / rate <= .171);
+    assert.deepEqual(wave, sounds.makeHoverWave(rate));
+    assert.equal(Math.abs(wave[0]), 0); assert.equal(Math.abs(wave.at(-1)), 0);
+    let peak = 0;
+    for (const sample of wave) { assert.ok(Number.isFinite(sample)); peak = Math.max(peak, Math.abs(sample)); }
+    assert.ok(peak > .1 && peak * sounds.HOVER_VOLUME < .06);
+    const frequency = (start, end) => {
+      let crossings = 0;
+      for (let index = Math.ceil(start * rate); index < Math.floor(end * rate); index++) if (wave[index - 1] <= 0 && wave[index] > 0) crossings++;
+      return crossings / (end - start);
+    };
+    assert.ok(frequency(.105, .155) > frequency(.015, .065) * 1.4);
+  }
+  for (const rate of [0, -1, NaN, Infinity, 7999, 192001]) assert.throws(() => sounds.makeHoverWave(rate), /Unsupported sample rate/);
 });

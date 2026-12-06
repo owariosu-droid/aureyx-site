@@ -2,6 +2,10 @@ export const BUTTON_SOUNDS_KEY = "aureyx-button-sounds";
 export const BUTTON_SOUNDS_EVENT = "aureyx-button-sounds-change";
 export const TAP_SECONDS = 0.035;
 export const TAP_VOLUME = 0.14;
+export const HOVER_SECONDS = 0.17;
+export const HOVER_VOLUME = 0.075;
+export const HOVER_COOLDOWN_MS = 120;
+export const CARD_HOVER_SELECTOR = '.artist-directory-card,.artist-profile-card,.transmission-artist,.transmission-founder-image,.transmission-founder-copy,.transmission-release,.home-video-channel,.home-video-card,.artist-video-card,.linked-channel,.linked-channel-videos>article,.geometry-video-grid>article,.free-media-card,.home-linktree-card,.transmission-explore-card,.nox-feature,.fun-card,.fun-app,.osu-project-card,.osu-live-score,.osu-score-recording,.gallery-open,.home-music-covers,.studio-dock button,[data-hover-sound]';
 
 export function buttonSoundsPreference(value: unknown) {
   return value !== "off";
@@ -47,6 +51,30 @@ export function clickSoundTarget(event: Pick<MouseEvent, "target" | "button" | "
   const button = event.target.closest<HTMLElement>('button,a[href],input:not([type="hidden"]),select,textarea,[role="button"],[role="tab"],[role="switch"],summary,audio[controls],video[controls]');
   if (!button || button.matches(":disabled") || button.closest('[inert],[aria-disabled="true"],[data-no-click-sound]')) return null;
   return button;
+}
+
+export function hoverSoundTarget(event: Pick<PointerEvent, "target" | "relatedTarget" | "isTrusted" | "pointerType">) {
+  if (!event.isTrusted || event.pointerType !== "mouse" || !(event.target instanceof Element)) return null;
+  const card = event.target.closest<HTMLElement>(CARD_HOVER_SELECTOR);
+  if (!card || card.matches(":disabled") || card.closest('[inert],[aria-disabled="true"],[data-no-hover-sound],[data-no-click-sound]')) return null;
+  // Entering a child or returning from a nested card is still inside this card.
+  return event.relatedTarget instanceof Element && card.contains(event.relatedTarget) ? null : card;
+}
+
+/** A short harmonic pitch sweep. No noise generator or downloaded sound file. */
+export function makeHoverWave(sampleRate: number) {
+  if (!Number.isFinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) throw new RangeError("Unsupported sample rate");
+  const samples = new Float32Array(Math.ceil(sampleRate * HOVER_SECONDS));
+  const sweepRate = Math.log(920 / 280) / HOVER_SECONDS;
+  for (let index = 0; index < samples.length; index++) {
+    const seconds = index / sampleRate;
+    const phase = 2 * Math.PI * 280 * Math.expm1(sweepRate * seconds) / sweepRate;
+    const attack = Math.min(1, seconds / .008);
+    const release = Math.min(1, (samples.length - 1 - index) / (sampleRate * .045));
+    const rise = .45 + .55 * index / samples.length;
+    samples[index] = (.7 * Math.sin(phase) + .18 * Math.sin(phase * 2) + .06 * Math.sin(phase * 3)) * attack * release * rise * .7;
+  }
+  return samples;
 }
 
 /** A short, quiet tap with a gentle attack and no audio files to download. */

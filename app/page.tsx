@@ -15,6 +15,7 @@ import HomeLinks from "@/components/HomeLinks";
 import HanatekkFeature from "@/components/HanatekkFeature";
 import SocialIcon from "@/components/SocialIcon";
 import { artists } from "@/data/artists";
+import { artistArtwork, artistImageStyle } from "@/data/artist-artwork";
 import { albums } from "@/data/albums";
 import "./home.css";
 import "./home-editorial.css";
@@ -54,7 +55,7 @@ export default function Home() {
         </section>
 
         <section className="transmission-section transmission-founder" aria-labelledby="founder-heading">
-          <Link href="/artists/iyune" className="transmission-founder-image"><Image src="/members/iyune-optimized.jpg" alt="iyune, founder of Aureyx" fill sizes="(max-width: 700px) 100vw, 45vw" /></Link>
+          <Link href="/artists/iyune" className="transmission-founder-image"><Image src={artistArtwork.iyune.src} style={artistImageStyle("iyune")} alt="iyune, founder of Aureyx" fill sizes="(max-width: 700px) 100vw, 45vw" /></Link>
           <div className="transmission-founder-copy"><h2 id="founder-heading">iyune<span>Founder / Artist / Producer</span></h2><p>iyune makes gothic electronic music and founded Aureyx.</p><Link className="transmission-button" href="/artists/iyune">View iyune’s profile <ArrowUpRight size={17} /></Link><LinkedYouTubeChannel channel={iyuneChannel} compact /><span className="transmission-founder-mark" aria-hidden="true">A / 01</span></div>
         </section>
 
@@ -63,7 +64,7 @@ export default function Home() {
           <Link href="/music" className="home-music-covers" aria-label="Open the Aureyx discography">{albums.slice(0, 3).map((album, index) => <span key={album.link} style={{ "--cover-index": index } as CSSProperties}><Image src={album.image} alt={`${album.title} cover`} fill sizes="240px" /></span>)}</Link>
         </section>
 
-        <section className="transmission-section home-artists-section" aria-labelledby="artists-heading"><div className="transmission-section-heading"><div><p className="transmission-eyebrow">03 / The people</p><h2 id="artists-heading">Artists</h2></div><Link className="transmission-text-link" href="/artists">All artist profiles <ArrowUpRight size={18} /></Link></div><div className="transmission-artists">{artists.slice(0,4).map((artist, index) => <Link className="transmission-artist" href={`/artists/${artist.slug}`} key={artist.slug}><div className="transmission-artist-photo">{artist.image ? <Image src={artist.image} alt="" fill sizes="(max-width: 700px) 84vw, 28vw" /> : <span>{artist.name.charAt(0)}</span>}<span className="transmission-artist-number">0{index + 1}</span></div><div className="transmission-artist-info"><span>{artist.role}</span><h3>{artist.name}</h3><p>{artist.bio}</p></div><ArrowUpRight className="transmission-artist-arrow" size={24} /></Link>)}</div></section>
+        <section className="transmission-section home-artists-section" aria-labelledby="artists-heading"><div className="transmission-section-heading"><div><p className="transmission-eyebrow">03 / The people</p><h2 id="artists-heading">Artists</h2></div><Link className="transmission-text-link" href="/artists">All artist profiles <ArrowUpRight size={18} /></Link></div><div className="transmission-artists">{artists.slice(0,4).map((artist, index) => <Link className="transmission-artist" href={`/artists/${artist.slug}`} key={artist.slug}><div className="transmission-artist-photo">{artist.image ? <Image src={artist.image} style={artistImageStyle(artist.slug)} alt="" fill sizes="(max-width: 700px) 84vw, 28vw" /> : <span>{artist.name.charAt(0)}</span>}<span className="transmission-artist-number">0{index + 1}</span></div><div className="transmission-artist-info"><span>{artist.role}</span><h3>{artist.name}</h3><p>{artist.bio}</p></div><ArrowUpRight className="transmission-artist-arrow" size={24} /></Link>)}</div></section>
 
         <HanatekkFeature />
 

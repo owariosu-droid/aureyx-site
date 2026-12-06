@@ -1,3 +1,4 @@
+import { artistImageStyle } from "@/data/artist-artwork";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,6 +40,7 @@ export default function ArtistsPage() {
                 {artist.image ? (
                   <Image
                     src={artist.image}
+                    style={artistImageStyle(artist.slug)}
                     alt=""
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

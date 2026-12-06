@@ -1,3 +1,5 @@
+import { artistArtwork } from "./artist-artwork";
+
 export const members = [
   {
     name: "prod. Jxzz",
@@ -14,7 +16,7 @@ export const members = [
     role: "Artist / Producer",
     description:
       "Lyrlvst is a producer who makes breakcore and neo trance/house music.",
-    image: "/members/lyrlvst.png",
+    image: artistArtwork.lyrlvst.src,
     links: {
       spotify: "https://open.spotify.com/artist/1rrhBuwyg1lxQpoQDqDUr0",
       youtube: "https://www.youtube.com/@lyrlvst",
@@ -44,7 +46,7 @@ export const members = [
     role: "Founder / Artist / Producer",
     description:
       "iyune is the founder of Aureyx and an electronic artist making music inspired by rhythm games and gothic atmospheres.",
-    image: "/members/iyune-optimized.jpg",
+    image: artistArtwork.iyune.src,
     links: {
       spotify: "",
       youtube: "https://www.youtube.com/@iyuneofficial",
