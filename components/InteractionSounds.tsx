@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { buttonSoundsSnapshot, clickSoundTarget, hoverSoundTarget, makeHoverWave, makeTapWave, subscribeButtonSounds, TAP_VOLUME, HOVER_VOLUME, HOVER_COOLDOWN_MS } from "@/lib/interaction-sounds";
+import { buttonSoundsSnapshot, clickSoundTarget, hoverSoundTarget, makeHoverWave, makeTapWave, subscribeButtonSounds, TAP_VOLUME, HOVER_VOLUME, HOVER_COOLDOWN_MS, HOVER_SOUND_COUNT } from "@/lib/interaction-sounds";
 
 type Sound = "tap" | "typing" | "hover";
 
@@ -10,7 +10,8 @@ export default function InteractionSounds() {
     let enabled = buttonSoundsSnapshot();
     let context: AudioContext | null = null;
     let tapBuffer: AudioBuffer | null = null;
-    let hoverBuffer: AudioBuffer | null = null;
+    let hoverBuffers: AudioBuffer[] = [];
+    let hoverIndex = 0;
     const sources = new Set<AudioBufferSourceNode>();
     const hoverQuery = matchMedia("(hover: hover) and (pointer: fine)");
     let hoverVoice: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
@@ -56,7 +57,7 @@ export default function InteractionSounds() {
       if (!context || context.state === "closed") {
         const Audio = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
         if (!Audio) return null;
-        context = new Audio(); tapBuffer = hoverBuffer = null; unlocked = context.state === "running";
+        context = new Audio(); tapBuffer = null; hoverBuffers = []; unlocked = context.state === "running";
       }
       return context;
     }
@@ -65,12 +66,12 @@ export default function InteractionSounds() {
       if (disposed || !enabled || document.hidden || audio.state !== "running") return;
       unlocked = true;
       if (kind === "hover" && (!hoverQuery.matches || !hoverTarget?.matches(":hover"))) return;
-      let buffer = kind === "hover" ? hoverBuffer : tapBuffer;
+      let buffer = kind === "hover" ? hoverBuffers[hoverIndex] : tapBuffer;
       if (!buffer) {
-        const samples = kind === "hover" ? makeHoverWave(audio.sampleRate) : makeTapWave(audio.sampleRate);
+        const samples = kind === "hover" ? makeHoverWave(audio.sampleRate, hoverIndex) : makeTapWave(audio.sampleRate);
         buffer = audio.createBuffer(1, samples.length, audio.sampleRate);
         buffer.copyToChannel(samples, 0);
-        if (kind === "hover") hoverBuffer = buffer;
+        if (kind === "hover") hoverBuffers[hoverIndex] = buffer;
         else tapBuffer = buffer;
       }
       if (kind === "hover") fadeHover();
@@ -85,7 +86,9 @@ export default function InteractionSounds() {
         source.disconnect(); gain.disconnect(); sources.delete(source);
         if (hoverVoice?.source === source) hoverVoice = null;
       };
-      source.start(); idle(audio);
+      source.start();
+      if (kind === "hover") hoverIndex = (hoverIndex + 1) % HOVER_SOUND_COUNT;
+      idle(audio);
     }
 
     function play(kind: Sound = "tap") {

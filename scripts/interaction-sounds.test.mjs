@@ -119,22 +119,27 @@ test("hover risers play only on genuine mouse entry into an enabled card", () =>
   card.disabled = false; card.blocked = true; assert.equal(sounds.hoverSoundTarget(event), null);
 });
 
-test("hover synthesis rises in pitch, stays quiet, and has smooth deterministic endpoints", () => {
+test("all three hover voices are distinct, rise in pitch, and fade quietly at device sample rates", () => {
   const { sounds } = harness();
+  assert.equal(sounds.HOVER_SOUND_COUNT, 3);
   for (const rate of [8000, 44100, 48000, 96000, 192000]) {
-    const wave = sounds.makeHoverWave(rate);
-    assert.ok(wave.length / rate <= .171);
-    assert.deepEqual(wave, sounds.makeHoverWave(rate));
-    assert.equal(Math.abs(wave[0]), 0); assert.equal(Math.abs(wave.at(-1)), 0);
-    let peak = 0;
-    for (const sample of wave) { assert.ok(Number.isFinite(sample)); peak = Math.max(peak, Math.abs(sample)); }
-    assert.ok(peak > .1 && peak * sounds.HOVER_VOLUME < .06);
-    const frequency = (start, end) => {
-      let crossings = 0;
-      for (let index = Math.ceil(start * rate); index < Math.floor(end * rate); index++) if (wave[index - 1] <= 0 && wave[index] > 0) crossings++;
-      return crossings / (end - start);
-    };
-    assert.ok(frequency(.105, .155) > frequency(.015, .065) * 1.4);
+    const voices = Array.from({ length: sounds.HOVER_SOUND_COUNT }, (_, variant) => sounds.makeHoverWave(rate, variant));
+    for (const [variant, wave] of voices.entries()) {
+      assert.ok(wave.length / rate <= .171);
+      assert.deepEqual(wave, sounds.makeHoverWave(rate, variant));
+      for (const other of voices.slice(variant + 1)) assert.notDeepEqual(wave, other);
+      assert.equal(Math.abs(wave[0]), 0); assert.equal(Math.abs(wave.at(-1)), 0);
+      let peak = 0;
+      for (const sample of wave) { assert.ok(Number.isFinite(sample)); peak = Math.max(peak, Math.abs(sample)); }
+      assert.ok(peak > .1 && peak * sounds.HOVER_VOLUME < .06);
+      const frequency = (start, end) => {
+        let crossings = 0;
+        for (let index = Math.ceil(start * rate); index < Math.floor(end * rate); index++) if (wave[index - 1] <= 0 && wave[index] > 0) crossings++;
+        return crossings / (end - start);
+      };
+      assert.ok(frequency(.105, .155) > frequency(.015, .065) * 1.4);
+    }
   }
   for (const rate of [0, -1, NaN, Infinity, 7999, 192001]) assert.throws(() => sounds.makeHoverWave(rate), /Unsupported sample rate/);
+  for (const variant of [-1, 3, .5, NaN, Infinity]) assert.throws(() => sounds.makeHoverWave(48000, variant), /Unsupported hover sound/);
 });
