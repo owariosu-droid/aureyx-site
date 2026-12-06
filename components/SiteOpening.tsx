@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./site-opening.css";
 
+const OPENING_SESSION_KEY = "aureyx-opening-seen-v2";
+
 export default function SiteOpening() {
   const [visible, setVisible] = useState(true);
   const layer = useRef<HTMLDivElement>(null);
@@ -33,15 +35,17 @@ export default function SiteOpening() {
       if (layer.current) layer.current.dataset.leaving = "true";
       exit = setTimeout(() => setVisible(false), immediate ? 0 : 220);
     };
-    const maximum = setTimeout(() => finish(), 1500);
+    const maximum = setTimeout(() => finish(), 3800);
     dismiss.current = () => finish();
     let seen = false;
-    try { seen = sessionStorage.getItem("aureyx-opening-seen") === "yes"; sessionStorage.setItem("aureyx-opening-seen", "yes"); } catch { /* The intro still exits when browser storage is unavailable. */ }
-    if (seen || motion.matches || document.hidden) { finish(true); return () => { clearTimeout(maximum); clearTimeout(exit); restore(); }; }
+    try { seen = sessionStorage.getItem(OPENING_SESSION_KEY) === "yes"; sessionStorage.setItem(OPENING_SESSION_KEY, "yes"); } catch { /* The intro still exits when browser storage is unavailable. */ }
+    const expired = layer.current && getComputedStyle(layer.current).visibility === "hidden";
+    if (seen || motion.matches || document.hidden || expired) { finish(true); return () => { clearTimeout(maximum); clearTimeout(exit); restore(); }; }
     if (main) main.inert = true;
     skip.current?.focus({ preventScroll: true });
     const ready = () => {
-      minimum = setTimeout(() => finish(), Math.max(0, 650 - (performance.now() - started)));
+      if (finished) return;
+      minimum = setTimeout(() => finish(), Math.max(0, 2800 - (performance.now() - started)));
     };
     const loaded = () => { void document.fonts.ready.then(ready, ready); };
     const key = (event: KeyboardEvent) => {
