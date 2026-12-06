@@ -1,3 +1,4 @@
+import { artistArtwork } from "@/data/artist-artwork";
 import Image from "next/image";
 import SocialIcon from "@/components/SocialIcon";
 
@@ -19,7 +20,7 @@ const profiles = [
     name: "Lyrlvst",
     handle: "linktr.ee/lyrlvst",
     href: "https://linktr.ee/lyrlvst",
-    image: "/members/lyrlvst-iliveinagony-optimized.jpg",
+    image: artistArtwork.lyrlvst.src,
     links: [
       ["YouTube", "https://www.youtube.com/@lyrlvst"],
       ["Bandcamp", "https://lyrlvst.bandcamp.com"],

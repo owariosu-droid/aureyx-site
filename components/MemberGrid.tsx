@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { members } from "@/data/members";
+import { artistImageStyle } from "@/data/artist-artwork";
 
 type MemberGridProps = {
   showHeader?: boolean;
@@ -131,7 +132,7 @@ export default function MemberGrid({
                   alt={member.name}
                   fill
                   sizes="230px"
-                  style={{ objectFit: "cover" }}
+                  style={{ objectFit: "cover", ...artistImageStyle(member.slug) }}
                   className="
                     grayscale transition-all duration-500
                     group-hover:scale-105 group-hover:grayscale-0

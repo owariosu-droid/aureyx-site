@@ -1,3 +1,4 @@
+import { artistImageStyle, artistCoverStyle } from "@/data/artist-artwork";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,19 +32,19 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
 
   return (
     <div className="transmission-home artists-theme relative min-h-screen" style={{ "--artist-page-accent": artist.accent || "#ff5967" } as CSSProperties}>
-      {artist.cover && <div className="pointer-events-none fixed inset-0 z-0"><Image src={artist.cover} alt="" fill sizes="100vw" className="object-cover opacity-[0.12]" /><div className="absolute inset-0 bg-black/50" /></div>}
+      {artist.cover && <div className="pointer-events-none fixed inset-0 z-0"><Image src={artist.cover} style={artistCoverStyle(artist.slug)} alt="" fill sizes="100vw" className="object-cover opacity-[0.12]" /><div className="absolute inset-0 bg-black/50" /></div>}
       <Navbar />
       <main className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
         <Link href="/artists" className="text-sm text-white/60 hover:text-white">← All artists</Link>
         <article className="artist-profile-card mt-8 overflow-hidden rounded-3xl border border-white/10 bg-[#252525]">
           <div data-protected-image className="relative h-64 bg-gradient-to-br from-purple-950 via-zinc-800 to-black sm:h-96 lg:h-[480px]">
-            {(artist.cover || artist.image) && <Image src={(artist.cover || artist.image)!} alt={`${artist.name} cover artwork`} fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />}
+            {(artist.cover || artist.image) && <Image src={(artist.cover || artist.image)!} style={artistCoverStyle(artist.slug)} alt={`${artist.name} cover artwork`} fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" />}
             <div className="absolute inset-0 bg-gradient-to-t from-[#252525] via-transparent to-transparent" />
           </div>
           <div className="relative px-6 pb-10 sm:px-12">
             <div className="-mt-16 mb-6 flex flex-wrap items-end gap-6">
               <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border-4 border-[#252525] bg-zinc-800 sm:h-40 sm:w-40">
-                {artist.image ? <Image src={artist.image} alt={artist.name} fill sizes="160px" className="object-cover" /> : <span className="flex h-full items-center justify-center text-6xl font-bold">{artist.name[0]}</span>}
+                {artist.image ? <Image src={artist.image} style={artistImageStyle(artist.slug)} alt={artist.name} fill sizes="160px" className="object-cover" /> : <span className="flex h-full items-center justify-center text-6xl font-bold">{artist.name[0]}</span>}
               </div>
               <p className="pb-2 text-xs uppercase tracking-[0.25em] text-white/55">Aureyx Collective / {artist.role}</p>
             </div>

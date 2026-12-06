@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { artistArtwork, artistImageStyle } from "@/data/artist-artwork";
 import { useRef, useState } from "react";
 import { Pause, Play, Shuffle } from "lucide-react";
 import { stopAtPreviewEnd } from "@/lib/preview";
@@ -17,7 +18,7 @@ const artists = [
   { name: "0KAMI", image: "/hanatekk/okami.png", region: "Japan" },
   { name: "luvnozomi", image: "/hanatekk/luvnozomi.jpg", region: "Japan" },
   { name: "Dysto", image: "/hanatekk/dysto.jpg", region: "United States" },
-  { name: "iyune", image: "/members/iyune-optimized.jpg", region: "United States" },
+  { name: "iyune", image: artistArtwork.iyune.src, region: "United States" },
 ];
 
 export default function HanatekkFeature() {
@@ -72,7 +73,7 @@ export default function HanatekkFeature() {
         <p>Hanatekk JEDM is a Japanese hardcore and EDM label featuring Japanese artists 0KAMI and luvnozomi, alongside American artists Dysto and iyune.</p>
         <div className="hanatekk-artist-row" aria-label="Featured artists">
           <span className="hanatekk-with">with</span>
-          {artists.map((artist) => <span className="hanatekk-artist" key={artist.name}><Image src={artist.image} alt="" width={32} height={32} /><span><strong>{artist.name}</strong><small>{artist.region}</small></span></span>)}
+          {artists.map((artist) => <span className="hanatekk-artist" key={artist.name}><Image src={artist.image} style={artistImageStyle(artist.name.toLowerCase())} alt="" width={32} height={32} /><span><strong>{artist.name}</strong><small>{artist.region}</small></span></span>)}
         </div>
         <div className="hanatekk-id">{"// HANATEKK // KYOUKI 001"}</div>
       </div>

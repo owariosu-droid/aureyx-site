@@ -1,3 +1,5 @@
+import { artistArtwork } from "./artist-artwork";
+
 export type Artist = {
   slug: string;
   name: string;
@@ -23,8 +25,8 @@ export const artists: Artist[] = [
     role: "Artist · Producer",
     accent: "#f05cae",
     bio: "Lyrlvst is a producer who makes breakcore and neo trance/house music.",
-    image: "/members/lyrlvst.png",
-    cover: "/members/lyrlvst-iliveinagony-optimized.jpg",
+    image: artistArtwork.lyrlvst.src,
+    cover: artistArtwork.lyrlvst.src,
     youtubeChannelId: "UC7xSxOfYmUlZ8jIp_567M6w",
     blog: true,
     albums: [{ title: "iliveinagony", image: "/members/lyrlvst-profile-optimized.jpg", href: "https://www.youtube.com/watch?v=EN6TLOaZOMo" }],
@@ -36,7 +38,8 @@ export const artists: Artist[] = [
     role: "Founder · Artist · Producer",
     accent: "#9c72e5",
     bio: "Founder of Aureyx. Electronic music shaped by rhythm-game energy and gothic atmospheres.",
-    image: "/members/iyune-optimized.jpg",
+    image: artistArtwork.iyune.src,
+    cover: artistArtwork.iyune.src,
     youtubeChannelId: "UCrNekfYIdOYln8PP1AcGWvA",
     videoFallbackChannelIds: ["UC2qP_-I9kcrSazQNUWNd6ag", "UCcKq5OXoC-guJU9hBcZjC3w"],
     featuredVideos: [{ id: "I_-ZQ3-H8LU", title: "iyune - Scarlet Oasis (lyrlvst remix)", published: "2026-09-19T07:41:17+00:00", thumbnail: "https://i2.ytimg.com/vi/I_-ZQ3-H8LU/hqdefault.jpg" }],
