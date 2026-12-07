@@ -10,9 +10,9 @@ test('only published local excerpts can enter the preview player',()=>{
  for(const path of [null,'https://example.com/full.mp3','//example.com/full.mp3','/previews/../full.mp3','/song.mp3']) assert.equal(previewSource(path),null);
 });
 test('playback and seeking stop at the excerpt boundary',()=>{
- let pauses=0; const audio={currentTime:29,pause(){pauses++;}};
+ let pauses=0; const audio={currentTime:14,pause(){pauses++;}};
  assert.equal(stopAtPreviewEnd(audio),false); assert.equal(pauses,0);
- audio.currentTime=45; assert.equal(stopAtPreviewEnd(audio),true); assert.equal(audio.currentTime,30); assert.equal(pauses,1);
+ audio.currentTime=45; assert.equal(stopAtPreviewEnd(audio),true); assert.equal(audio.currentTime,15); assert.equal(pauses,1);
 });
 test('unavailable platform counts never become invented zero views',()=>{
  assert.equal(videoViewLabel(undefined),null); assert.equal(videoViewLabel(-1),null); assert.equal(videoViewLabel('123'),null);

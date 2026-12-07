@@ -4,6 +4,7 @@ import "./globals.css";
 import "./gothic.css";
 import "./visitor-themes.css";
 import "./performance.css";
+import "./preview-player.css";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, serializeJsonLd } from "@/lib/seo";
 import { themeBootstrap } from "@/lib/visitor-theme";
 import ImageProtection from "@/components/ImageProtection";

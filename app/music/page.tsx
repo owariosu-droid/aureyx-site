@@ -27,7 +27,7 @@ export default function MusicPage() {
           <div><a className="social-icon-link" href="https://dystofuturemusic.bandcamp.com/music" target="_blank" rel="noopener noreferrer"><SocialIcon platform="Bandcamp" />Aureyx Bandcamp <ArrowUpRight size={16} /></a><a className="social-icon-link" href="https://lyrlvst.bandcamp.com/music" target="_blank" rel="noopener noreferrer"><SocialIcon platform="Bandcamp" />Lyrlvst Bandcamp <ArrowUpRight size={16} /></a><Link href="/artists">Browse artists <ArrowUpRight size={16} /></Link></div>
         </header>
         <section id="supporter-releases" className="transmission-section catalog-list music-collection" aria-labelledby="supporter-heading">
-          <div className="music-collection-heading"><div><p className="transmission-eyebrow">Bandcamp</p><h2 id="supporter-heading">Supporter releases</h2></div><p>Hear a short preview, then buy the full release on Bandcamp to support the artist.</p></div>
+          <div className="music-collection-heading"><div><p className="transmission-eyebrow">Bandcamp</p><h2 id="supporter-heading">Supporter releases</h2></div><p>Hear a 15-second preview, then buy the full release on Bandcamp to support the artist.</p></div>
           <HomeReleases collection="supporter" catalogId="supporter-catalog" />
         </section>
         <section id="free-listening" className="transmission-section music-collection" aria-labelledby="free-listening-heading">

@@ -1,6 +1,8 @@
 import importlib.util
+from array import array
 import io
 import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,6 +26,8 @@ class BandcampPreviewTests(unittest.TestCase):
         self.assertEqual(name, sync.clip_name(release))
         self.assertNotEqual(name, sync.clip_name(self.release("dystofuturemusic.bandcamp.com")))
         self.assertNotEqual(name, sync.clip_name(self.release(image="/external/new-art.jpg")))
+        with patch.object(sync, "CLIP_REVISION", "another-length-and-fade"):
+            self.assertNotEqual(name, sync.clip_name(release))
         self.assertRegex(name, r"^bandcamp-[a-f0-9]{24}\.m4a$")
 
     def test_network_and_redirects_stay_on_approved_https_source_types(self):
@@ -70,15 +74,15 @@ class BandcampPreviewTests(unittest.TestCase):
 
     def test_verified_cache_is_reused_without_refetching_streams(self):
         release = self.release()
-        cached = {"src": f"/previews/bandcamp/{sync.clip_name(release)}", "duration": 29.9}
-        with patch.object(sync, "probe", return_value=29.9), patch.object(sync, "fetch") as fetch, patch.object(sync, "transcode") as transcode:
+        cached = {"src": f"/previews/bandcamp/{sync.clip_name(release)}", "duration": 14.9}
+        with patch.object(sync, "probe", return_value=14.9), patch.object(sync, "fetch") as fetch, patch.object(sync, "transcode") as transcode:
             self.assertEqual(sync.generate_clip(release, cached), (cached, "cached"))
             fetch.assert_not_called()
             transcode.assert_not_called()
 
     def test_refresh_bypasses_saved_cache_for_edited_tracks(self):
         release = self.release()
-        cached = {"src": f"/previews/bandcamp/{sync.clip_name(release)}", "duration": 29.9}
+        cached = {"src": f"/previews/bandcamp/{sync.clip_name(release)}", "duration": 14.9}
         with patch.object(sync, "saved_clip", return_value=cached), patch.object(sync, "source_track", side_effect=ValueError("upstream unavailable")) as source:
             with self.assertRaises(ValueError):
                 sync.generate_clip(release, cached, refresh=True)
@@ -86,8 +90,8 @@ class BandcampPreviewTests(unittest.TestCase):
 
     def test_partial_failure_publishes_success_and_retains_verified_cached_clip(self):
         releases = [self.release(), self.release(link="https://lyrlvst.bandcamp.com/track/second"), self.release(link="https://lyrlvst.bandcamp.com/track/third")]
-        old = {"src": "/previews/bandcamp/bandcamp-" + "a" * 24 + ".m4a", "duration": 20}
-        new = {"src": "/previews/bandcamp/bandcamp-" + "b" * 24 + ".m4a", "duration": 29.9}
+        old = {"src": "/previews/bandcamp/bandcamp-" + "a" * 24 + ".m4a", "duration": 10}
+        new = {"src": "/previews/bandcamp/bandcamp-" + "b" * 24 + ".m4a", "duration": 14.9}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "data/external").mkdir(parents=True)
@@ -104,7 +108,7 @@ class BandcampPreviewTests(unittest.TestCase):
 
     def test_retained_clip_still_reports_failed_upstream_refresh(self):
         release = self.release()
-        cached = {"src": "/previews/bandcamp/bandcamp-" + "a" * 24 + ".m4a", "duration": 20}
+        cached = {"src": "/previews/bandcamp/bandcamp-" + "a" * 24 + ".m4a", "duration": 10}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "data/external").mkdir(parents=True)
@@ -141,10 +145,14 @@ class BandcampPreviewTests(unittest.TestCase):
             subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-f", "lavfi", "-i", "sine=frequency=440:duration=36", str(source)], check=True, capture_output=True, timeout=20)
             self.assertGreater(sync.probe(source), 30)
             duration = sync.transcode(source, output)
-            self.assertGreater(duration, 29)
-            self.assertLessEqual(duration, 30)
+            self.assertGreater(duration, 14)
+            self.assertLessEqual(duration, 15)
             self.assertLessEqual(output.stat().st_size, sync.MAX_CLIP_BYTES)
             self.assertEqual(sync.probe(output, excerpt=True), duration)
+            pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(output), "-f", "f32le", "-ac", "1", "-ar", "8000", "pipe:1"], check=True, capture_output=True, timeout=20)
+            samples = array("f", pcm.stdout)
+            rms = lambda values: math.sqrt(sum(value * value for value in values) / len(values))
+            self.assertLess(rms(samples[-1600:]), rms(samples[8000:9600]) * .12)
             repeated = root / "repeated.m4a"
             sync.transcode(source, repeated)
             self.assertEqual(output.read_bytes(), repeated.read_bytes())
