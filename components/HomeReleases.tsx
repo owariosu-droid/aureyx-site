@@ -40,7 +40,7 @@ export default function HomeReleases({ artistName, collection = "all", catalogId
       <div id={catalogId} className="transmission-release-grid">
         {visible.map((album, index) => {
           const embed = { platform: album.platform, src: album.embed };
-          const isPlaying = player.current?.link === album.link && player.playing;
+          const isPlaying = player.current?.src === album.preview && player.playing;
           return (
           <article className={`transmission-release${isPlaying ? " is-previewing" : ""}`} key={album.link}>
             <div className="transmission-release-art">
