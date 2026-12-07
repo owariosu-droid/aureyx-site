@@ -1,0 +1,31 @@
+.preview-audio { display:none; }
+.aureyx-gothic-theme > .persistent-player { position:fixed; z-index:120; }
+body:has(.persistent-player) { padding-bottom:140px; }
+html:has(.persistent-player) { scroll-padding-bottom:150px; }
+.persistent-player { left:50%; right:auto; bottom:max(12px,env(safe-area-inset-bottom)); translate:-50% 0; display:grid; grid-template-columns:56px minmax(120px,1fr) auto minmax(150px,1.3fr) 90px 38px 38px; width:min(1060px,calc(100% - 32px)); padding:12px; gap:12px; color:#f0ece5; }
+.persistent-player>img { width:56px; height:56px; border-radius:3px; }
+.persistent-player .player-track>span { color:#c8bea8; font-size:9px; line-height:1.5; letter-spacing:.05em; }
+.persistent-player .player-track>a { color:#f0ece5; font-size:13px; font-weight:500; }
+.persistent-player .player-timeline { font-size:11px; grid-template-columns:34px minmax(50px,1fr) 34px; }
+.persistent-player .player-timeline span { color:#d4d0c9; font-size:11px; letter-spacing:0; font-variant-numeric:tabular-nums; }
+.persistent-player .player-timeline input { width:100%; cursor:pointer; }
+.persistent-player :is(button,a,input):focus-visible { outline:2px solid #e3c786; outline-offset:3px; }
+.persistent-player .player-minimize { display:none; }
+@media(max-width:1000px) {
+  .persistent-player { grid-template-columns:52px minmax(0,1fr) auto 38px 38px; }
+  .persistent-player .player-timeline { grid-column:2/-1; grid-row:2; }
+  .persistent-player .player-volume,.persistent-player .player-external { display:none; }
+  .persistent-player .player-minimize { display:grid; grid-column:4; grid-row:1; }
+  .persistent-player .player-close { grid-column:5; grid-row:1; }
+}
+@media(max-width:760px) {
+  .persistent-player { width:calc(100% - 16px); padding:10px; gap:8px; grid-template-columns:44px minmax(0,1fr) 38px 38px; }
+  .persistent-player>img { width:44px; height:44px; }
+  .persistent-player .player-track>a { font-size:12px; }
+  .persistent-player .player-controls { grid-column:1; grid-row:2; }
+  .persistent-player .player-timeline { grid-column:2/-1; grid-row:2; }
+  .persistent-player .player-minimize { grid-column:3; grid-row:1; }
+  .persistent-player .player-close { grid-column:4; grid-row:1; }
+  .persistent-player.is-minimized { grid-template-columns:44px minmax(0,1fr) 38px 38px; }
+  .persistent-player.is-minimized .player-close { display:grid; }
+}

@@ -76,7 +76,7 @@ test("paid releases can only use verified local excerpts, never full Bandcamp pl
     assert.equal(release.embed, "");
     if (release.preview) {
       assert.equal(shortBandcampPreview(release.link), release.preview);
-      assert.ok(saved[release.link].duration > 0 && saved[release.link].duration <= 30);
+      assert.ok(saved[release.link].duration > 0 && saved[release.link].duration <= 15);
       await access(new URL(`../public${release.preview}`, import.meta.url));
     }
   }

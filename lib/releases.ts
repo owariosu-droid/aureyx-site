@@ -2,6 +2,7 @@ import { albums } from "@/data/albums";
 import { bandcampCatalog } from "@/data/bandcamp-catalog";
 import type { BandcampRelease } from "@/data/bandcamp-catalog";
 import bandcampPreviews from "@/data/external/bandcamp-previews.json";
+import { MAX_PREVIEW_SECONDS } from "@/lib/preview";
 
 const knownArtists = ["iyune", "Lyrlvst", "Dysto", "GRiMVEX", "0KAMI", "prod. Jxzz", "Yoru Zenaku"];
 
@@ -30,7 +31,7 @@ export function bandcampAccess(source: Pick<BandcampRelease, "price" | "access">
 
 export function shortBandcampPreview(link: string) {
   const saved = (bandcampPreviews as Record<string, { src: string; duration: number }>)[link];
-  return saved && /^\/previews\/bandcamp\/[a-zA-Z0-9_.-]+\.m4a$/.test(saved.src) && Number.isFinite(saved.duration) && saved.duration > 0 && saved.duration <= 30 ? saved.src : null;
+  return saved && /^\/previews\/bandcamp\/[a-zA-Z0-9_.-]+\.m4a$/.test(saved.src) && Number.isFinite(saved.duration) && saved.duration > 0 && saved.duration <= MAX_PREVIEW_SECONDS ? saved.src : null;
 }
 
 export function releaseSlug(link: string) {

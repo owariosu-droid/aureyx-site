@@ -1,7 +1,6 @@
 import { SITE_TITLE, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LinkedYouTubeChannel from "@/components/LinkedYouTubeChannel";
@@ -12,19 +11,24 @@ import HomeHelix from "@/components/HomeHelix";
 import Footer from "@/components/Footer";
 import HomeVideoFeeds from "@/components/HomeVideoFeeds";
 import HomeLinks from "@/components/HomeLinks";
+import HomeReleaseCarousel from "@/components/HomeReleaseCarousel";
 import HanatekkFeature from "@/components/HanatekkFeature";
 import SocialIcon from "@/components/SocialIcon";
 import { artists } from "@/data/artists";
 import { artistArtwork, artistImageStyle } from "@/data/artist-artwork";
 import { albums } from "@/data/albums";
+import { releases } from "@/lib/releases";
 import "./home.css";
 import "./home-editorial.css";
 import "./home-light-effects.css";
+import "./home-release-carousel.css";
 
 
 export const metadata = pageMetadata(SITE_TITLE, "Music and releases from Aureyx artists, plus free pitch and BPM tools.", "/");
 
 export default function Home() {
+  const covers = releases.filter((release, index) => releases.findIndex(item => item.image === release.image) === index)
+    .map(({ title, artist, image, slug }) => ({ title, artist, image, slug }));
   return (
     <div className="transmission-home home-editorial">
       <HomeLightEffects />
@@ -61,7 +65,7 @@ export default function Home() {
 
         <section className="transmission-section home-music-gateway" aria-labelledby="music-heading">
           <div className="home-music-copy"><p className="transmission-eyebrow">02 / Music</p><h2 id="music-heading">Aureyx discography</h2><p>{albums.length} releases and collaborations from Aureyx artists.</p><Link className="transmission-button primary" href="/music">Open discography <ArrowUpRight size={17} /></Link></div>
-          <Link href="/music" className="home-music-covers" aria-label="Open the Aureyx discography">{albums.slice(0, 3).map((album, index) => <span key={album.link} style={{ "--cover-index": index } as CSSProperties}><Image src={album.image} alt={`${album.title} cover`} fill sizes="240px" /></span>)}</Link>
+          <HomeReleaseCarousel tracks={covers} />
         </section>
 
         <section className="transmission-section home-artists-section" aria-labelledby="artists-heading"><div className="transmission-section-heading"><div><p className="transmission-eyebrow">03 / The people</p><h2 id="artists-heading">Artists</h2></div><Link className="transmission-text-link" href="/artists">All artist profiles <ArrowUpRight size={18} /></Link></div><div className="transmission-artists">{artists.slice(0,4).map((artist, index) => <Link className="transmission-artist" href={`/artists/${artist.slug}`} key={artist.slug}><div className="transmission-artist-photo">{artist.image ? <Image src={artist.image} style={artistImageStyle(artist.slug)} alt="" fill sizes="(max-width: 700px) 84vw, 28vw" /> : <span>{artist.name.charAt(0)}</span>}<span className="transmission-artist-number">0{index + 1}</span></div><div className="transmission-artist-info"><span>{artist.role}</span><h3>{artist.name}</h3><p>{artist.bio}</p></div><ArrowUpRight className="transmission-artist-arrow" size={24} /></Link>)}</div></section>

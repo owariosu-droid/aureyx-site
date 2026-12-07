@@ -1,4 +1,6 @@
-export const MAX_PREVIEW_SECONDS = 30;
+export const MAX_PREVIEW_SECONDS = 15;
+
+export type PreviewTrack = { title: string; image: string; src: string; link: string; slug?: string };
 
 /** Only bounded, locally published music excerpts belong in the preview player. */
 export function previewSource(value: string | null | undefined) {

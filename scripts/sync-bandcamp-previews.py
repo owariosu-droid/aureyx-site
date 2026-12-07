@@ -23,7 +23,9 @@ STREAM_HOSTS = {f"t{number}.bcbits.com" for number in range(1, 10)}
 MAX_PAGE_BYTES = 8 * 1024 * 1024
 MAX_STREAM_BYTES = 1024 * 1024
 MAX_CLIP_BYTES = 1024 * 1024
-MAX_SECONDS = 30.0
+MAX_SECONDS = 15.0
+FADE_SECONDS = 2.0
+CLIP_REVISION = "15s-fade-v1"
 USER_AGENT = "Aureyx-site-preview-sync/1.0"
 
 
@@ -89,7 +91,7 @@ class ReleasePage(HTMLParser):
 
 
 def clip_name(release):
-    identity = json.dumps([release["link"], release["type"], release["id"], release["image"]], separators=(",", ":"))
+    identity = json.dumps([CLIP_REVISION, release["link"], release["type"], release["id"], release["image"]], separators=(",", ":"))
     return "bandcamp-" + hashlib.sha256(identity.encode()).hexdigest()[:24] + ".m4a"
 
 
@@ -117,14 +119,16 @@ def probe(path, excerpt=False):
 
 
 def transcode(source, output, seconds=MAX_SECONDS):
-    # Leave room for AAC padding so the validated file never exceeds 30 seconds.
+    # Leave room for AAC padding so the validated file never exceeds 15 seconds.
     limit = min(MAX_SECONDS - .1, seconds)
     if not math.isfinite(limit) or limit <= 0:
         raise ValueError("Invalid excerpt length")
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
         "-protocol_whitelist", "file,pipe", "-i", str(source), "-t", str(limit),
-        "-map", "0:a:0", "-vn", "-map_metadata", "-1", "-c:a", "aac", "-b:a", "96k",
+        "-map", "0:a:0", "-vn", "-map_metadata", "-1",
+        "-af", f"afade=t=out:st={max(0, limit - FADE_SECONDS)}:d={min(FADE_SECONDS, limit)}",
+        "-c:a", "aac", "-b:a", "96k",
         "-ac", "2", "-ar", "44100", "-fs", str(MAX_CLIP_BYTES), "-movflags", "+faststart", str(output),
     ], check=True, capture_output=True, timeout=40)
     return probe(output, excerpt=True)

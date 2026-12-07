@@ -10,6 +10,6 @@ for path in files:
         raise ValueError("Public audio must not use symlinks")
     info = subprocess.run(["ffprobe", "-v", "error", "-protocol_whitelist", "file,pipe", "-show_entries", "format=duration", "-of", "json", str(path)], check=True, capture_output=True, text=True, timeout=20)
     duration = float(json.loads(info.stdout)["format"]["duration"])
-    if not 0 < duration <= 30:
+    if not 0 < duration <= 15:
         raise ValueError(f"Public audio exceeds the preview limit: {path.relative_to(root)}")
-print(f"Verified {len(files)} public audio assets: all at most 30 seconds.")
+print(f"Verified {len(files)} public audio assets: all at most 15 seconds.")
