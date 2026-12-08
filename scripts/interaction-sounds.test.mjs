@@ -7,9 +7,10 @@ import ts from "typescript";
 const source = await readFile(new URL("../lib/interaction-sounds.ts", import.meta.url), "utf8");
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
 
-function harness({ stored = null, blocked = false } = {}) {
+function harness({ stored = null, hoverStored = null, blocked = false } = {}) {
   const listeners = new Map();
   const saved = new Map(stored === null ? [] : [["aureyx-button-sounds", stored]]);
+  if (hoverStored !== null) saved.set("aureyx-hover-sounds", hoverStored);
   const document = { documentElement: { dataset: {} } };
   const window = {
     addEventListener(name, listener) { if (!listeners.has(name)) listeners.set(name, new Set()); listeners.get(name).add(listener); },
@@ -62,6 +63,48 @@ test("the mute control follows changes from another tab and storage clearing", (
   h.window.dispatchEvent({ type: "storage", key: null, newValue: null });
   assert.equal(h.sounds.buttonSoundsSnapshot(), true);
   assert.equal(notifications, 2);
+});
+
+test("hover muting persists independently and still works when storage is blocked", () => {
+  for (const hoverStored of [null, "on", "invalid"]) assert.equal(harness({ hoverStored }).sounds.hoverSoundsSnapshot(), true);
+  assert.equal(harness({ hoverStored: "off" }).sounds.hoverSoundsSnapshot(), false);
+  for (const blocked of [false, true]) {
+    const h = harness({ blocked });
+    let notifications = 0;
+    const unsubscribe = h.sounds.subscribeHoverSounds(() => notifications++);
+    h.sounds.setHoverSounds(false);
+    assert.equal(h.sounds.hoverSoundsSnapshot(), false);
+    assert.equal(h.sounds.buttonSoundsSnapshot(), true);
+    if (!blocked) assert.equal(h.saved.get(h.sounds.HOVER_SOUNDS_KEY), "off");
+    h.sounds.setButtonSounds(false);
+    assert.equal(notifications, 1);
+    h.sounds.setHoverSounds(true);
+    assert.equal(h.sounds.buttonSoundsSnapshot(), false);
+    assert.equal(h.sounds.hoverSoundsSnapshot(), true);
+    assert.equal(notifications, 2);
+    unsubscribe();
+    h.sounds.setHoverSounds(false);
+    assert.equal(notifications, 2);
+  }
+});
+
+test("hover preference follows other tabs without changing the master sound setting", () => {
+  const h = harness();
+  let hoverChanges = 0, masterChanges = 0;
+  h.sounds.subscribeHoverSounds(() => hoverChanges++);
+  h.sounds.subscribeButtonSounds(() => masterChanges++);
+  h.window.dispatchEvent({ type: "storage", key: "unrelated", newValue: "off" });
+  h.window.dispatchEvent({ type: "storage", key: h.sounds.HOVER_SOUNDS_KEY, newValue: "off" });
+  assert.equal(h.sounds.hoverSoundsSnapshot(), false);
+  assert.equal(h.sounds.buttonSoundsSnapshot(), true);
+  assert.equal(hoverChanges, 1); assert.equal(masterChanges, 0);
+  h.window.dispatchEvent({ type: "storage", key: h.sounds.BUTTON_SOUNDS_KEY, newValue: "off" });
+  assert.equal(h.sounds.hoverSoundsSnapshot(), false);
+  assert.equal(hoverChanges, 1); assert.equal(masterChanges, 1);
+  h.window.dispatchEvent({ type: "storage", key: null, newValue: null });
+  assert.equal(h.sounds.hoverSoundsSnapshot(), true);
+  assert.equal(h.sounds.buttonSoundsSnapshot(), true);
+  assert.equal(hoverChanges, 2); assert.equal(masterChanges, 2);
 });
 
 test("only genuine enabled button activations play, including nested icons and keyboard clicks", () => {

@@ -6,6 +6,11 @@ html[data-theme=dark]{color-scheme:dark;background:#0d0d0f}
 .theme-picker option{background:#211c29;color:#eee}
 .theme-picker:focus-within{outline:2px solid #cbb6eb;outline-offset:4px}
 .theme-picker select:focus{outline:none}
+.nav-hover-sounds{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;width:44px;height:44px;border:1px solid #cbb3ed66;border-radius:3px;background:#292332;color:#e1d3f2;cursor:pointer}
+.nav-hover-sounds>span{font:8px var(--font-geist-mono),monospace;line-height:1;letter-spacing:.02em}
+.nav-hover-sounds[aria-checked=false]{background:#1b191f;color:#bdb5c7;border-color:#8c829955}
+.nav-hover-sounds:focus-visible{outline:2px solid #cbb6eb;outline-offset:3px}
+@media(max-width:480px){.aureyx-nav .nav-menu>span{display:none}.aureyx-nav .nav-menu{justify-content:center;width:44px;padding-inline:0;flex-shrink:0}}
 @media(max-width:1100px){.theme-picker{width:38px;min-height:38px;padding:0;justify-content:center}.theme-picker select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0}.aureyx-nav>div{column-gap:12px}}
 @media(max-width:380px){.aureyx-nav>div{column-gap:8px!important}.nav-menu{padding-inline:8px}.theme-picker{width:36px}}
 html[data-theme=light] body.aureyx-gothic-theme{--surface:#f7f7f5;--surface-raised:#fff;--line:#d5d5db;--focus:#633b87;background:#f7f7f5;color:#25242a}

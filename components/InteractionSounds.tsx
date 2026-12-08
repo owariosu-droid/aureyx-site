@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { buttonSoundsSnapshot, clickSoundTarget, hoverSoundTarget, makeHoverWave, makeTapWave, subscribeButtonSounds, TAP_VOLUME, HOVER_VOLUME, HOVER_COOLDOWN_MS, HOVER_SOUND_COUNT } from "@/lib/interaction-sounds";
+import { buttonSoundsSnapshot, hoverSoundsSnapshot, clickSoundTarget, hoverSoundTarget, makeHoverWave, makeTapWave, subscribeButtonSounds, subscribeHoverSounds, TAP_VOLUME, HOVER_VOLUME, HOVER_COOLDOWN_MS, HOVER_SOUND_COUNT } from "@/lib/interaction-sounds";
 
 type Sound = "tap" | "typing" | "hover";
 
 export default function InteractionSounds() {
   useEffect(() => {
     let enabled = buttonSoundsSnapshot();
+    let hoverEnabled = hoverSoundsSnapshot();
     let context: AudioContext | null = null;
     let tapBuffer: AudioBuffer | null = null;
     let hoverBuffers: AudioBuffer[] = [];
@@ -51,6 +52,10 @@ export default function InteractionSounds() {
         if (context?.state === "running") void context.suspend().catch(() => {});
       }
     });
+    const unsubscribeHover = subscribeHoverSounds(() => {
+      hoverEnabled = hoverSoundsSnapshot();
+      if (!hoverEnabled) { hoverTarget = null; fadeHover(); }
+    });
 
     function audioContext() {
       if (disposed || !enabled || document.hidden) return null;
@@ -65,7 +70,7 @@ export default function InteractionSounds() {
     function startSound(audio: AudioContext, kind: Sound) {
       if (disposed || !enabled || document.hidden || audio.state !== "running") return;
       unlocked = true;
-      if (kind === "hover" && (!hoverQuery.matches || !hoverTarget?.matches(":hover"))) return;
+      if (kind === "hover" && (!hoverEnabled || !hoverQuery.matches || !hoverTarget?.matches(":hover"))) return;
       let buffer = kind === "hover" ? hoverBuffers[hoverIndex] : tapBuffer;
       if (!buffer) {
         const samples = kind === "hover" ? makeHoverWave(audio.sampleRate, hoverIndex) : makeTapWave(audio.sampleRate);
@@ -96,7 +101,7 @@ export default function InteractionSounds() {
       const now = performance.now();
       if (kind === "hover") {
         // Browsers require a click/key interaction before hover audio can play.
-        if (!context || !unlocked || now - lastHover < HOVER_COOLDOWN_MS) return;
+        if (!hoverEnabled || !context || !unlocked || now - lastHover < HOVER_COOLDOWN_MS) return;
         lastHover = now;
       } else {
         if (now - lastTap < 35) return;
@@ -121,7 +126,7 @@ export default function InteractionSounds() {
       } catch { /* Leave the controls usable if the browser declines sound. */ }
     }
     function enter(event: PointerEvent) {
-      if (!enabled || !hoverQuery.matches) return;
+      if (!enabled || !hoverEnabled || !hoverQuery.matches) return;
       const card = hoverSoundTarget(event);
       if (!card) return;
       hoverTarget = card; play("hover");
@@ -169,7 +174,7 @@ export default function InteractionSounds() {
       document.removeEventListener("change", change, true);
       document.removeEventListener("visibilitychange", visibility);
       hoverQuery.removeEventListener("change", hoverCapability);
-      clearTimeout(suspendTimer); unsubscribe(); stopAll();
+      clearTimeout(suspendTimer); unsubscribe(); unsubscribeHover(); stopAll();
       if (context && context.state !== "closed") void context.close().catch(() => {});
     };
   }, []);

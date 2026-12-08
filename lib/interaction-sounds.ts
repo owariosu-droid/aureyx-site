@@ -1,5 +1,7 @@
 export const BUTTON_SOUNDS_KEY = "aureyx-button-sounds";
 export const BUTTON_SOUNDS_EVENT = "aureyx-button-sounds-change";
+export const HOVER_SOUNDS_KEY = "aureyx-hover-sounds";
+export const HOVER_SOUNDS_EVENT = "aureyx-hover-sounds-change";
 export const TAP_SECONDS = 0.035;
 export const TAP_VOLUME = 0.14;
 export const HOVER_SECONDS = 0.17;
@@ -50,6 +52,36 @@ export function setButtonSounds(enabled: boolean) {
   try { localStorage.setItem(BUTTON_SOUNDS_KEY, value); }
   catch { /* This tab can still be muted when storage is blocked. */ }
   window.dispatchEvent(new Event(BUTTON_SOUNDS_EVENT));
+}
+
+export function hoverSoundsSnapshot() {
+  const current = document.documentElement.dataset.hoverSounds;
+  if (current === "on" || current === "off") return current === "on";
+  try { return buttonSoundsPreference(localStorage.getItem(HOVER_SOUNDS_KEY)); }
+  catch { return true; }
+}
+
+export function subscribeHoverSounds(notify: () => void) {
+  const update = () => notify();
+  const storage = (event: StorageEvent) => {
+    if (event.key !== HOVER_SOUNDS_KEY && event.key !== null) return;
+    document.documentElement.dataset.hoverSounds = buttonSoundsPreference(event.key === null ? null : event.newValue) ? "on" : "off";
+    notify();
+  };
+  window.addEventListener(HOVER_SOUNDS_EVENT, update);
+  window.addEventListener("storage", storage);
+  return () => {
+    window.removeEventListener(HOVER_SOUNDS_EVENT, update);
+    window.removeEventListener("storage", storage);
+  };
+}
+
+export function setHoverSounds(enabled: boolean) {
+  const value = enabled ? "on" : "off";
+  document.documentElement.dataset.hoverSounds = value;
+  try { localStorage.setItem(HOVER_SOUNDS_KEY, value); }
+  catch { /* Hover can still be muted in this tab when storage is blocked. */ }
+  window.dispatchEvent(new Event(HOVER_SOUNDS_EVENT));
 }
 
 export function clickSoundTarget(event: Pick<MouseEvent, "target" | "button" | "isTrusted">) {
