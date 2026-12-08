@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, Volume2, VolumeX, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import SocialIcon from "@/components/SocialIcon";
 import ThemePicker from "@/components/ThemePicker";
 import { artists } from "@/data/artists";
 import { releases } from "@/lib/releases";
-import { buttonSoundsSnapshot, setButtonSounds, subscribeButtonSounds } from "@/lib/interaction-sounds";
+import { buttonSoundsSnapshot, setButtonSounds, subscribeButtonSounds, hoverSoundsSnapshot, setHoverSounds, subscribeHoverSounds } from "@/lib/interaction-sounds";
 
 const links = [
   { name: "Home", href: "/" }, { name: "Artists", href: "/artists" },
@@ -19,6 +19,8 @@ const links = [
 
 export default function Navbar() {
   const buttonSounds = useSyncExternalStore(subscribeButtonSounds, buttonSoundsSnapshot, () => true);
+  const hoverSounds = useSyncExternalStore(subscribeHoverSounds, hoverSoundsSnapshot, () => true);
+  const HoverIcon = hoverSounds ? Volume2 : VolumeX;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
@@ -74,7 +76,8 @@ export default function Navbar() {
         <Link href="/" aria-label="Aureyx home" className="nav-brand">Aureyx</Link>
         <button className="nav-search" type="button" onClick={() => setSearching(true)} aria-label="Search Aureyx"><Search /> <span>Search</span><kbd>⌘K</kbd></button>
         <ThemePicker />
-        <button className="nav-menu" type="button" aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}<span>{open ? "Close" : "Menu"}</span></button>
+        <button className="nav-hover-sounds" type="button" role="switch" aria-label="Hover sounds" aria-checked={hoverSounds} title={hoverSounds ? "Turn hover sounds off" : "Turn hover sounds on"} data-no-click-sound onClick={() => setHoverSounds(!hoverSounds)}><HoverIcon size={16} aria-hidden="true" /><span aria-hidden="true">Hover</span></button>
+        <button className="nav-menu" type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}<span>{open ? "Close" : "Menu"}</span></button>
         <ul id="main-menu">
           {links.map((link) => { const active = !link.external && (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)); return <li key={link.href}>{link.external ? <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{link.name} ↗</a> : <Link href={link.href} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}><span className="nav-link-label">{link.name}{link.icon && <SocialIcon platform={link.icon} size={15} />}</span></Link>}</li>; })}
         </ul>
