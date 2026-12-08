@@ -5,11 +5,18 @@
   "channelId": "UCcKq5OXoC-guJU9hBcZjC3w",
   "videos": [
     {
+      "id": "4eFotFaB06Y",
+      "title": "Dysto - Lucid (ft. Lyrlvst)",
+      "published": "2026-12-07T06:26:29+00:00",
+      "thumbnail": "https://i1.ytimg.com/vi/4eFotFaB06Y/hqdefault.jpg",
+      "views": 217
+    },
+    {
       "id": "1Xj6hpke5gg",
       "title": "iyune - AFTERLIFE (DYSTO'S CYBERSTEP EXTENDED)",
       "published": "2026-10-11T09:42:35+00:00",
       "thumbnail": "https://i2.ytimg.com/vi/1Xj6hpke5gg/hqdefault.jpg",
-      "views": 351
+      "views": 357
     },
     {
       "id": "wB_50fCn5_Q",
@@ -38,13 +45,6 @@
       "published": "2026-05-17T18:00:00+00:00",
       "thumbnail": "https://i2.ytimg.com/vi/aAykjRMoS5E/hqdefault.jpg",
       "views": 2
-    },
-    {
-      "id": "ULVf3gxJN5Y",
-      "title": "Night City",
-      "published": "2026-05-14T22:05:33+00:00",
-      "thumbnail": "https://i2.ytimg.com/vi/ULVf3gxJN5Y/hqdefault.jpg",
-      "views": 30
     }
   ]
 }
