@@ -5,25 +5,39 @@
   "channelId": "UCcKq5OXoC-guJU9hBcZjC3w",
   "videos": [
     {
+      "id": "Sd_YYMrY4Fk",
+      "title": "Petrichor (Old Song)",
+      "published": "2026-12-09T11:57:21+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/Sd_YYMrY4Fk/hqdefault.jpg",
+      "views": 61
+    },
+    {
+      "id": "C64SWbjqhgs",
+      "title": "Ethereal Machinations (Lost Remake)",
+      "published": "2026-12-09T11:57:06+00:00",
+      "thumbnail": "https://i4.ytimg.com/vi/C64SWbjqhgs/hqdefault.jpg",
+      "views": 3
+    },
+    {
       "id": "4eFotFaB06Y",
       "title": "Dysto - Lucid (ft. Lyrlvst)",
       "published": "2026-12-07T06:26:29+00:00",
       "thumbnail": "https://i1.ytimg.com/vi/4eFotFaB06Y/hqdefault.jpg",
-      "views": 233
+      "views": 274
     },
     {
       "id": "1Xj6hpke5gg",
       "title": "iyune - AFTERLIFE (DYSTO'S CYBERSTEP EXTENDED)",
       "published": "2026-10-11T09:42:35+00:00",
       "thumbnail": "https://i2.ytimg.com/vi/1Xj6hpke5gg/hqdefault.jpg",
-      "views": 363
+      "views": 365
     },
     {
       "id": "wB_50fCn5_Q",
       "title": "2100 (iyune's Future Series Finale) (ft. Dysto)",
       "published": "2026-09-24T00:58:51+00:00",
       "thumbnail": "https://i4.ytimg.com/vi/wB_50fCn5_Q/hqdefault.jpg",
-      "views": 183
+      "views": 184
     },
     {
       "id": "GR6zztJYznI",
@@ -31,20 +45,6 @@
       "published": "2026-09-23T20:15:02+00:00",
       "thumbnail": "https://i4.ytimg.com/vi/GR6zztJYznI/hqdefault.jpg",
       "views": 9
-    },
-    {
-      "id": "qtuSYNVde1E",
-      "title": "Neural Jacker",
-      "published": "2026-06-12T06:38:51+00:00",
-      "thumbnail": "https://i2.ytimg.com/vi/qtuSYNVde1E/hqdefault.jpg",
-      "views": 8
-    },
-    {
-      "id": "aAykjRMoS5E",
-      "title": "2100 (Aureyx's Future Series Finale) (ft. me) #dystoftmusic",
-      "published": "2026-05-17T18:00:00+00:00",
-      "thumbnail": "https://i2.ytimg.com/vi/aAykjRMoS5E/hqdefault.jpg",
-      "views": 2
     }
   ]
 }
