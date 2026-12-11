@@ -101,4 +101,12 @@ export const artists: Artist[] = [
     bio: "prod. Jxzz is a producer and member of Aureyx. Music and projects will be added here as they become available.",
     image: "/members/prod-jxzz.svg",
   },
+  {
+    slug: "ic4ntb3m0r3a1ive",
+    name: "ic4ntb3m0r3a1ive",
+    role: "Artist · Producer",
+    accent: "#83b6bc",
+    bio: "ic4ntb3m0r3a1ive makes atmospheric breakcore.",
+    links: [{ label: "YouTube", href: "https://www.youtube.com/@icantbemorealive" }],
+  },
 ];
