@@ -2,6 +2,14 @@ import { artistArtwork } from "./artist-artwork";
 
 export const members = [
   {
+    name: "ic4ntb3m0r3a1ive",
+    slug: "ic4ntb3m0r3a1ive",
+    role: "Artist / Producer",
+    description: "ic4ntb3m0r3a1ive makes atmospheric breakcore.",
+    image: "",
+    links: { youtube: "https://www.youtube.com/@icantbemorealive" },
+  },
+  {
     name: "prod. Jxzz",
     slug: "prod-jxzz",
     role: "Producer",

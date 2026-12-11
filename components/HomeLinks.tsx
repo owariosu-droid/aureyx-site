@@ -31,6 +31,7 @@ const profiles = [
 ];
 
 const directLinks = [
+  ["ic4ntb3m0r3a1ive", "https://www.youtube.com/@icantbemorealive"],
   ["iyune", "https://www.youtube.com/@iyuneofficial"],
   ["Dysto", "https://www.youtube.com/@dystoftmusic23"],
   ["Yoru Zenaku", "https://www.youtube.com/@Yoru_zenaku"],

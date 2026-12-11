@@ -127,7 +127,7 @@ export default function MemberGrid({
                   backgroundColor: "#27272a",
                 }}
               >
-                <Image
+                {member.image ? <Image
                   src={member.image}
                   alt={member.name}
                   fill
@@ -137,7 +137,7 @@ export default function MemberGrid({
                     grayscale transition-all duration-500
                     group-hover:scale-105 group-hover:grayscale-0
                   "
-                />
+                /> : <span aria-hidden="true" style={{ display: "flex", height: "100%", alignItems: "center", justifyContent: "center", fontSize: "72px", color: "#b9b2c2" }}>{member.name.charAt(0)}</span>}
 
                 <div
                   aria-hidden="true"

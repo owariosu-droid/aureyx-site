@@ -4,7 +4,7 @@ import type { BandcampRelease } from "@/data/bandcamp-catalog";
 import bandcampPreviews from "@/data/external/bandcamp-previews.json";
 import { MAX_PREVIEW_SECONDS } from "@/lib/preview";
 
-const knownArtists = ["iyune", "Lyrlvst", "Dysto", "GRiMVEX", "0KAMI", "prod. Jxzz", "Yoru Zenaku"];
+const knownArtists = ["iyune", "Lyrlvst", "Dysto", "GRiMVEX", "0KAMI", "prod. Jxzz", "Yoru Zenaku", "ic4ntb3m0r3a1ive"];
 
 export type Release = {
   title: string;
