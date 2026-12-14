@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Crop, FileAudio, Mic, Waves } from "lucide-react";
+import ToolkitBanner from "@/components/ToolkitBanner";
 
 const tools = [
   { id: "crop", name: "Image cropper", description: "Frame and download your artwork", icon: Crop, color: "#c1a4e4" },
@@ -13,6 +14,7 @@ export default function HomeToolkit() {
   return (
     <section id="toolkit" className="transmission-section nox-feature home-toolkit" aria-labelledby="toolkit-heading">
       <div>
+        <ToolkitBanner className="home-toolkit-banner" sizes="(max-width: 760px) 90vw, 50vw" />
         <p className="transmission-eyebrow">The app / Free creative tools</p>
         <h2 id="toolkit-heading">Aureyx Toolkit</h2>
         <p>Crop images, convert audio to MP3, find a note with your microphone, or check a track’s tempo.</p>
