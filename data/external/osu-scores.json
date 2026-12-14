@@ -238,6 +238,68 @@
   ],
   "pinned": [
     {
+      "id": 8050379417,
+      "beatmapId": 3196748,
+      "beatmapsetId": 1565487,
+      "title": "Seclusion",
+      "artist": "Laur feat. Sennzai",
+      "difficulty": "Isolation",
+      "rank": "B",
+      "accuracy": 0.852425,
+      "pp": 61.6767,
+      "combo": 108,
+      "misses": 27,
+      "playedAt": "2026-12-10T03:55:26Z",
+      "mods": [
+        {
+          "acronym": "HR",
+          "settings": {}
+        },
+        {
+          "acronym": "HD",
+          "settings": {}
+        },
+        {
+          "acronym": "NF",
+          "settings": {}
+        },
+        {
+          "acronym": "CL",
+          "settings": {}
+        }
+      ],
+      "cover": "/external/osu-score-map-1565487.jpg"
+    },
+    {
+      "id": 8050371009,
+      "beatmapId": 2579320,
+      "beatmapsetId": 1228577,
+      "title": "THE SIXTH SENSE",
+      "artist": "Reol",
+      "difficulty": "Clear Skies feat. Tokyo Gegegay",
+      "rank": "A",
+      "accuracy": 0.918955,
+      "pp": null,
+      "combo": 146,
+      "misses": 21,
+      "playedAt": "2026-12-10T03:52:37Z",
+      "mods": [
+        {
+          "acronym": "HR",
+          "settings": {}
+        },
+        {
+          "acronym": "HD",
+          "settings": {}
+        },
+        {
+          "acronym": "CL",
+          "settings": {}
+        }
+      ],
+      "cover": "/external/osu-score-map-1228577.jpg"
+    },
+    {
       "id": 7932687308,
       "beatmapId": 2309955,
       "beatmapsetId": 1105241,
@@ -294,102 +356,6 @@
         }
       ],
       "cover": "/external/osu-score-map-2511820.jpg"
-    },
-    {
-      "id": 5974523889,
-      "beatmapId": 2069841,
-      "beatmapsetId": 985788,
-      "title": "Wizard's Tower",
-      "artist": "Loki",
-      "difficulty": "Ultimate Magic",
-      "rank": "B",
-      "accuracy": 0.800538,
-      "pp": 220.263,
-      "combo": 115,
-      "misses": 34,
-      "playedAt": "2025-12-29T03:17:01Z",
-      "mods": [
-        {
-          "acronym": "DT",
-          "settings": {}
-        },
-        {
-          "acronym": "HD",
-          "settings": {}
-        },
-        {
-          "acronym": "CL",
-          "settings": {}
-        }
-      ],
-      "cover": "/external/osu-score-map-985788.jpg"
-    },
-    {
-      "id": 6255115298,
-      "beatmapId": 2223963,
-      "beatmapsetId": 1029620,
-      "title": "Shadow Corps",
-      "artist": "Yousei Teikoku",
-      "difficulty": "Undead Empress of the Fairy Empire",
-      "rank": "A",
-      "accuracy": 0.942645,
-      "pp": 256.339,
-      "combo": 596,
-      "misses": 17,
-      "playedAt": "2026-02-21T07:09:43Z",
-      "mods": [
-        {
-          "acronym": "CL",
-          "settings": {}
-        }
-      ],
-      "cover": "/external/osu-score-map-1029620.jpg"
-    },
-    {
-      "id": 7290865384,
-      "beatmapId": 2940928,
-      "beatmapsetId": 1318074,
-      "title": "Makka na Sora o Mita Darou ka",
-      "artist": "BUMP OF CHICKEN",
-      "difficulty": "Extra",
-      "rank": "A",
-      "accuracy": 0.907503,
-      "pp": 116.188,
-      "combo": 162,
-      "misses": 35,
-      "playedAt": "2026-08-17T08:57:38Z",
-      "mods": [
-        {
-          "acronym": "DT",
-          "settings": {}
-        },
-        {
-          "acronym": "CL",
-          "settings": {}
-        }
-      ],
-      "cover": "/external/osu-score-map-1318074.jpg"
-    },
-    {
-      "id": 6379823129,
-      "beatmapId": 3793495,
-      "beatmapsetId": 1846714,
-      "title": "Higher's High",
-      "artist": "Nanawo Akari",
-      "difficulty": "Counterattack",
-      "rank": "A",
-      "accuracy": 0.978809,
-      "pp": 339.964,
-      "combo": 376,
-      "misses": 14,
-      "playedAt": "2026-03-17T09:43:45Z",
-      "mods": [
-        {
-          "acronym": "CL",
-          "settings": {}
-        }
-      ],
-      "cover": "/external/osu-score-map-1846714.jpg"
     },
     {
       "id": 7392888071,

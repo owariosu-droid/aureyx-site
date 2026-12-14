@@ -1,0 +1,499 @@
+{
+  "userId": 37255712,
+  "maps": [
+    {
+      "id": 2632746,
+      "title": "Death Of The Endless",
+      "artist": "Cynthoni",
+      "status": "wip",
+      "bpm": 177,
+      "updatedAt": "2026-12-14T02:00:16Z",
+      "difficulties": [
+        {
+          "id": 5924087,
+          "name": "Easy",
+          "stars": 1.75469,
+          "mode": "osu"
+        },
+        {
+          "id": 5924092,
+          "name": "Normal",
+          "stars": 1.99773,
+          "mode": "osu"
+        },
+        {
+          "id": 5924090,
+          "name": "Insane",
+          "stars": 4.27255,
+          "mode": "osu"
+        },
+        {
+          "id": 6055041,
+          "name": "3XHAVST",
+          "stars": 5.70884,
+          "mode": "osu"
+        },
+        {
+          "id": 5924088,
+          "name": "Extra",
+          "stars": 5.91982,
+          "mode": "osu"
+        },
+        {
+          "id": 5924089,
+          "name": "heartburst extreme",
+          "stars": 6.66393,
+          "mode": "osu"
+        },
+        {
+          "id": 5924086,
+          "name": "asap's endless Challenge",
+          "stars": 8.20419,
+          "mode": "osu"
+        },
+        {
+          "id": 5924091,
+          "name": "kizuki's end",
+          "stars": 9.19264,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/osu/deathoftheendless.png"
+    },
+    {
+      "id": 2521751,
+      "title": "AugoEidEs",
+      "artist": "DystopiaGround",
+      "status": "wip",
+      "bpm": 207,
+      "updatedAt": "2026-12-13T00:57:57Z",
+      "difficulties": [
+        {
+          "id": 6021782,
+          "name": "Fantasia",
+          "stars": 8.61783,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2521751.jpg"
+    },
+    {
+      "id": 2659089,
+      "title": "overdosing on a white monster :DDD",
+      "artist": "Lyrlvst",
+      "status": "pending",
+      "bpm": 200,
+      "updatedAt": "2026-12-12T23:31:20Z",
+      "difficulties": [
+        {
+          "id": 6020540,
+          "name": "lyrlvst's yakui",
+          "stars": 5.83222,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2659089.jpg"
+    },
+    {
+      "id": 2611691,
+      "title": "Yandere Era",
+      "artist": "Cynthoni",
+      "status": "wip",
+      "bpm": 186,
+      "updatedAt": "2026-11-25T05:59:02Z",
+      "difficulties": [
+        {
+          "id": 5861184,
+          "name": "heartburst extreme",
+          "stars": 6.4367,
+          "mode": "osu"
+        },
+        {
+          "id": 5850023,
+          "name": "overmapped ULTRA",
+          "stars": 8.1562,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2611691.jpg"
+    },
+    {
+      "id": 2658415,
+      "title": "Unlimited Alchemist",
+      "artist": "BLOOD STAIN CHILD",
+      "status": "wip",
+      "bpm": 220,
+      "updatedAt": "2026-11-24T03:15:19Z",
+      "difficulties": [
+        {
+          "id": 6018077,
+          "name": "Inexorable Alchemy",
+          "stars": 7.29494,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2658415.jpg"
+    },
+    {
+      "id": 2658411,
+      "title": "Mousou Happy End",
+      "artist": "Nanawo Akari",
+      "status": "wip",
+      "bpm": 210,
+      "updatedAt": "2026-11-22T22:09:36Z",
+      "difficulties": [
+        {
+          "id": 6018038,
+          "name": "Delusion",
+          "stars": 7.15582,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/osu/mousou-happy-end.jpg"
+    },
+    {
+      "id": 2458412,
+      "title": "Shoujo Kisoukyoku ~ Speed Battle",
+      "artist": "xi",
+      "status": "wip",
+      "bpm": 185,
+      "updatedAt": "2026-11-21T07:11:26Z",
+      "difficulties": [
+        {
+          "id": 5887876,
+          "name": "cs3.5",
+          "stars": 7.20078,
+          "mode": "osu"
+        },
+        {
+          "id": 5375929,
+          "name": "kizuki & nova's HYPERSONIC",
+          "stars": 7.53675,
+          "mode": "osu"
+        },
+        {
+          "id": 5887877,
+          "name": "cs5",
+          "stars": 8.02095,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2458412.jpg"
+    },
+    {
+      "id": 2575406,
+      "title": "Cynthoni Of Flames",
+      "artist": "Cynthoni & Sewerslvt",
+      "status": "wip",
+      "bpm": 170,
+      "updatedAt": "2026-11-21T06:25:08Z",
+      "difficulties": [
+        {
+          "id": 5735879,
+          "name": "Watch my skin erupt in a Cynthoni of Flames",
+          "stars": 6.66314,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/osu/cynthoni-art.jpg"
+    },
+    {
+      "id": 2638989,
+      "title": "Living Dead",
+      "artist": "lapix",
+      "status": "graveyard",
+      "bpm": 175,
+      "updatedAt": "2026-10-18T06:19:39Z",
+      "difficulties": [
+        {
+          "id": 5947567,
+          "name": "Iridescent",
+          "stars": 6.80181,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2638989.jpg"
+    },
+    {
+      "id": 2618128,
+      "title": "Uncontrollable (TV Size)",
+      "artist": "Ito Kanako",
+      "status": "graveyard",
+      "bpm": 210,
+      "updatedAt": "2026-09-23T05:03:29Z",
+      "difficulties": [
+        {
+          "id": 5873575,
+          "name": "Easy",
+          "stars": 0,
+          "mode": "osu"
+        },
+        {
+          "id": 5873580,
+          "name": "nova's Hard",
+          "stars": 0,
+          "mode": "osu"
+        },
+        {
+          "id": 5873581,
+          "name": "nova's Ultra",
+          "stars": 0,
+          "mode": "osu"
+        },
+        {
+          "id": 5873577,
+          "name": "Insane",
+          "stars": 5.19046,
+          "mode": "osu"
+        },
+        {
+          "id": 5873579,
+          "name": "nova's Extreme",
+          "stars": 6.28223,
+          "mode": "osu"
+        },
+        {
+          "id": 5873582,
+          "name": "Sancho's Controllable Special",
+          "stars": 6.60232,
+          "mode": "osu"
+        },
+        {
+          "id": 5873576,
+          "name": "Gigalomaniac Extreme",
+          "stars": 6.91851,
+          "mode": "osu"
+        },
+        {
+          "id": 5873574,
+          "name": "asap's Mild Cognitive Dissonance",
+          "stars": 7.16849,
+          "mode": "osu"
+        },
+        {
+          "id": 5873578,
+          "name": "kizuki's Cognitive Dissonant Genesis",
+          "stars": 7.89532,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2618128.jpg"
+    },
+    {
+      "id": 2622447,
+      "title": "Fallen World",
+      "artist": "DragonForce",
+      "status": "graveyard",
+      "bpm": 220,
+      "updatedAt": "2026-09-18T05:56:07Z",
+      "difficulties": [
+        {
+          "id": 5887875,
+          "name": "HOPELESS DETERMINATION",
+          "stars": 9.03948,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2622447.jpg"
+    },
+    {
+      "id": 2527219,
+      "title": "Crya",
+      "artist": "Sakuyzo",
+      "status": "graveyard",
+      "bpm": 137,
+      "updatedAt": "2026-09-18T05:53:43Z",
+      "difficulties": [
+        {
+          "id": 5583304,
+          "name": "Cruel Nanostorm",
+          "stars": 8.38474,
+          "mode": "osu"
+        },
+        {
+          "id": 5887874,
+          "name": "<VOID//NANITE:BREACH>",
+          "stars": 8.93802,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2527219.jpg"
+    },
+    {
+      "id": 2617243,
+      "title": "BLACKLOTUS",
+      "artist": "Kyutatsuki",
+      "status": "graveyard",
+      "bpm": 300,
+      "updatedAt": "2026-09-08T22:11:54Z",
+      "difficulties": [
+        {
+          "id": 5870502,
+          "name": "B0UNDL3SS 1NF1N1TY",
+          "stars": 10.8862,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2617243.jpg"
+    },
+    {
+      "id": 2599903,
+      "title": "Heat abnormal",
+      "artist": "Iyowa feat. Itachi Rei",
+      "status": "graveyard",
+      "bpm": 183,
+      "updatedAt": "2026-08-11T23:15:43Z",
+      "difficulties": [
+        {
+          "id": 5811700,
+          "name": "Dead Variable (Unnerfed Stage 4 Cancer)",
+          "stars": 7.37419,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2599903.jpg"
+    },
+    {
+      "id": 2528820,
+      "title": "Frozen",
+      "artist": "UNDEAD CORPORATION",
+      "status": "graveyard",
+      "bpm": 220,
+      "updatedAt": "2026-03-26T11:46:53Z",
+      "difficulties": [
+        {
+          "id": 5587993,
+          "name": "Eternal Frostbite",
+          "stars": 9.25641,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2528820.jpg"
+    },
+    {
+      "id": 2455389,
+      "title": "Save Our Souls",
+      "artist": "Josh A & Jake Hill",
+      "status": "graveyard",
+      "bpm": 168,
+      "updatedAt": "2026-02-24T07:52:03Z",
+      "difficulties": [
+        {
+          "id": 5366091,
+          "name": "Nova's and dude's pain",
+          "stars": 8.05969,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2455389.jpg"
+    },
+    {
+      "id": 2501875,
+      "title": "Necro Fantasia",
+      "artist": "Alstroemeria Records",
+      "status": "graveyard",
+      "bpm": 175,
+      "updatedAt": "2026-02-21T23:59:24Z",
+      "difficulties": [
+        {
+          "id": 5504787,
+          "name": "Phantasm",
+          "stars": 6.25376,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2501875.jpg"
+    },
+    {
+      "id": 2501311,
+      "title": "Killa",
+      "artist": "Geoxor",
+      "status": "graveyard",
+      "bpm": 110,
+      "updatedAt": "2026-02-02T08:00:33Z",
+      "difficulties": [
+        {
+          "id": 5502966,
+          "name": "Murda",
+          "stars": 5.71526,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2501311.jpg"
+    },
+    {
+      "id": 2454676,
+      "title": "Majotachi no Shanikusai",
+      "artist": "Unlucky Morpheus",
+      "status": "graveyard",
+      "bpm": 170,
+      "updatedAt": "2025-10-25T21:15:10Z",
+      "difficulties": [
+        {
+          "id": 5363911,
+          "name": "Magus",
+          "stars": 6.64784,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2454676.jpg"
+    },
+    {
+      "id": 2454675,
+      "title": "Kimi no Shiranai Monogatari",
+      "artist": "supercell",
+      "status": "graveyard",
+      "bpm": 165,
+      "updatedAt": "2025-10-25T21:13:58Z",
+      "difficulties": [
+        {
+          "id": 5363910,
+          "name": "Apparition",
+          "stars": 5.63058,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2454675.jpg"
+    },
+    {
+      "id": 2431616,
+      "title": "Avalanche",
+      "artist": "Memme",
+      "status": "graveyard",
+      "bpm": 175,
+      "updatedAt": "2025-09-07T04:22:20Z",
+      "difficulties": [
+        {
+          "id": 5297397,
+          "name": "Extreme",
+          "stars": 5.62846,
+          "mode": "osu"
+        },
+        {
+          "id": 5297396,
+          "name": "-459.67(°F) ABS0LUT3 Z3R0 // GIGAFROST",
+          "stars": 10.8717,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2431616.jpg"
+    },
+    {
+      "id": 2390230,
+      "title": "Eviternity",
+      "artist": "Xyris",
+      "status": "graveyard",
+      "bpm": 250,
+      "updatedAt": "2025-09-05T12:54:28Z",
+      "difficulties": [
+        {
+          "id": 5173550,
+          "name": "1NF1N1TY",
+          "stars": 10.1953,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2390230.jpg"
+    }
+  ]
+}

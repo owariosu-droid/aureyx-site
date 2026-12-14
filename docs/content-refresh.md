@@ -22,6 +22,8 @@ npm run check
 
 The importer validates source identities, HTTPS hosts, redirects, filenames and image formats, caps response sizes, retries transient network errors, and removes executable markup from osu! profile HTML. Profile edits, including removing projects or goals, are reflected directly without manually duplicating them in components. Deleted or expired screenshot URLs show an availability message. Expiring Bandcamp audio URLs are never stored: existing local excerpts remain playable, and new releases use Bandcamp's official player. The Spotify-only release stays in `data/albums.ts`.
 
+Uploaded osu! mapping projects also refresh from the user's public pending, graveyard, ranked, and loved beatmap listings. The importer paginates each list, validates the owner and difficulty IDs, and saves the catalog in `data/external/osu-maps.json`. Cards use current difficulty names, star ratings, and links; WIP maps display as Started. Graveyard sets sit in an expandable archive. The locally listed Dork After Dark project retains its Started status and selected artwork while it has no public beatmap link. A failed category refresh preserves the previous catalog and profile rather than publishing a partial list.
+
 Connect deployments to commits on the default branch so content commits reach the live site. This workflow does not publish the current working copy. GitHub Actions workflows triggered by `GITHUB_TOKEN` commits do not start other push-triggered Actions workflows; an Actions-based deployment needs an explicit deployment step or a separate supported trigger. External hosting integrations must accept bot commits. The daily schedule is best effort; GitHub may delay scheduled runs.
 
 ## YouTube
