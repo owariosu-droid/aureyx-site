@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import snapshot from "@/data/external/osu-maps.json";
+import { localMappingProjects } from "@/data/osu-local-projects";
 
 type Project = typeof snapshot.maps[number];
 const statuses: Record<string, string> = {
@@ -36,16 +37,22 @@ function MappingCard({ project }: { project: Project }) {
 export default function OsuMapping() {
   const current = snapshot.maps.filter(project => project.status !== "graveyard");
   const archived = snapshot.maps.filter(project => project.status === "graveyard");
-  const hasPublicDork = snapshot.maps.some(project => project.title.toLowerCase() === "dork after dark");
+  const uploadedTitles = new Set(snapshot.maps.map(project => project.title.trim().toLowerCase()));
+  const localProjects = localMappingProjects.filter(project => !uploadedTitles.has(project.title.trim().toLowerCase()));
   return <section id="mapping" className="osu-panel osu-organized-section osu-mapping-section" aria-labelledby="mapping-heading">
     <div className="osu-organized-heading"><h2 id="mapping-heading">Mapping projects</h2><span>{current.length} uploaded</span></div>
     <p className="osu-section-intro">Current beatmaps from osu!. Work in progress maps are marked as started.</p>
     <div className="osu-project-grid">{current.map(project => <MappingCard key={project.id} project={project} />)}</div>
-    {!hasPublicDork && <><h3 className="osu-local-mapping-heading">Other projects</h3>
-    <div className="osu-project-grid"><article className="osu-project-card">
-      <div className="osu-project-art"><Image src="/osu/dork-after-dark.png" alt="Dork After Dark mapping artwork" width={800} height={800} sizes="(max-width:700px) 90vw, 500px" /></div>
-      <div className="osu-project-copy"><p className="osu-project-status">Started</p><h3>Dork After Dark</h3><p className="osu-map-artist">Cynthoni</p><p className="osu-map-metadata">No public beatmap link yet.</p></div>
-    </article></div></>}
+    {localProjects.length > 0 && <><h3 className="osu-local-mapping-heading">Other projects</h3>
+    <div className="osu-project-grid">{localProjects.map(project => <article className="osu-project-card" key={project.title}>
+      {project.cover && <div className="osu-project-art"><Image src={project.cover} alt={project.title + " mapping artwork"} width={800} height={800} sizes="(max-width:700px) 90vw, 500px" /></div>}
+      <div className="osu-project-copy">
+        <p className="osu-project-status">{project.status}</p><h3>{project.title}</h3>
+        {project.artist && <p className="osu-map-artist">{project.artist}</p>}
+        {project.stars && <><p className="osu-map-metadata">{project.stars.length} difficulties</p><p className="osu-map-metadata">{project.stars.map(stars => `${stars.toFixed(1)}★`).join(" · ")}</p></>}
+        <p className="osu-map-metadata">No public beatmap link yet.</p>
+      </div>
+    </article>)}</div></>}
     {archived.length > 0 && <details className="osu-mapping-archive">
       <summary>Graveyard beatmaps <span>{archived.length} sets</span></summary>
       <div className="osu-project-grid">{archived.map(project => <MappingCard key={project.id} project={project} />)}</div>

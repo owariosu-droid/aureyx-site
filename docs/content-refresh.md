@@ -24,6 +24,8 @@ The importer validates source identities, HTTPS hosts, redirects, filenames and 
 
 Uploaded osu! mapping projects also refresh from the user's public pending, graveyard, ranked, and loved beatmap listings. The importer paginates each list, validates the owner and difficulty IDs, and saves the catalog in `data/external/osu-maps.json`. Cards use current difficulty names, star ratings, and links; WIP maps display as Started. Graveyard sets sit in an expandable archive. The locally listed Dork After Dark project retains its Started status and selected artwork while it has no public beatmap link. A failed category refresh preserves the previous catalog and profile rather than publishing a partial list.
 
+Projects announced before upload live in `data/osu-local-projects.ts`, including Dork After Dark and Even Further Down the Drain. Daily refreshes preserve these entries. Once a matching title appears in the public catalog, its uploaded card replaces the local card.
+
 Connect deployments to commits on the default branch so content commits reach the live site. This workflow does not publish the current working copy. GitHub Actions workflows triggered by `GITHUB_TOKEN` commits do not start other push-triggered Actions workflows; an Actions-based deployment needs an explicit deployment step or a separate supported trigger. External hosting integrations must accept bot commits. The daily schedule is best effort; GitHub may delay scheduled runs.
 
 ## YouTube
