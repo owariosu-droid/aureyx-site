@@ -9,13 +9,13 @@ import "./tools.css";
 import "./bpm-finder/bpm.css";
 
 const apps = [
-  { name: "Aureyx Studio", description: "Image cropping, MP3 export, pitch, BPM, and Nox", href: "/studio", image: "/tools/icons/studio.svg" },
+  { name: "Aureyx Toolkit", description: "Image cropping, MP3 export, pitch, BPM, and Nox", href: "/studio", image: "/tools/icons/studio.svg" },
 ];
-export const metadata = pageMetadata("Games and personal showcases | Aureyx", "Browse osu! scores and Geometry Dash videos, or open Aureyx Studio for image and music tools.", "/for-fun");
+export const metadata = pageMetadata("Games and personal showcases | Aureyx", "Browse osu! scores and Geometry Dash videos, or open Aureyx Toolkit for image and music tools.", "/for-fun");
 
 export default function ForFunPage() {
-  return <div className="fun-portal fun-page"><Navbar /><main><header className="fun-heading"><p className="transmission-eyebrow">Outside the label</p><h1>For Fun</h1><p>Visit Studio for the tools, or browse personal gaming projects.</p></header>
-    <section className="fun-apps-section" aria-labelledby="music-tools"><div className="fun-apps-heading"><h2 id="music-tools">The app</h2><p>All the creative tools now live in Aureyx Studio.</p></div><div className="fun-app-grid">{apps.map(app => {
+  return <div className="fun-portal fun-page"><Navbar /><main><header className="fun-heading"><p className="transmission-eyebrow">Outside the label</p><h1>For Fun</h1><p>Open the Toolkit for image and music tools, or browse personal gaming projects.</p></header>
+    <section className="fun-apps-section" aria-labelledby="music-tools"><div className="fun-apps-heading"><h2 id="music-tools">The app</h2><p>Image and music tools live in Aureyx Toolkit.</p></div><div className="fun-app-grid">{apps.map(app => {
       const content = <><Image src={app.image} alt="" width={160} height={160} className="fun-app-icon" /><span>{app.name}</span><span className="sr-only">{app.description}{app.href.startsWith("https:") ? " (opens in a new tab)" : ""}</span></>;
       return app.href.startsWith("https:") ? <a key={app.name} href={app.href} className="fun-app" target="_blank" rel="noopener noreferrer">{content}</a> : <a key={app.name} href={app.href} className="fun-app">{content}</a>;
     })}</div></section>

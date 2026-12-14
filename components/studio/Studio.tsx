@@ -21,7 +21,7 @@ const tools = [
 export default function Studio({ initialTool, downloaderAvailable }: { initialTool: StudioTool; downloaderAvailable: boolean }) {
   const [active, setActive] = useState(initialTool);
   return <div className="studio-shell">
-    <nav className="studio-dock" aria-label="Studio tools">{tools.map(({ id, label, hint, icon: Icon }) => <button key={id} type="button" aria-pressed={active === id} aria-controls="studio-workspace" onClick={() => {
+    <nav className="studio-dock" aria-label="Toolkit tools">{tools.map(({ id, label, hint, icon: Icon }) => <button key={id} type="button" aria-pressed={active === id} aria-controls="studio-workspace" onClick={() => {
       setActive(id); window.history.replaceState(null, "", "/studio?tool=" + id);
     }}><Icon aria-hidden="true" /><span>{label}<small>{hint}</small></span></button>)}</nav>
     <section id="studio-workspace" className="studio-workspace" aria-label={tools.find(t => t.id === active)?.label} key={active}>
