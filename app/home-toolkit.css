@@ -1,0 +1,13 @@
+.home-toolkit-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; min-width:0; }
+.home-toolkit-tool { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px; min-width:0; min-height:180px; padding:24px; background:#ffffff04; border:1px solid #d7d2c32b; border-top:2px solid var(--tool-accent); color:#eee8df; transition:background .2s,border-color .2s; }
+.home-toolkit-tool>svg:first-child { color:var(--tool-accent); }
+.home-toolkit-tool strong { font-size:16px; font-weight:500; line-height:1.4; }
+.home-toolkit-tool small { max-width:210px; color:#bdb6c2; font-size:12px; line-height:1.65; }
+.home-toolkit-tool:hover { background:#ffffff09; border-color:var(--tool-accent); }
+.home-toolkit-tool:focus-visible { outline:2px solid var(--tool-accent); outline-offset:4px; }
+.home-toolkit-tool .home-toolkit-arrow { position:absolute; right:15px; top:16px; color:var(--tool-accent); }
+html[data-theme=light] #main-content .home-editorial .home-toolkit-tool { background:#fafaf9; border-color:#dcdcdf; border-top-color:var(--tool-accent); color:#202124; }
+html[data-theme=light] #main-content .home-editorial .home-toolkit-tool small { color:#626267; }
+html[data-theme=light] #main-content .home-editorial .home-toolkit-tool:hover { background:#f2eff5; border-color:#887691; }
+@media(max-width:480px) { .home-toolkit-tools { gap:10px; }.home-toolkit-tool { min-height:165px; padding:18px 14px; }.home-toolkit-tool strong { font-size:14px; }.home-toolkit-tool small { font-size:11px; } }
+@media(prefers-reduced-motion:reduce) { .home-toolkit-tool { transition:none; } }
