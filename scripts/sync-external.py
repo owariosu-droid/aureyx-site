@@ -1,5 +1,6 @@
 """Refresh public source snapshots without credentials or expiring stream URLs."""
 import argparse
+from datetime import datetime, timezone
 from http.client import IncompleteRead
 import socket
 import time
@@ -239,8 +240,9 @@ def sync_bandcamp(source="bandcamp"):
 
 MAP_ARTWORK = {
     "Cynthoni of Flames": ("/osu/cynthoni-art.jpg", "2575406"),
-    "Death of the Endless": ("/osu/deathoftheendless.png", None),
+    "Death of the Endless": ("/osu/deathoftheendless.png", "2632746"),
     "Dork After Dark": ("/osu/dork-after-dark.png", None),
+    "Mousou Happy End": ("/osu/mousou-happy-end.jpg", "2658411"),
 }
 
 
@@ -380,6 +382,85 @@ def sync_osu_scores():
     print(f"osu!: refreshed {len(lists['best'])} top and {len(lists['pinned'])} pinned scores")
 
 
+def normalize_osu_mapset(row):
+    """Store public display fields and validate ownership before deriving links."""
+    def identity(value):
+        if type(value) is not int or not 0 < value <= 9007199254740991:
+            raise ValueError("Invalid osu! beatmap ID")
+        return value
+
+    def label(value):
+        if not isinstance(value, str) or not value.strip() or len(value) > 300:
+            raise ValueError("Invalid osu! beatmap text")
+        return value
+
+    def number(value, maximum):
+        if type(value) not in {int, float} or not math.isfinite(value) or not 0 <= value <= maximum:
+            raise ValueError("Invalid osu! beatmap statistics")
+        return value
+
+    if row.get("user_id") != 37255712:
+        raise ValueError("Unexpected osu! beatmap owner")
+    map_id = identity(row["id"])
+    if row.get("status") not in {"wip", "pending", "ranked", "approved", "qualified", "loved", "graveyard"}:
+        raise ValueError("Unexpected osu! beatmap status")
+    updated = datetime.fromisoformat(row["last_updated"].replace("Z", "+00:00"))
+    if updated.tzinfo is None:
+        raise ValueError("Invalid osu! beatmap timestamp")
+    difficulties = []
+    for beatmap in row["beatmaps"]:
+        if beatmap.get("beatmapset_id") != map_id or beatmap.get("mode") not in {"osu", "taiko", "fruits", "mania"}:
+            raise ValueError("Unexpected osu! difficulty identity")
+        difficulties.append({"id": identity(beatmap["id"]), "name": label(beatmap["version"]),
+                             "stars": number(beatmap["difficulty_rating"], 100), "mode": beatmap["mode"]})
+    if not difficulties or len({item["id"] for item in difficulties}) != len(difficulties):
+        raise ValueError("Empty or duplicate osu! difficulties")
+    return {"id": map_id, "title": label(row["title"]), "artist": label(row["artist"]),
+            "status": row["status"], "bpm": number(row["bpm"], 10000),
+            "updatedAt": updated.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "difficulties": sorted(difficulties, key=lambda item: (item["stars"], item["id"]))}
+
+
+def fetch_osu_maps(assets, expected_pending=None):
+    def category(kind):
+        result = []
+        for page in range(10):
+            rows = json.loads(fetch(f"{PROFILE}/beatmapsets/{kind}?offset={page * 50}&limit=50").decode())
+            if not isinstance(rows, list) or len(rows) > 50:
+                raise ValueError("Unexpected osu! beatmap list; retaining saved projects")
+            result.extend(normalize_osu_mapset(row) for row in rows)
+            if len(rows) < 50:
+                return result
+        raise ValueError("osu! beatmap list exceeds the refresh limit")
+
+    # Validate every category before changing the saved catalog or downloading covers.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        categories = list(pool.map(category, ["pending", "graveyard", "ranked", "loved"]))
+    if expected_pending is not None and (type(expected_pending) is not int or expected_pending < 0 or len(categories[0]) < expected_pending):
+        raise ValueError("Incomplete osu! pending beatmap list; retaining saved projects")
+    unique = {}
+    for row in [row for rows in categories for row in rows]:
+        if row["id"] not in unique or row["updatedAt"] > unique[row["id"]]["updatedAt"]:
+            unique[row["id"]] = row
+    maps = sorted(unique.values(), key=lambda row: (row["updatedAt"], row["id"]), reverse=True)
+
+    def cover(row):
+        selected = next((path for path, map_id in MAP_ARTWORK.values() if map_id == str(row["id"])), None)
+        if selected:
+            row["cover"] = selected
+            return
+        name = f"osu-map-{row['id']}.jpg"
+        try:
+            row["cover"] = image(f"https://assets.ppy.sh/beatmaps/{row['id']}/covers/cover.jpg", name, assets)
+        except (HTTPError, URLError, OSError, ValueError) as error:
+            print(f"osu!: cover for map {row['id']} unavailable ({type(error).__name__}); keeping map text", file=sys.stderr)
+            row["cover"] = f"/external/{name}" if (ROOT / "public" / "external" / name).is_file() else ""
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(cover, maps))
+    return {"userId": 37255712, "maps": maps}
+
+
 def sync_osu():
     data = Attributes(fetch(PROFILE).decode()).json("data-initial-data")
     user = data["user"]
@@ -398,9 +479,12 @@ def sync_osu():
                 "mode": data["current_mode"], "country": user["country"]["name"],
                 "statistics": {k: stats[k] for k in ["global_rank", "country_rank", "pp", "hit_accuracy", "play_count"]},
                 "html": "".join(parser.output)}
+    maps = fetch_osu_maps(assets, expected_pending=user.get("pending_beatmapset_count"))
     sync_osu_scores()
     save_assets(assets)
+    write_json("osu-maps", maps)
     write_json("osu", snapshot)
+    print(f"osu!: refreshed {len(maps['maps'])} uploaded beatmap sets")
     print(f"osu!: refreshed {user['username']}'s profile")
 
 

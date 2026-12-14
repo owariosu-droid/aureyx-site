@@ -187,6 +187,23 @@ body.aureyx-gothic-theme:has(.osu-theme)::after {
 .osu-project-status { color:#ffa7cf; font-size:10px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:10px; }
 .osu-theme .osu-project-copy h3 { font-size:22px; font-weight:700; line-height:1.35; margin:0 0 16px; }
 .osu-project-copy .osu-synced-profile { font-size:14px; line-height:1.8; }
+.osu-mapping-section { margin-top:28px; }
+.osu-map-artist,.osu-map-metadata { color:#d5c8ce; font-size:14px; line-height:1.8; overflow-wrap:anywhere; }
+.osu-map-metadata { margin-top:8px; }
+.osu-map-difficulties { margin-top:18px; border-top:1px solid #ffffff20; }
+.osu-map-difficulties summary,.osu-mapping-archive>summary { cursor:pointer; padding:14px 0; color:#ffd2e7; font-size:14px; }
+.osu-map-difficulties ul { display:grid; gap:12px; margin:8px 0 0; padding:0; list-style:none; }
+.osu-map-difficulties li { display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-size:13px; line-height:1.7; }
+.osu-map-difficulties a { min-width:0; color:#d5c8ce; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.osu-map-difficulties li>span { flex-shrink:0; color:#ffb7d9; }
+.osu-map-difficulties summary:focus-visible,.osu-mapping-archive>summary:focus-visible { outline:2px solid #ff92c5; outline-offset:4px; }
+.osu-local-mapping-heading { margin:28px 0 18px; font-size:18px; font-weight:600; }
+.osu-mapping-archive { margin-top:28px; border-top:1px solid #ffffff20; }
+.osu-mapping-archive>summary { padding:20px 0; }
+.osu-mapping-archive>summary>span { display:inline-block; margin-left:12px; color:#d2b8ce; font-size:12px; }
+.osu-profile-content img { max-width:360px; max-height:380px; object-fit:contain; }
+html[data-theme=light] #main-content .osu-theme :is(.osu-map-artist,.osu-map-metadata,.osu-map-difficulties a,.osu-map-difficulties li>span,.osu-map-difficulties summary,.osu-mapping-archive>summary,.osu-mapping-archive>summary>span) { color:#5b4367; }
+html[data-theme=light] #main-content .osu-theme :is(.osu-map-difficulties,.osu-mapping-archive) { border-color:#d9cde0; }
 .osu-project-link { display:inline-flex; gap:8px; align-items:center; margin-top:22px; padding:11px 15px; border:1px solid #f58abb55; border-radius:8px; background:#f58abb15; color:#ffd2e7; font-size:12px; }
 .osu-organized-section>.osu-synced-profile { max-width:78ch; font-size:15px; }
 @media(max-width:700px) {
