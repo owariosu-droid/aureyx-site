@@ -50,6 +50,7 @@ export default function OsuMapping() {
         <p className="osu-project-status">{project.status}</p><h3>{project.title}</h3>
         {project.artist && <p className="osu-map-artist">{project.artist}</p>}
         {project.stars && <><p className="osu-map-metadata">{project.stars.length} difficulties</p><p className="osu-map-metadata">{project.stars.map(stars => `${stars.toFixed(1)}★`).join(" · ")}</p></>}
+        {project.details && <p className="osu-map-metadata">{project.details}</p>}
         <p className="osu-map-metadata">No public beatmap link yet.</p>
       </div>
     </article>)}</div></>}
