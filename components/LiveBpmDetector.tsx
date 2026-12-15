@@ -3,20 +3,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { openMicrophone, microphoneError, MicrophoneError, type MicrophoneSession } from "@/lib/microphone";
 import type { TempoEstimate } from "@/lib/bpm";
 import MicrophoneInput from "@/components/MicrophoneInput";
+import { studioLimits } from "@/lib/studio-limits";
 
 export default function LiveBpmDetector() {
   const [status, setStatus] = useState<"idle" | "requesting" | "listening">("idle");
   const [deviceId, setDeviceId] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [seconds, setSeconds] = useState(0);
   const [level, setLevel] = useState(0);
   const [result, setResult] = useState<TempoEstimate | null>(null);
   const [multiplier, setMultiplier] = useState(1);
   const generation = useRef(0);
-  const resources = useRef<{ controller?: AbortController; session?: MicrophoneSession; node?: AudioWorkletNode; worker?: Worker }>({});
+  const resources = useRef<{ controller?: AbortController; session?: MicrophoneSession; node?: AudioWorkletNode; worker?: Worker; timeout?: ReturnType<typeof setTimeout> }>({});
   const release = useCallback(() => {
     generation.current++;
     const current = resources.current; resources.current = {};
+    clearTimeout(current.timeout);
     current.node?.disconnect(); current.node?.port.close();
     current.worker?.terminate(); current.controller?.abort(); current.session?.close();
   }, []);
@@ -28,7 +31,7 @@ export default function LiveBpmDetector() {
   }, [release, stop]);
 
   async function start() {
-    release(); setError(""); setResult(null); setSeconds(0); setLevel(0); setMultiplier(1); setStatus("requesting");
+    release(); setError(""); setNotice(""); setResult(null); setSeconds(0); setLevel(0); setMultiplier(1); setStatus("requesting");
     const version = generation.current;
     const controller = new AbortController(); resources.current.controller = controller;
     try {
@@ -69,6 +72,10 @@ export default function LiveBpmDetector() {
       };
       session.source.connect(node); node.connect(session.context.destination);
       setStatus("listening");
+      resources.current.timeout = setTimeout(() => {
+        if (version !== generation.current) return;
+        stop(); setNotice("Your free session has ended. Press Start microphone for another session.");
+      }, studioLimits.microphoneSeconds * 1000);
     } catch (cause) {
       if (version !== generation.current) return;
       release(); setStatus("idle"); setError(microphoneError(cause));
@@ -84,7 +91,8 @@ export default function LiveBpmDetector() {
     <button type="button" className="live-bpm-start" onClick={status === "idle" ? start : stop}>{status === "idle" ? "Start microphone" : status === "requesting" ? "Cancel" : "Stop microphone"}</button>
     {result && <><p>{result.strength >= .65 ? "Clear rhythmic match" : "Tentative match — keep a steady beat"}</p><div className="bpm-options" aria-label="Live tempo interpretation">{[.5,1,2].map(value => <button type="button" key={value} aria-pressed={multiplier === value} onClick={() => setMultiplier(value)}>{value === 1 ? "Detected tempo" : value === .5 ? "Half time" : "Double time"}</button>)}</div></>}
     {error && <p className="bpm-error" role="alert">{error}</p>}
+    {notice && <p className="bpm-hint" role="status">{notice}</p>}
     <p className="bpm-hint">Play a steady rhythm near your microphone, or clap/tap evenly. A single held vocal note has pitch, but no repeating beat to measure.</p>
-    <p className="bpm-privacy">Live audio stays on your device. Nothing is recorded or uploaded. Listening stops when you leave this page or hide the tab.</p>
+    <p className="bpm-privacy">Free {studioLimits.microphoneSeconds / 60}-minute sessions; restart whenever you need. Audio stays on your device. Nothing is recorded or uploaded. Listening stops when you leave this page or hide the tab.</p>
   </div>;
 }

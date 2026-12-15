@@ -1,21 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Search, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Search, Volume2, VolumeX, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import SocialIcon from "@/components/SocialIcon";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import ThemePicker from "@/components/ThemePicker";
 import { artists } from "@/data/artists";
 import { releases } from "@/lib/releases";
 import { desktopToolkit } from "@/data/desktop-toolkit";
 import { buttonSoundsSnapshot, setButtonSounds, subscribeButtonSounds, hoverSoundsSnapshot, setHoverSounds, subscribeHoverSounds } from "@/lib/interaction-sounds";
+import "./navbar.css";
 
 const links = [
-  { name: "Home", href: "/" }, { name: "Artists", href: "/artists" },
-  { name: "Music", href: "/music" }, { name: "Videos", href: "/videos", icon: "YouTube" },
-  { name: "Toolkit", href: "/studio" }, { name: "For Fun", href: "/for-fun" },
+  { name: "Artists", href: "/artists" }, { name: "Music", href: "/music" },
+  { name: "Toolkit", href: "/studio" },
+];
+const moreLinks = [
+  { name: "Videos", href: "/videos", external: false },
+  { name: "For Fun", href: "/for-fun", external: false },
+  { name: "Update log", href: "/updates", external: false },
   { name: "Nocturna", href: "https://nocturnakits.gumroad.com/l/oeveok", external: true },
+  { name: "Nox", href: "https://aureyxneuralnetwork.vercel.app", external: true },
 ];
 
 export default function Navbar() {
@@ -26,6 +31,14 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
+  const more = useRef<HTMLDivElement>(null);
+  const moreButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => { if (!more.current?.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
   useEffect(() => {
     if (!searching) return;
     const trap = (event: KeyboardEvent) => {
@@ -42,16 +55,19 @@ export default function Navbar() {
   }, [searching]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setSearching(true); }
-      if (event.key === "Escape") { setSearching(false); setOpen(false); }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setOpen(false); setSearching(true); }
+      if (event.key === "Escape") {
+        setSearching(false); setOpen(false);
+        if (more.current?.contains(document.activeElement)) moreButton.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
   }, []);
   useEffect(() => {
     const previous = document.body.style.overflow;
-    if (open || searching) document.body.style.overflow = "hidden";
+    if (searching) document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = previous; };
-  }, [open, searching]);
+  }, [searching]);
   const results = useMemo(() => {
     const value = query.trim().toLowerCase(); if (!value) return [];
     const destinations = [
@@ -64,6 +80,7 @@ export default function Navbar() {
       { label:"Yoru Zenaku concept art", type:"Artwork", href:"/artists/yoru-zenaku#concept-art", terms:"gallery art yoru" },
       { label:"osu! mapping projects", type:"For fun", href:"/gaming/osu", terms:"gaming maps rhythm" },
       { label:"Nocturna sound kits", type:"Sound design", href:"/#nocturna", terms:"samples sounds iyune" },
+      { label:"Site update log", type:"Page", href:"/updates", terms:"changelog changes updates new website" },
     ];
     return [
       ...artists.filter((item) => `${item.name} ${item.role} ${item.bio}`.toLowerCase().includes(value)).map((item) => ({ label:item.name, type:"Artist", href:`/artists/${item.slug}` })),
@@ -72,16 +89,25 @@ export default function Navbar() {
     ].slice(0,12);
   }, [query]);
   return <>
-    <nav aria-label="Main navigation" className={`aureyx-nav${open ? " is-open" : ""}`}>
+    <nav aria-label="Main navigation" className="aureyx-nav is-compact">
       <div>
         <Link href="/" aria-label="Aureyx home" className="nav-brand">Aureyx</Link>
-        <button className="nav-search" type="button" onClick={() => setSearching(true)} aria-label="Search Aureyx"><Search /> <span>Search</span><kbd>⌘K</kbd></button>
-        <ThemePicker />
-        <button className="nav-hover-sounds" type="button" role="switch" aria-label="Hover sounds" aria-checked={hoverSounds} title={hoverSounds ? "Turn hover sounds off" : "Turn hover sounds on"} data-no-click-sound onClick={() => setHoverSounds(!hoverSounds)}><HoverIcon size={16} aria-hidden="true" /><span aria-hidden="true">Hover</span></button>
-        <button className="nav-menu" type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}<span>{open ? "Close" : "Menu"}</span></button>
-        <ul id="main-menu">
-          {links.map((link) => { const active = !link.external && (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)); return <li key={link.href}>{link.external ? <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{link.name} ↗</a> : <Link href={link.href} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}><span className="nav-link-label">{link.name}{link.icon && <SocialIcon platform={link.icon} size={15} />}</span></Link>}</li>; })}
+        <ul id="primary-navigation">
+          {links.map(link => { const active = pathname.startsWith(link.href); return <li key={link.href}><Link href={link.href} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>{link.name}</Link></li>; })}
         </ul>
+        <button className="nav-search" type="button" onClick={() => { setOpen(false); setSearching(true); }} aria-label="Search Aureyx"><Search /> <span>Search</span><kbd>⌘K</kbd></button>
+        <div className="nav-more" ref={more} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false); }}>
+          <button className="nav-more-toggle" type="button" ref={moreButton} aria-expanded={open} aria-controls="more-navigation" onClick={() => setOpen(!open)}><span>{open ? "Close" : "More"}</span><ChevronDown size={16} aria-hidden="true" /></button>
+          {open && <div id="more-navigation" className="nav-more-panel">
+            <div className="nav-mobile-primary">{links.map(link => <Link href={link.href} key={link.href} aria-current={pathname.startsWith(link.href) ? "page" : undefined} onClick={() => setOpen(false)}>{link.name}</Link>)}</div>
+            <div className="nav-secondary">{moreLinks.map(link => link.external ? <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{link.name}<ArrowUpRight size={16} aria-hidden="true" /></a> : <Link key={link.href} href={link.href} aria-current={pathname.startsWith(link.href) ? "page" : undefined} onClick={() => setOpen(false)}>{link.name}<ArrowRight size={16} aria-hidden="true" /></Link>)}</div>
+            <div className="nav-preferences"><p>Make yourself at home</p><div className="nav-preference-row"><span>Appearance</span><ThemePicker /></div>
+              <button className="nav-sound-setting" type="button" role="switch" aria-label="Site sounds" aria-checked={buttonSounds} data-no-click-sound onClick={() => setButtonSounds(!buttonSounds)}><span>Site sounds</span><span>{buttonSounds ? "On" : "Off"}</span></button>
+              <button className="nav-sound-setting" type="button" role="switch" aria-label="Hover sounds" aria-checked={hoverSounds} data-no-click-sound onClick={() => setHoverSounds(!hoverSounds)}><span><HoverIcon size={15} aria-hidden="true" />Hover sounds</span><span>{hoverSounds ? "On" : "Off"}</span></button>
+              <small>Turning off site sounds mutes typing, clicks, and hovers.</small>
+            </div>
+          </div>}
+        </div>
       </div>
     </nav>
     {searching && <div className="site-search-backdrop" role="dialog" aria-modal="true" aria-label="Search Aureyx" onMouseDown={(event) => { if (event.target === event.currentTarget) setSearching(false); }}>

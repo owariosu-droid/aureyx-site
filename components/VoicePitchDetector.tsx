@@ -4,6 +4,7 @@ import { Mic, Square } from "lucide-react";
 import { detectPitch, pitchToNote } from "@/lib/pitch";
 import { openMicrophone, microphoneError, type MicrophoneSession } from "@/lib/microphone";
 import MicrophoneInput from "@/components/MicrophoneInput";
+import { studioLimits } from "@/lib/studio-limits";
 type Reading = ReturnType<typeof pitchToNote>;
 
 export default function VoicePitchDetector() {
@@ -11,15 +12,17 @@ export default function VoicePitchDetector() {
   const [reading, setReading] = useState<Reading | null>(null);
   const [last, setLast] = useState<Reading | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [deviceId, setDeviceId] = useState("");
   const [level, setLevel] = useState(0);
-  const resources = useRef<{ controller?: AbortController; session?: MicrophoneSession; frame?: number }>({});
+  const resources = useRef<{ controller?: AbortController; session?: MicrophoneSession; frame?: number; timeout?: ReturnType<typeof setTimeout> }>({});
   const generation = useRef(0);
   const release = useCallback(() => {
     generation.current++;
     const current = resources.current;
     resources.current = {};
     if (current.frame) cancelAnimationFrame(current.frame);
+    clearTimeout(current.timeout);
     current.controller?.abort();
     current.session?.close();
   }, []);
@@ -34,7 +37,7 @@ export default function VoicePitchDetector() {
   }, [release, stop]);
 
   async function start() {
-    release(); setError(""); setReading(null); setStatus("requesting");
+    release(); setError(""); setNotice(""); setReading(null); setStatus("requesting");
     const version = generation.current;
     const controller = new AbortController();
     resources.current.controller = controller;
@@ -54,6 +57,10 @@ export default function VoicePitchDetector() {
       let previousTime = 0, candidate = -1, count = 0;
       const recent: number[] = [];
       setStatus("listening");
+      resources.current.timeout = setTimeout(() => {
+        if (generation.current !== version) return;
+        stop(); setNotice("Your free session has ended. Press Start microphone for another session.");
+      }, studioLimits.microphoneSeconds * 1000);
       const tick = (time: number) => {
         if (generation.current !== version) return;
         if (time - previousTime >= 75) {
@@ -95,7 +102,8 @@ export default function VoicePitchDetector() {
     <p className="pitch-feedback">{reading ? Math.abs(cents) <= 5 ? "In tune" : Math.abs(cents) + " cents " + (cents < 0 ? "flat — raise your pitch" : "sharp — lower your pitch") : status === "listening" ? "Try a clear, sustained vowel or hum." : "Start the microphone to find your voice’s note."}</p>
     <button className="pitch-start" type="button" onClick={status === "idle" ? start : stop}>{status === "idle" ? <Mic aria-hidden="true" /> : <Square aria-hidden="true" />}{status === "idle" ? "Start microphone" : status === "requesting" ? "Cancel" : "Stop microphone"}</button>
     {error && <p className="pitch-error" role="alert">{error}</p>}
+    {notice && <p className="pitch-last" role="status">{notice}</p>}
     <p className="pitch-last">{last ? "Last detected: " + last.name + last.octave + " · MIDI " + last.midi : "Standard tuning: A4 = 440 Hz"}</p>
-    <p className="pitch-privacy">Audio stays on your device. Nothing is recorded or uploaded.</p>
+    <p className="pitch-privacy">Free {studioLimits.microphoneSeconds / 60}-minute sessions; restart whenever you need. Audio stays on your device. Nothing is recorded or uploaded.</p>
   </section>;
 }

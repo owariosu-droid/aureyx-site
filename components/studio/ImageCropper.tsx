@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cropGeometry } from "@/lib/studio";
+import { studioLimits } from "@/lib/studio-limits";
 
 export default function ImageCropper() {
   const bitmap = useRef<ImageBitmap | null>(null);
@@ -31,12 +32,12 @@ export default function ImageCropper() {
     if (!file) return;
     const version = ++generation.current;
     setError("");
-    if (!/^image\/(png|jpeg|webp|avif)$/.test(file.type) || file.size > 25 * 1024 * 1024) { setError("Choose a JPG, PNG, WebP, or AVIF up to 25 MB."); return; }
+    if (!/^image\/(png|jpeg|webp|avif)$/.test(file.type) || !file.size || file.size > studioLimits.imageMB * 1024 * 1024) { setError(`Choose a JPG, PNG, WebP, or AVIF up to ${studioLimits.imageMB} MB.`); setBusy(false); return; }
     setBusy(true);
     try {
       const image = await createImageBitmap(file, { imageOrientation: "from-image" });
       if (generation.current !== version) { image.close(); return; }
-      if (image.width * image.height > 24_000_000) { image.close(); throw new Error("Choose an image up to 24 megapixels so the editor stays responsive."); }
+      if (image.width * image.height > studioLimits.imagePixels) { image.close(); throw new Error(`Choose an image up to ${studioLimits.imagePixels / 1_000_000} megapixels so the editor stays responsive.`); }
       bitmap.current?.close(); bitmap.current = image;
       setSize({ width: image.width, height: image.height });
       setName(file.name.replace(/\.[^.]+$/, "")); setZoom(1); setPosition({ x: .5, y: .5 });
@@ -50,7 +51,7 @@ export default function ImageCropper() {
     try {
       const crop = cropGeometry(size.width, size.height, ratio, zoom, position.x, position.y);
       const output = document.createElement("canvas");
-      const scale = Math.min(1, 4096 / Math.max(crop.width, crop.height));
+      const scale = Math.min(1, studioLimits.imageExportPixels / Math.max(crop.width, crop.height));
       output.width = Math.max(1, Math.round(crop.width * scale)); output.height = Math.max(1, Math.round(crop.height * scale));
       const context = output.getContext("2d");
       if (!context) throw new Error("The image couldn’t be exported.");
@@ -66,7 +67,7 @@ export default function ImageCropper() {
     finally { setExporting(false); }
   }
   return <div className="studio-cropper">
-    <label className="studio-upload">Choose an image<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy || exporting} onChange={e => { void choose(e.target.files?.[0]); e.target.value = ""; }} /><small>Up to 25 MB / 24 megapixels. No account, payment, or watermark.</small></label>
+    <label className="studio-upload">Choose an image<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={busy || exporting} onChange={e => { void choose(e.target.files?.[0]); e.target.value = ""; }} /><small>Free: up to {studioLimits.imageMB} MB / {studioLimits.imagePixels / 1_000_000} megapixels, exports up to {studioLimits.imageExportPixels}px. No account or watermark.</small></label>
     {busy && <p role="status">Opening image…</p>}
     {size && <>
       <div className="studio-crop-stage" style={{ aspectRatio: ratio, maxWidth: Math.min(700, 600 * ratio) }}><canvas ref={canvas} width={Math.max(1, Math.round(Math.min(800, 800 * ratio)))} height={Math.max(1, Math.round(Math.min(800, 800 / ratio)))} role="img" aria-label="Crop preview. Drag to move the image, or use the position sliders." onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, px: position.x, py: position.y }; }} onPointerMove={e => {

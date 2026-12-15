@@ -22,7 +22,7 @@ export default function Studio({ initialTool, downloaderAvailable }: { initialTo
   const [active, setActive] = useState(initialTool);
   return <div className="studio-shell">
     <nav className="studio-dock" aria-label="Toolkit tools">{tools.map(({ id, label, hint, icon: Icon }) => <button key={id} type="button" aria-pressed={active === id} aria-controls="studio-workspace" onClick={() => {
-      setActive(id); window.history.replaceState(null, "", "/studio?tool=" + id);
+      setActive(id); window.history.replaceState(null, "", "/studio?tool=" + id + "#browser-tools");
     }}><Icon aria-hidden="true" /><span>{label}<small>{hint}</small></span></button>)}</nav>
     <section id="studio-workspace" className="studio-workspace" aria-label={tools.find(t => t.id === active)?.label} key={active}>
       <div className="studio-tool-heading"><h2>{tools.find(t => t.id === active)?.label}</h2><span>Free to use</span></div>
