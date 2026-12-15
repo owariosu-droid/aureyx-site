@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { youtubeVideoId } from "@/lib/studio";
+import { studioLimits } from "@/lib/studio-limits";
 
 export default function AudioDownloads({ downloaderAvailable }: { downloaderAvailable: boolean }) {
   const [link, setLink] = useState("");
@@ -41,7 +42,7 @@ export default function AudioDownloads({ downloaderAvailable }: { downloaderAvai
   }
   async function fromFile(file?: File) {
     if (!file) return;
-    if (file.size > 32 * 1024 * 1024 || !file.size) { setError("Choose a non-empty audio file up to 32 MB for MP3 export."); return; }
+    if (file.size > studioLimits.mp3MB * 1024 * 1024 || !file.size) { setError(`Choose a non-empty audio file up to ${studioLimits.mp3MB} MB for MP3 export.`); return; }
     const version = start(); setStatus("Decoding on your device…");
     try {
       // Inspect duration before expanding a compressed file into a large PCM buffer.
@@ -56,12 +57,12 @@ export default function AudioDownloads({ downloaderAvailable }: { downloaderAvai
       probe.onloadedmetadata = probe.onerror = null; probe.removeAttribute("src"); probe.load(); URL.revokeObjectURL(probeUrl);
       if (generation.current !== version) return;
       resource.current.probe = undefined; resource.current.probeUrl = undefined;
-      if (!Number.isFinite(duration) || duration <= 0 || duration > 600) throw new Error("Choose audio up to 10 minutes long.");
+      if (!Number.isFinite(duration) || duration <= 0 || duration > studioLimits.mp3Seconds) throw new Error(`Choose audio up to ${studioLimits.mp3Seconds / 60} minutes long.`);
       const context = new AudioContext({ sampleRate: 44100 }); resource.current.context = context;
       const buffer = await context.decodeAudioData(await file.arrayBuffer());
       await context.close(); resource.current.context = undefined;
       if (generation.current !== version) return;
-      if (buffer.duration > 600 || buffer.numberOfChannels > 2) throw new Error("Use a mono or stereo file up to 10 minutes long.");
+      if (buffer.duration > studioLimits.mp3Seconds || buffer.numberOfChannels > 2) throw new Error(`Use a mono or stereo file up to ${studioLimits.mp3Seconds / 60} minutes long.`);
       const channels = Array.from({ length: buffer.numberOfChannels }, (_, i) => buffer.getChannelData(i).slice());
       const worker = new Worker(new URL("../../workers/mp3.worker.ts", import.meta.url)); resource.current.worker = worker;
       setStatus("Encoding MP3 on your device…"); setProgress(0);
@@ -83,7 +84,7 @@ export default function AudioDownloads({ downloaderAvailable }: { downloaderAvai
     </form>
     <hr />
     <h3>Already have the audio?</h3>
-    <label className="studio-upload">Export a file as MP3<input type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" disabled={busy} onChange={e => { void fromFile(e.target.files?.[0]); e.target.value = ""; }} /><small>Up to 32 MB / 10 minutes, mono or stereo. 192 kbps MP3. Browser format support varies.</small></label>
+    <label className="studio-upload">Export a file as MP3<input type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" disabled={busy} onChange={e => { void fromFile(e.target.files?.[0]); e.target.value = ""; }} /><small>Free: up to {studioLimits.mp3MB} MB / {studioLimits.mp3Seconds / 60} minutes, mono or stereo. 192 kbps MP3. Browser format support varies.</small></label>
     <p role="status">{status}</p>
     {progress !== null && <label>Encoding: {progress}%<progress value={progress} max="100" /></label>}
     {busy && <button className="studio-action" type="button" onClick={() => { release(); setBusy(false); setProgress(null); setStatus("Canceled."); }}>Cancel</button>}

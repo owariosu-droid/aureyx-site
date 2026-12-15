@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { onsetEnvelope, type TempoEstimate } from "@/lib/bpm";
 import LiveBpmDetector from "@/components/LiveBpmDetector";
 
-import { AUDIO_LIMIT_MB, WAV_LIMIT_MB, audioLimitMB, planAudioRead, assembleAudio } from "@/lib/audio-file";
+import { planAudioRead, assembleAudio } from "@/lib/audio-file";
+import { studioLimits } from "@/lib/studio-limits";
 
 export default function AudioBpmFinder() {
   const [status, setStatus] = useState("");
@@ -28,9 +29,9 @@ export default function AudioBpmFinder() {
 
   async function analyze(file: File) {
     release(); setError(""); setResult(null); setSelected(null); setName(file.name); setReadPercent(null);
-    const limit = audioLimitMB(file);
+    const limit = studioLimits.bpmMB;
     setAllowance({ size: file.size / (1024 * 1024), limit });
-    if (file.size > limit * 1024 * 1024) { setError("Choose an audio file up to " + limit + " MB."); setStatus(""); return; }
+    if (!file.size || file.size > limit * 1024 * 1024) { setError("Choose a non-empty audio file up to " + limit + " MB."); setStatus(""); return; }
     const version = generation.current;
     setStatus("Preparing audio…");
     try {
@@ -85,7 +86,7 @@ export default function AudioBpmFinder() {
   const modes = <div className="bpm-source-modes" aria-label="Audio source">{(["file", "microphone"] as const).map(value => <button type="button" key={value} aria-pressed={mode === value} onClick={() => { release(); setStatus(""); setReadPercent(null); setMode(value); }}>{value === "file" ? "Audio file" : "Live microphone"}</button>)}</div>;
   if (mode === "microphone") return <section className="bpm-tool" aria-label="Audio BPM finder">{modes}<LiveBpmDetector /></section>;
   return <section className="bpm-tool" aria-label="Audio BPM finder">{modes}
-    <label className="bpm-upload"><span>Choose an audio file</span><input type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" onChange={event => { const file = event.target.files?.[0]; if (file) void analyze(file); event.target.value = ""; }} /><small>WAV, MP3, or a browser-supported audio format · WAV up to {WAV_LIMIT_MB} MB · other formats up to {AUDIO_LIMIT_MB} MB</small></label>
+    <label className="bpm-upload"><span>Choose an audio file</span><input type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" onChange={event => { const file = event.target.files?.[0]; if (file) void analyze(file); event.target.value = ""; }} /><small>Free: WAV, MP3, or a browser-supported audio format up to {studioLimits.bpmMB} MB. Up to 90 seconds are analyzed.</small></label>
     {name && <p className="bpm-filename">{name}</p>}
     {allowance && <div className="bpm-allowance"><p>{allowance.size.toFixed(1)} MB / {allowance.limit} MB · {(allowance.size / allowance.limit * 100).toFixed(1)}% of file allowance</p><meter min={0} max={100} value={Math.min(100, allowance.size / allowance.limit * 100)} aria-label="File size allowance used" /></div>}
     {readPercent !== null && <div className="bpm-read-progress"><label htmlFor="bpm-read-progress">Local reading: {readPercent}%</label><progress id="bpm-read-progress" max={100} value={readPercent} /></div>}

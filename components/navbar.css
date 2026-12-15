@@ -1,0 +1,26 @@
+.aureyx-nav.is-compact>div{flex-wrap:nowrap!important;overflow:visible!important;gap:clamp(12px,2vw,28px);position:relative}
+.aureyx-nav.is-compact #primary-navigation{display:flex!important;flex-basis:auto!important;width:auto;flex-wrap:nowrap;justify-content:center;gap:clamp(16px,2.5vw,36px)!important;margin-left:auto;max-height:none;opacity:1;pointer-events:auto;transform:none;padding:0;overflow:visible}
+.aureyx-nav.is-compact #primary-navigation a{min-height:44px;display:flex;align-items:center;white-space:nowrap;font-size:11px}
+.aureyx-nav.is-compact .nav-search{margin-left:0;min-height:44px;flex-shrink:0;color:#e1d3f2}
+.aureyx-nav.is-compact .nav-more{position:relative;flex:none;min-width:0}
+.aureyx-nav.is-compact .nav-more-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;min-height:44px;border:1px solid #cbb3ed55;border-radius:8px;background:#292332;color:#eee7f4;font:12px var(--font-geist-sans),Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.aureyx-nav.is-compact .nav-more-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.aureyx-nav.is-compact .nav-more-panel{position:absolute;top:calc(100% + 14px);right:0;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #74658088;border-radius:14px;padding:12px;background:#1a1620;color:#f2ebfa;box-shadow:0 20px 50px #0008;z-index:60;letter-spacing:normal;text-transform:none}
+.aureyx-nav.is-compact .nav-secondary,.aureyx-nav.is-compact .nav-mobile-primary{display:grid}
+.aureyx-nav.is-compact .nav-mobile-primary{display:none}
+.aureyx-nav.is-compact .nav-more-panel a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 12px;border-radius:6px;font:14px var(--font-geist-sans),Arial,sans-serif;letter-spacing:normal;text-transform:none;color:#eee7f4}
+.aureyx-nav.is-compact .nav-more-panel a:hover,.aureyx-nav.is-compact .nav-more-panel a[aria-current=page]{background:#c3a3ed1c}
+.aureyx-nav.is-compact .nav-more-panel a>svg{color:#c8afd8;flex-shrink:0}
+.aureyx-nav.is-compact .nav-preferences{border-top:1px solid #ffffff24;margin:8px 0 0;padding:16px 12px 8px}
+.aureyx-nav.is-compact .nav-preferences>p{margin:0 0 12px;color:#c4b9ce;font:11px var(--font-geist-mono),monospace;letter-spacing:.04em}
+.aureyx-nav.is-compact .nav-preference-row,.aureyx-nav.is-compact .nav-sound-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--font-geist-sans),Arial,sans-serif;min-height:48px;width:100%;color:#f2ebfa}
+.aureyx-nav.is-compact .nav-sound-setting{padding:8px 0;border:0;background:transparent;cursor:pointer}
+.aureyx-nav.is-compact .nav-sound-setting>span{display:inline-flex;align-items:center;gap:8px}
+.aureyx-nav.is-compact .nav-sound-setting>span:last-child{font-size:12px;border:1px solid #c9abd24d;border-radius:20px;min-width:48px;min-height:30px;justify-content:center;color:#d9c1ef}
+.aureyx-nav.is-compact .nav-sound-setting[aria-checked=true]>span:last-child{background:#d4b7ee;color:#21132d}
+.aureyx-nav.is-compact .nav-preferences>small{display:block;max-width:250px;margin-top:8px;color:#bcb0c6;font-size:11px;line-height:1.7}
+.aureyx-nav.is-compact .nav-preferences .theme-picker{display:inline-flex;position:relative;width:auto;min-height:38px;padding:3px 8px;gap:8px;justify-content:initial}
+.aureyx-nav.is-compact .nav-preferences .theme-picker select{position:static;inset:auto;opacity:1;width:auto;height:auto;max-width:100px;min-height:30px;font-size:13px}
+.aureyx-nav.is-compact :is(a,button,select):focus-visible{outline:2px solid #e2c8ff;outline-offset:3px}
+@media(max-width:760px){.aureyx-nav.is-compact>div{gap:12px!important}.aureyx-nav.is-compact #primary-navigation{display:none!important}.aureyx-nav.is-compact .nav-search{margin-left:auto}.aureyx-nav.is-compact .nav-mobile-primary{display:grid;border-bottom:1px solid #ffffff24;padding-bottom:6px;margin-bottom:6px}.aureyx-nav.is-compact .nav-more-panel{top:calc(100% + 10px);max-height:calc(100dvh - 100px)}.aureyx-nav.is-compact .nav-brand{flex:none!important}}
+@media(max-width:380px){.aureyx-nav.is-compact>div{gap:8px!important}.aureyx-nav.is-compact .nav-more-toggle{padding-inline:9px}}
