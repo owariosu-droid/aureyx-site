@@ -55,7 +55,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
               {(artist.youtubeChannelId || artist.videoFallbackChannelIds) && <a href="#videos" className="rounded-full border border-white/30 px-6 py-3 text-sm hover:bg-white/10">Videos ↓</a>}
               {artist.conceptArt && <a href="#concept-art" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">Concept art ↓</a>}
               {(hasSyncedCatalog || artist.albums) && <a href="#albums" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">{hasSyncedCatalog ? "Music releases" : "Albums"} ↓</a>}
-              {hasSyncedCatalog && <a href="#community" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">Community ↓</a>}
+              {hasSyncedCatalog && <a href="#community" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">Bandcamp subscription ↓</a>}
               {artist.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="social-icon-link rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10"><SocialIcon platform={link.label} />{link.label} ↗</a>)}
             </div>
           </div>
