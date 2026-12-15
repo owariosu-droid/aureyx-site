@@ -1,6 +1,13 @@
 export const siteUpdates = [
   {
     date: "2026-12-15",
+    title: "osu! light-mode wallpaper",
+    changes: ["Added the selected monochrome wallpaper to the osu! page in light mode. Dark mode keeps its existing background."],
+    href: "/gaming/osu",
+    linkText: "Visit the osu! profile",
+  },
+  {
+    date: "2026-12-15",
     title: "Lyrlvst’s Bandcamp subscription",
     changes: ["Updated Lyrlvst’s profile preview to focus on the VIP membership subscription and link directly to Bandcamp’s subscription page.", "Added Lyrlvst’s updated bio to the artist profile and homepage card."],
     href: "/artists/lyrlvst#community",
