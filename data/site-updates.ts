@@ -1,6 +1,16 @@
 export const siteUpdates = [
   {
     date: "2026-12-15",
+    title: "Code cleanup",
+    changes: [
+      "Removed unused components, duplicate artist data, and styling left over from earlier designs.",
+      "Removed an unused animation dependency. The current pages keep their layout and features.",
+    ],
+    href: "/",
+    linkText: "Visit the homepage",
+  },
+  {
+    date: "2026-12-15",
     title: "A closer look at Toolkit",
     changes: [
       "Added a guide to the Mac app’s Download, Convert, and Library views, plus its full feature list.",
