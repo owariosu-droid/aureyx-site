@@ -1,6 +1,13 @@
 export const siteUpdates = [
   {
     date: "2026-12-15",
+    title: "Lyrlvst’s Bandcamp community",
+    changes: ["Added a community preview and direct Bandcamp link to Lyrlvst’s artist profile."],
+    href: "/artists/lyrlvst#community",
+    linkText: "Visit Lyrlvst’s community preview",
+  },
+  {
+    date: "2026-12-15",
     title: "Code cleanup",
     changes: [
       "Removed unused components, duplicate artist data, and styling left over from earlier designs.",

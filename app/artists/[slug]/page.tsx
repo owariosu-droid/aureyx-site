@@ -11,6 +11,7 @@ import SocialIcon from "@/components/SocialIcon";
 import GalleryLightbox from "@/components/GalleryLightbox";
 import IyuneDreamscape from "@/components/IyuneDreamscape";
 import HomeReleases from "@/components/HomeReleases";
+import BandcampCommunity from "@/components/BandcampCommunity";
 import { artists } from "@/data/artists";
 import type { CSSProperties } from "react";
 
@@ -54,12 +55,14 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
               {(artist.youtubeChannelId || artist.videoFallbackChannelIds) && <a href="#videos" className="rounded-full border border-white/30 px-6 py-3 text-sm hover:bg-white/10">Videos ↓</a>}
               {artist.conceptArt && <a href="#concept-art" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">Concept art ↓</a>}
               {(hasSyncedCatalog || artist.albums) && <a href="#albums" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">{hasSyncedCatalog ? "Music releases" : "Albums"} ↓</a>}
+              {hasSyncedCatalog && <a href="#community" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10">Community ↓</a>}
               {artist.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="social-icon-link rounded-full border border-white/15 px-6 py-3 text-sm hover:bg-white/10"><SocialIcon platform={link.label} />{link.label} ↗</a>)}
             </div>
           </div>
         </article>
 
         {artist.slug === "iyune" && <IyuneDreamscape />}
+        {hasSyncedCatalog && <BandcampCommunity />}
 
         {artist.gallery && <section className="mt-16" aria-labelledby="gallery-heading">
           <p className="text-xs uppercase tracking-[0.25em] text-white/45">Selected visuals</p>
