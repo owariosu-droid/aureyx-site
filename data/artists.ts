@@ -24,7 +24,7 @@ export const artists: Artist[] = [
     name: "Lyrlvst",
     role: "Artist · Producer",
     accent: "#f05cae",
-    bio: "Lyrlvst is a producer who makes breakcore and neo trance/house music.",
+    bio: "The fastest growing artist in Aureyx. Lyrlvst makes breakcore and neo trance/house music.",
     image: artistArtwork.lyrlvst.src,
     cover: "/members/lyrlvst-iliveinagony-optimized.jpg",
     youtubeChannelId: "UC7xSxOfYmUlZ8jIp_567M6w",

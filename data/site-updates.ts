@@ -2,7 +2,7 @@ export const siteUpdates = [
   {
     date: "2026-12-15",
     title: "Lyrlvst’s Bandcamp subscription",
-    changes: ["Updated Lyrlvst’s profile preview to focus on the VIP membership subscription and link directly to Bandcamp’s subscription page."],
+    changes: ["Updated Lyrlvst’s profile preview to focus on the VIP membership subscription and link directly to Bandcamp’s subscription page.", "Added Lyrlvst’s updated bio to the artist profile and homepage card."],
     href: "/artists/lyrlvst#community",
     linkText: "View the Bandcamp subscription preview",
   },
