@@ -79,7 +79,7 @@ export default function OsuPage() {
           <p>Widescreen adaptation with generated side extensions. 1920 × 1080 JPEG, ready to save in your osu! beatmap folder.</p>
           <a className="osu-project-link" href="/osu/even-further-down-the-drain-background.jpg" download="even-further-down-the-drain-background.jpg">Download background · JPEG</a>
         </section>
-        <p className="osu-art-credit">In-game seasonal artwork by <a href="https://osu.ppy.sh/community/forums/topics/641984" target="_blank" rel="noopener noreferrer">Ariisha ↗</a></p>
+        <p className="osu-art-credit">Dark-mode seasonal artwork by <a href="https://osu.ppy.sh/community/forums/topics/641984" target="_blank" rel="noopener noreferrer">Ariisha ↗</a></p>
       </main>
       <Footer />
     </div>
