@@ -1,6 +1,13 @@
 export const siteUpdates = [
   {
     date: "2026-12-15",
+    title: "Widescreen osu! background",
+    changes: ["Added a widescreen adaptation of the selected black-and-white artwork for Even Further Down the Drain, with a 1920 × 1080 JPEG download for osu! beatmaps and a matching light-mode wallpaper."],
+    href: "/gaming/osu#beatmap-backgrounds",
+    linkText: "Download the widescreen background",
+  },
+  {
+    date: "2026-12-15",
     title: "osu! light-mode wallpaper",
     changes: ["Added the selected monochrome wallpaper to the osu! page in light mode. Dark mode keeps its existing background."],
     href: "/gaming/osu",

@@ -205,6 +205,7 @@ body.aureyx-gothic-theme:has(.osu-theme)::after {
 html[data-theme=light] #main-content .osu-theme :is(.osu-map-artist,.osu-map-metadata,.osu-map-difficulties a,.osu-map-difficulties li>span,.osu-map-difficulties summary,.osu-mapping-archive>summary,.osu-mapping-archive>summary>span) { color:#5b4367; }
 html[data-theme=light] #main-content .osu-theme :is(.osu-map-difficulties,.osu-mapping-archive) { border-color:#d9cde0; }
 .osu-project-link { display:inline-flex; gap:8px; align-items:center; margin-top:22px; padding:11px 15px; border:1px solid #f58abb55; border-radius:8px; background:#f58abb15; color:#ffd2e7; font-size:12px; }
+.osu-background-download{margin-top:28px}.osu-background-download>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:8px}.osu-background-download>h3{margin:22px 0 12px;font-size:22px}.osu-background-download>p{font-size:14px;line-height:1.8;max-width:760px}
 .osu-organized-section>.osu-synced-profile { max-width:78ch; font-size:15px; }
 @media(max-width:700px) {
  .osu-theme .osu-organized-section { padding:20px 16px; }
