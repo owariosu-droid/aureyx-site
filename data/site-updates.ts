@@ -1,6 +1,13 @@
 export const siteUpdates = [
   {
     date: "2026-12-15",
+    title: "Blissful Overdose artwork",
+    changes: ["Added the selected Blissful Overdose artwork to its mapping project, with the original 1280 × 720 PNG available to download for osu! beatmaps."],
+    href: "/gaming/osu#beatmap-backgrounds",
+    linkText: "View the beatmap backgrounds",
+  },
+  {
+    date: "2026-12-15",
     title: "A lighter homepage and corrected beatmap art",
     changes: ["The homepage header now follows light mode, with an ink-colored logo, carved shadows, and pale gothic details.", "Corrected Even Further Down the Drain’s mapping artwork and widescreen download to the selected starfield portrait. The osu! page keeps its separate monochrome wallpaper in light mode."],
     href: "/gaming/osu#beatmap-backgrounds",
