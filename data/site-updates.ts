@@ -1,6 +1,13 @@
 export const siteUpdates = [
   {
     date: "2026-12-15",
+    title: "A lighter homepage and corrected beatmap art",
+    changes: ["The homepage header now follows light mode, with an ink-colored logo, carved shadows, and pale gothic details.", "Corrected Even Further Down the Drain’s mapping artwork and widescreen download to the selected starfield portrait. The osu! page keeps its separate monochrome wallpaper in light mode."],
+    href: "/gaming/osu#beatmap-backgrounds",
+    linkText: "View the corrected background",
+  },
+  {
+    date: "2026-12-15",
     title: "Widescreen osu! background",
     changes: ["Added a widescreen adaptation of the selected black-and-white artwork for Even Further Down the Drain, with a 1920 × 1080 JPEG download for osu! beatmaps and a matching light-mode wallpaper."],
     href: "/gaming/osu#beatmap-backgrounds",
