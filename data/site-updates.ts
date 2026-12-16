@@ -1,5 +1,12 @@
 export const siteUpdates = [
   {
+    date: "2026-12-16",
+    title: "Dysto’s new profile banner",
+    changes: ["Replaced the repeated profile picture in Dysto’s banner with an extended, upscaled neon city panorama based on the selected artwork."],
+    href: "/artists/dysto",
+    linkText: "Visit Dysto’s profile",
+  },
+  {
     date: "2026-12-15",
     title: "Blissful Overdose artwork",
     changes: ["Added the selected Blissful Overdose artwork to its mapping project, with the original 1280 × 720 PNG available to download for osu! beatmaps."],

@@ -53,6 +53,7 @@ export const artists: Artist[] = [
     accent: "#43b9c7",
     bio: "Cyberpunk-inspired music and collaborations with Aureyx.",
     image: "/members/dysto.png",
+    cover: "/members/dysto-neon-city-banner.jpg",
     youtubeChannelId: "UCcKq5OXoC-guJU9hBcZjC3w",
     links: [{ label: "YouTube", href: "https://www.youtube.com/@dystoftmusic23" }],
 
