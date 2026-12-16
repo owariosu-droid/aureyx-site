@@ -74,10 +74,18 @@ export default function OsuPage() {
         <section id="side-channel" className="osu-panel osu-side-channel" aria-label="osu side channel"><LinkedYouTubeChannel channel={sideChannel} /></section>
         <section id="beatmap-backgrounds" className="osu-panel osu-background-download" aria-labelledby="beatmap-backgrounds-heading">
           <div className="osu-organized-heading"><h2 id="beatmap-backgrounds-heading">Beatmap backgrounds</h2><span>16:9 widescreen</span></div>
+          <article aria-labelledby="drain-background-heading">
           <Image src="/osu/even-further-down-the-drain-starfield.jpg" alt="Even Further Down the Drain: black-haired girl against a starfield with purple and multicolored details" width={1920} height={1080} sizes="(max-width:700px) 90vw, 1050px" />
-          <h3>Even Further Down the Drain</h3>
+          <h3 id="drain-background-heading">Even Further Down the Drain</h3>
           <p>Widescreen adaptation with generated side extensions. 1920 × 1080 JPEG, ready to save in your osu! beatmap folder.</p>
           <a className="osu-project-link" href="/osu/even-further-down-the-drain-starfield.jpg" download="even-further-down-the-drain-background.jpg">Download background · JPEG</a>
+          </article>
+          <article aria-labelledby="blissful-background-heading">
+            <Image src="/osu/blissful-overdose-background.png" alt="Blissful Overdose: colorful glitch artwork with the song title across the center" width={1280} height={720} sizes="(max-width:700px) 90vw, 1050px" />
+            <h3 id="blissful-background-heading">Blissful Overdose</h3>
+            <p>Original 1280 × 720 PNG, ready to save in your osu! beatmap folder.</p>
+            <a className="osu-project-link" href="/osu/blissful-overdose-background.png" download="blissful-overdose-background.png">Download background · PNG</a>
+          </article>
         </section>
         <p className="osu-art-credit">Dark-mode seasonal artwork by <a href="https://osu.ppy.sh/community/forums/topics/641984" target="_blank" rel="noopener noreferrer">Ariisha ↗</a></p>
       </main>
