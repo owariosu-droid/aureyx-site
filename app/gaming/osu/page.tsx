@@ -49,7 +49,7 @@ export default function OsuPage() {
         </header>
         {/* HTML is reduced to a formatting allowlist by scripts/sync-external.py.
             Images are verified and stored locally; source scripts/styles are discarded. */}
-        <nav className="osu-jump-nav" aria-label="osu! page sections"><a href="#mapping">Mapping projects</a><a href="#best-scores">Top scores</a><a href="#pinned-scores">Pinned scores</a><a href="#favorite-scores">Favorite scores</a><a href="#side-channel">Side channel</a>{sections.map(section => <a href={"#" + section.id} key={section.id}>{section.title}</a>)}</nav>
+        <nav className="osu-jump-nav" aria-label="osu! page sections"><a href="#mapping">Mapping projects</a><a href="#best-scores">Top scores</a><a href="#pinned-scores">Pinned scores</a><a href="#favorite-scores">Favorite scores</a><a href="#side-channel">Side channel</a><a href="#beatmap-backgrounds">Beatmap backgrounds</a>{sections.map(section => <a href={"#" + section.id} key={section.id}>{section.title}</a>)}</nav>
         {sections.length > 0 ? <>
           <div className="osu-organized-sections">{sections.map(section => <section className="osu-panel osu-organized-section" id={section.id} key={section.id} aria-labelledby={section.id + "-heading"}>
             <div className="osu-organized-heading"><h2 id={section.id + "-heading"}>{section.title.startsWith("Unranked Scores") ? "Unranked scores" : section.title}</h2>{section.cards.length > 0 && <span>{section.cards.length} {section.cards.length === 1 ? "project" : "projects"}</span>}</div>
@@ -72,7 +72,14 @@ export default function OsuPage() {
           </div>
         </section>
         <section id="side-channel" className="osu-panel osu-side-channel" aria-label="osu side channel"><LinkedYouTubeChannel channel={sideChannel} /></section>
-        <p className="osu-art-credit">In-game seasonal artwork by <a href="https://osu.ppy.sh/community/forums/topics/641984" target="_blank" rel="noopener noreferrer">Ariisha ↗</a></p>
+        <section id="beatmap-backgrounds" className="osu-panel osu-background-download" aria-labelledby="beatmap-backgrounds-heading">
+          <div className="osu-organized-heading"><h2 id="beatmap-backgrounds-heading">Beatmap backgrounds</h2><span>16:9 widescreen</span></div>
+          <Image src="/osu/even-further-down-the-drain-background.jpg" alt="Even Further Down the Drain: widescreen monochrome radial artwork" width={1920} height={1080} sizes="(max-width:700px) 90vw, 1050px" />
+          <h3>Even Further Down the Drain</h3>
+          <p>Widescreen adaptation with generated side extensions. 1920 × 1080 JPEG, ready to save in your osu! beatmap folder.</p>
+          <a className="osu-project-link" href="/osu/even-further-down-the-drain-background.jpg" download="even-further-down-the-drain-background.jpg">Download background · JPEG</a>
+        </section>
+        <p className="osu-art-credit">Dark-mode seasonal artwork by <a href="https://osu.ppy.sh/community/forums/topics/641984" target="_blank" rel="noopener noreferrer">Ariisha ↗</a></p>
       </main>
       <Footer />
     </div>
