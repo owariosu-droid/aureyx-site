@@ -2,6 +2,40 @@
   "userId": 37255712,
   "maps": [
     {
+      "id": 2673536,
+      "title": "lovesick ft. Punipuni Denki",
+      "artist": "kamome sano",
+      "status": "pending",
+      "bpm": 145,
+      "updatedAt": "2026-12-20T10:48:24Z",
+      "difficulties": [
+        {
+          "id": 6068841,
+          "name": "i'm so crazy about you.",
+          "stars": 7.38486,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2673536.jpg"
+    },
+    {
+      "id": 2673531,
+      "title": "Dork After Dark",
+      "artist": "Cynthoni",
+      "status": "pending",
+      "bpm": 128,
+      "updatedAt": "2026-12-20T10:41:40Z",
+      "difficulties": [
+        {
+          "id": 6068817,
+          "name": "kizuki's Unbridled Despair",
+          "stars": 8.18199,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2673531.jpg"
+    },
+    {
       "id": 2658415,
       "title": "Unlimited Alchemist",
       "artist": "BLOOD STAIN CHILD",
