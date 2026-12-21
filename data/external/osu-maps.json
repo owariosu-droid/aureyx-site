@@ -2,6 +2,122 @@
   "userId": 37255712,
   "maps": [
     {
+      "id": 2521751,
+      "title": "AugoEidEs",
+      "artist": "DystopiaGround",
+      "status": "wip",
+      "bpm": 207,
+      "updatedAt": "2026-12-20T22:53:58Z",
+      "difficulties": [
+        {
+          "id": 6021782,
+          "name": "Fantasia",
+          "stars": 8.45179,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2521751.jpg"
+    },
+    {
+      "id": 2673531,
+      "title": "Dork After Dark",
+      "artist": "Cynthoni",
+      "status": "pending",
+      "bpm": 128,
+      "updatedAt": "2026-12-20T22:46:06Z",
+      "difficulties": [
+        {
+          "id": 6068817,
+          "name": "kizuki's Unbridled Despair",
+          "stars": 7.91539,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2673531.jpg"
+    },
+    {
+      "id": 2632746,
+      "title": "Death Of The Endless",
+      "artist": "Cynthoni",
+      "status": "wip",
+      "bpm": 177,
+      "updatedAt": "2026-12-20T22:27:13Z",
+      "difficulties": [
+        {
+          "id": 5924087,
+          "name": "Easy",
+          "stars": 1.75469,
+          "mode": "osu"
+        },
+        {
+          "id": 5924092,
+          "name": "nova Normal",
+          "stars": 1.99773,
+          "mode": "osu"
+        },
+        {
+          "id": 5924090,
+          "name": "somber Insane",
+          "stars": 4.39762,
+          "mode": "osu"
+        },
+        {
+          "id": 6055041,
+          "name": "3XHAVST",
+          "stars": 5.77653,
+          "mode": "osu"
+        },
+        {
+          "id": 5924088,
+          "name": "Extra",
+          "stars": 5.91982,
+          "mode": "osu"
+        },
+        {
+          "id": 5924089,
+          "name": "heartburst extreme",
+          "stars": 6.551,
+          "mode": "osu"
+        },
+        {
+          "id": 5924086,
+          "name": "asap's endless Challenge",
+          "stars": 8.20419,
+          "mode": "osu"
+        },
+        {
+          "id": 5924091,
+          "name": "kizuki's depths of the sewer",
+          "stars": 9.19264,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/osu/deathoftheendless.png"
+    },
+    {
+      "id": 2611691,
+      "title": "Yandere Era",
+      "artist": "Cynthoni",
+      "status": "wip",
+      "bpm": 186,
+      "updatedAt": "2026-12-20T22:12:34Z",
+      "difficulties": [
+        {
+          "id": 5861184,
+          "name": "heartburst extreme",
+          "stars": 6.49589,
+          "mode": "osu"
+        },
+        {
+          "id": 5850023,
+          "name": "overmapped ULTRA",
+          "stars": 8.1562,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2611691.jpg"
+    },
+    {
       "id": 2673536,
       "title": "lovesick ft. Punipuni Denki",
       "artist": "kamome sano",
@@ -17,23 +133,6 @@
         }
       ],
       "cover": "/external/osu-map-2673536.jpg"
-    },
-    {
-      "id": 2673531,
-      "title": "Dork After Dark",
-      "artist": "Cynthoni",
-      "status": "pending",
-      "bpm": 128,
-      "updatedAt": "2026-12-20T10:41:40Z",
-      "difficulties": [
-        {
-          "id": 6068817,
-          "name": "kizuki's Unbridled Despair",
-          "stars": 8.18199,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2673531.jpg"
     },
     {
       "id": 2658415,
@@ -53,82 +152,6 @@
       "cover": "/external/osu-map-2658415.jpg"
     },
     {
-      "id": 2632746,
-      "title": "Death Of The Endless",
-      "artist": "Cynthoni",
-      "status": "wip",
-      "bpm": 177,
-      "updatedAt": "2026-12-14T02:00:16Z",
-      "difficulties": [
-        {
-          "id": 5924087,
-          "name": "Easy",
-          "stars": 1.75469,
-          "mode": "osu"
-        },
-        {
-          "id": 5924092,
-          "name": "Normal",
-          "stars": 1.99773,
-          "mode": "osu"
-        },
-        {
-          "id": 5924090,
-          "name": "Insane",
-          "stars": 4.27255,
-          "mode": "osu"
-        },
-        {
-          "id": 6055041,
-          "name": "3XHAVST",
-          "stars": 5.70884,
-          "mode": "osu"
-        },
-        {
-          "id": 5924088,
-          "name": "Extra",
-          "stars": 5.91982,
-          "mode": "osu"
-        },
-        {
-          "id": 5924089,
-          "name": "heartburst extreme",
-          "stars": 6.66393,
-          "mode": "osu"
-        },
-        {
-          "id": 5924086,
-          "name": "asap's endless Challenge",
-          "stars": 8.20419,
-          "mode": "osu"
-        },
-        {
-          "id": 5924091,
-          "name": "kizuki's end",
-          "stars": 9.19264,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/osu/deathoftheendless.png"
-    },
-    {
-      "id": 2521751,
-      "title": "AugoEidEs",
-      "artist": "DystopiaGround",
-      "status": "wip",
-      "bpm": 207,
-      "updatedAt": "2026-12-13T00:57:57Z",
-      "difficulties": [
-        {
-          "id": 6021782,
-          "name": "Fantasia",
-          "stars": 8.61783,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2521751.jpg"
-    },
-    {
       "id": 2659089,
       "title": "overdosing on a white monster :DDD",
       "artist": "Lyrlvst",
@@ -146,33 +169,10 @@
       "cover": "/external/osu-map-2659089.jpg"
     },
     {
-      "id": 2611691,
-      "title": "Yandere Era",
-      "artist": "Cynthoni",
-      "status": "wip",
-      "bpm": 186,
-      "updatedAt": "2026-11-25T05:59:02Z",
-      "difficulties": [
-        {
-          "id": 5861184,
-          "name": "heartburst extreme",
-          "stars": 6.4367,
-          "mode": "osu"
-        },
-        {
-          "id": 5850023,
-          "name": "overmapped ULTRA",
-          "stars": 8.1562,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2611691.jpg"
-    },
-    {
       "id": 2658411,
       "title": "Mousou Happy End",
       "artist": "Nanawo Akari",
-      "status": "wip",
+      "status": "graveyard",
       "bpm": 210,
       "updatedAt": "2026-11-22T22:09:36Z",
       "difficulties": [

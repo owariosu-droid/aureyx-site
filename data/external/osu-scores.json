@@ -238,6 +238,27 @@
   ],
   "pinned": [
     {
+      "id": 8119299542,
+      "beatmapId": 6068817,
+      "beatmapsetId": 2673531,
+      "title": "Dork After Dark",
+      "artist": "Cynthoni",
+      "difficulty": "kizuki's Unbridled Despair",
+      "rank": "A",
+      "accuracy": 0.900595,
+      "pp": null,
+      "combo": 138,
+      "misses": 123,
+      "playedAt": "2026-12-20T22:42:49Z",
+      "mods": [
+        {
+          "acronym": "CL",
+          "settings": {}
+        }
+      ],
+      "cover": "/external/osu-score-map-2673531.jpg"
+    },
+    {
       "id": 8050379417,
       "beatmapId": 3196748,
       "beatmapsetId": 1565487,
