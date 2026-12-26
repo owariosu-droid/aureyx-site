@@ -2,6 +2,57 @@
   "userId": 37255712,
   "maps": [
     {
+      "id": 2676874,
+      "title": "Marguerite",
+      "artist": "Pratanallis feat. KOKOMI",
+      "status": "wip",
+      "bpm": 230,
+      "updatedAt": "2026-12-26T08:56:18Z",
+      "difficulties": [
+        {
+          "id": 6082592,
+          "name": "A Paradise Beyond Perfection",
+          "stars": 6.93397,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2676874.jpg"
+    },
+    {
+      "id": 2658415,
+      "title": "Unlimited Alchemist",
+      "artist": "BLOOD STAIN CHILD",
+      "status": "wip",
+      "bpm": 220,
+      "updatedAt": "2026-12-26T07:31:24Z",
+      "difficulties": [
+        {
+          "id": 6018077,
+          "name": "Inexorable Alchemy",
+          "stars": 7.93494,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2658415.jpg"
+    },
+    {
+      "id": 2659089,
+      "title": "overdosing on a white monster :DDD",
+      "artist": "Lyrlvst",
+      "status": "pending",
+      "bpm": 200,
+      "updatedAt": "2026-12-25T22:27:00Z",
+      "difficulties": [
+        {
+          "id": 6020540,
+          "name": "lyrlvst's yakui",
+          "stars": 5.60735,
+          "mode": "osu"
+        }
+      ],
+      "cover": "/external/osu-map-2659089.jpg"
+    },
+    {
       "id": 2521751,
       "title": "AugoEidEs",
       "artist": "DystopiaGround",
@@ -133,40 +184,6 @@
         }
       ],
       "cover": "/external/osu-map-2673536.jpg"
-    },
-    {
-      "id": 2658415,
-      "title": "Unlimited Alchemist",
-      "artist": "BLOOD STAIN CHILD",
-      "status": "wip",
-      "bpm": 220,
-      "updatedAt": "2026-12-17T02:48:28Z",
-      "difficulties": [
-        {
-          "id": 6018077,
-          "name": "Inexorable Alchemy",
-          "stars": 7.801,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2658415.jpg"
-    },
-    {
-      "id": 2659089,
-      "title": "overdosing on a white monster :DDD",
-      "artist": "Lyrlvst",
-      "status": "pending",
-      "bpm": 200,
-      "updatedAt": "2026-12-12T23:31:20Z",
-      "difficulties": [
-        {
-          "id": 6020540,
-          "name": "lyrlvst's yakui",
-          "stars": 5.83222,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2659089.jpg"
     },
     {
       "id": 2658411,
@@ -312,23 +329,6 @@
         }
       ],
       "cover": "/external/osu-map-2618128.jpg"
-    },
-    {
-      "id": 2622447,
-      "title": "Fallen World",
-      "artist": "DragonForce",
-      "status": "graveyard",
-      "bpm": 220,
-      "updatedAt": "2026-09-18T05:56:07Z",
-      "difficulties": [
-        {
-          "id": 5887875,
-          "name": "HOPELESS DETERMINATION",
-          "stars": 9.03948,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2622447.jpg"
     },
     {
       "id": 2527219,
