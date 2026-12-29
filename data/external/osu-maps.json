@@ -7,12 +7,12 @@
       "artist": "Pratanallis feat. KOKOMI",
       "status": "wip",
       "bpm": 230,
-      "updatedAt": "2026-12-27T02:13:47Z",
+      "updatedAt": "2026-12-28T04:44:37Z",
       "difficulties": [
         {
           "id": 6082592,
           "name": "A Paradise Beyond Perfection",
-          "stars": 7.3526,
+          "stars": 7.35446,
           "mode": "osu"
         }
       ],
@@ -369,23 +369,6 @@
         }
       ],
       "cover": "/external/osu-map-2617243.jpg"
-    },
-    {
-      "id": 2599903,
-      "title": "Heat abnormal",
-      "artist": "Iyowa feat. Itachi Rei",
-      "status": "graveyard",
-      "bpm": 183,
-      "updatedAt": "2026-08-11T23:15:43Z",
-      "difficulties": [
-        {
-          "id": 5811700,
-          "name": "Dead Variable (Unnerfed Stage 4 Cancer)",
-          "stars": 7.37419,
-          "mode": "osu"
-        }
-      ],
-      "cover": "/external/osu-map-2599903.jpg"
     },
     {
       "id": 2528820,
